@@ -1,0 +1,229 @@
+---
+import CaptionImage from '@/components/CaptionImage.astro'
+import GridImage from '@/components/GridImage.astro'
+import SectionP from '@/components/SectionP.astro'
+
+// Multipor NS
+import multiporInProgressImage from '@/assets/img/attic-apartment/04-multipor-ns/01-in-progress.jpg'
+import multiporBricksImage from '@/assets/img/attic-apartment/04-multipor-ns/02-bricks.jpg'
+import multiporMeshMortarImage from '@/assets/img/attic-apartment/04-multipor-ns/04-mesh-mortar.jpg'
+import multiporMeshMortarCloseupImage from '@/assets/img/attic-apartment/04-multipor-ns/05-mesh-mortar-closeup.jpg'
+import multiporFinishImage from '@/assets/img/attic-apartment/04-multipor-ns/07-finish.jpg'
+import multiporCompleteCloseupImage from '@/assets/img/attic-apartment/04-multipor-ns/08-complete-closeup.jpg'
+import multiporJubogletImage from '@/assets/img/attic-apartment/04-multipor-w/juboglet.jpg'
+import multiporMaterialsBricksImage from '@/assets/img/attic-apartment/04-multipor-ns/materials-bricks.jpg'
+import multiporMaterialsMortarImage from '@/assets/img/attic-apartment/04-multipor-ns/materials-mortar.jpg'
+
+// West wall planing
+import westWallPlaningWallpaperImage from '@/assets/img/attic-apartment/06-west-wall-planing/01-wallpaper.jpg'
+import westWallPlaningHammerDrillImage from '@/assets/img/attic-apartment/06-west-wall-planing/02-hammer-drill.jpg'
+import westWallPlaningCompleteImage from '@/assets/img/attic-apartment/06-west-wall-planing/complete.jpg'
+import westWallPlaningJubogletImage from '@/assets/img/attic-apartment/06-west-wall-planing/juboglet.jpg'
+import westWallPlaningLevelImage from '@/assets/img/attic-apartment/06-west-wall-planing/level.jpg'
+import westWallPlaningOutOfLevelImage from '@/assets/img/attic-apartment/06-west-wall-planing/out-of-level.jpg'
+import westWallPlaningWetImage from '@/assets/img/attic-apartment/06-west-wall-planing/wet.jpg'
+import westWallPlaningInProgressImage from '@/assets/img/attic-apartment/06-west-wall-planing/in-progress.jpg'
+
+// Multipor W
+import multiporWestLayer1Image from '@/assets/img/attic-apartment/07-multipor-w/01-layer-1.jpg'
+import multiporWestLayer1WindowImage from '@/assets/img/attic-apartment/07-multipor-w/02-layer-1-window.jpg'
+import multiporWestLayer2Image from '@/assets/img/attic-apartment/07-multipor-w/03-layer-2.jpg'
+import multiporWestCuringImage from '@/assets/img/attic-apartment/07-multipor-w/04-curing.jpg'
+import multiporWestAnzeImage from '@/assets/img/attic-apartment/07-multipor-w/anze.jpg'
+import multiporWestPlumbingBathroomImage from '@/assets/img/attic-apartment/07-multipor-w/plumbing-bathroom.jpg'
+import multiporWestPlumbingKitchenImage from '@/assets/img/attic-apartment/07-multipor-w/plumbing-kitchen.jpg'
+
+// Multipor radiator concrete
+import radiatorConcreteTraceImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/01-trace.jpg'
+import radiatorConcreteHolesImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/02-holes.jpg'
+import radiatorConcreteRebarImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/03-rebar.jpg'
+import radiatorConcreteConcreteBucketImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/04-concrete-bucket.jpg'
+import radiatorConcreteFillingUpImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/05-filling-up.jpg'
+import radiatorConcreteSawzallImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/06-sawzall.jpg'
+import radiatorConcreteFormsClosedImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/07-forms-closed.jpg'
+import radiatorConcreteCuredImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/08-cured.jpg'
+
+// Multipor west finishing
+import multiporWestFinishingInProgressImage from '@/assets/img/attic-apartment/09-multipor-finishing/01-in-progress.jpg'
+import multiporWestFinishingLadderImage from '@/assets/img/attic-apartment/09-multipor-finishing/02-ladder.jpg'
+import multiporWestFinishingBendImage from '@/assets/img/attic-apartment/09-multipor-finishing/03-bend.jpg'
+import multiporWestFinishingBendMeshImage from '@/assets/img/attic-apartment/09-multipor-finishing/04-bend-mesh.jpg'
+import multiporWestFinishingProfileImage from '@/assets/img/attic-apartment/09-multipor-finishing/05-profile.jpg'
+import multiporWestFinishingBottomImage from '@/assets/img/attic-apartment/09-multipor-finishing/06-bottom.jpg'
+import multiporWestFinishingBaseCoatCompleteImage from '@/assets/img/attic-apartment/09-multipor-finishing/07-base-coat-complete.jpg'
+import multiporWestFinishingEliTrowelFinishCoatImage from '@/assets/img/attic-apartment/09-multipor-finishing/08-eli-trowel-finish-coat.jpg'
+import multiporWestFinishingTouchUpImage from '@/assets/img/attic-apartment/09-multipor-finishing/10-touch-up.jpg'
+import multiporWestFinishingTouchUpSandingImage from '@/assets/img/attic-apartment/09-multipor-finishing/11-touch-up-sanding.jpg'
+import multiporWestFinishingCompleteImage from '@/assets/img/attic-apartment/09-multipor-finishing/12-complete.jpg'
+import multiporWestFinishingEliPaintRollerImage from '@/assets/img/attic-apartment/09-multipor-finishing/13-eli-paint-roller.jpg'
+import multiporWestFinishingXpsAndPaintCansImage from '@/assets/img/attic-apartment/09-multipor-finishing/14-xps-and-paint-cans.jpg'
+import multiporWestFinishingMartinMaskingTapeImage from '@/assets/img/attic-apartment/09-multipor-finishing/15-martin-masking-tape.jpg'
+import multiporWestFinishingPaintedImage from '@/assets/img/attic-apartment/09-multipor-finishing/16-painted.jpg'
+import multiporWestFinishingutilityKnifeImage from '@/assets/img/attic-apartment/09-multipor-finishing/utility-knife.jpg'
+
+// Radiators
+import radiatorsAndrejAndrejEliImage from '@/assets/img/attic-apartment/radiators/andrej-andrej-eli.jpg'
+import radiatorsAndrejEliImage from '@/assets/img/attic-apartment/radiators/andrej-eli.jpg'
+
+
+---
+
+<section class="mt-20">
+  <h2 class="text-3xl">Multipor</h2>
+  <div class="mt-5">
+    <p class="">
+    We insulated the exterior walls with 200 mm of an insulative masonry material called <span class="italic">Multipor</span> made by the Slovenian company Xella Porobeton, placed in two wythes (layers), to the inside of the existing loadbearing walls, which are made of concrete block (CMUs).
+    </p>
+
+    <p class="mt-2">
+    Multipor is similar to aerated autoclaved concrete, just lighter, softer, more insulative, and nonstructural.
+    It is loosely reminiscent of pumice and has a thermal conductivity of 0.045 W/(m K) (just slightly less insulative than low-quality glass wool, i.e. excellent for a masonry material).
+    It is vapor permeable and (unlike mineral wool) insensitive to water vapor, and is meant to be used without an interior vapor barrier.
+    </p>
+
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={multiporMaterialsMortarImage} alt="The Multipor blocks and adhesive mortar used to bind them." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={multiporInProgressImage} alt="The second layer of Multipor being installed along the south wall. We installed two 100 mm layers for a total thickness of 200 mm." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={multiporBricksImage} alt="The completed Multipor installation along the south wall." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <SectionP className="mt-16">
+    Multipor is laid with a mortar-like adhesive like regular aerated autoclaved concrete blocks, and finished with a base coat of mortar embedded in a fiberglass mash, followed by a trowelled finish coat (similar to standard lime-cement render). It is soft and can be easily cut with a hand saw.
+  </SectionP>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={multiporMeshMortarImage} alt="The Multipor blocks are finished similarly to how the process for rendering a masonry wall — first with a base coat of mortar embedded in fiberglass mesh, followed by a trowelled-on finish coat." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={multiporMeshMortarCloseupImage} alt="The base coat progressing along the south wall." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={multiporFinishImage} alt="The finish coat progressing along the south wall." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={multiporCompleteCloseupImage} alt="The finished south wall, which will later be painted." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+</section>
+
+<section class="mt-20">
+  <h3 class="text-2xl">Leveling the west wall (prep for Multipor)</h3>
+  <div class="mt-5">
+    The existing concrete block exterior wall was bowed, as might be expected for an old farmhouse.
+    Before covering the west exterior wall in insulating Multipor blocks, we leveled the worst parts with a gypsum-based leveling compound so that the wall would be at least approximately planar and ready to accept the Multipor blocks.
+    (The bow in the wall was too large, in my assessment, to simply pad out with extra Multipor adhesive.)
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-4 md:grid-rows-[600px] gap-1">
+    <GridImage src={westWallPlaningOutOfLevelImage} alt="The existing wall is bowed outward—note the large gap under the straight level. We leveled this bow so as to create an approximately planar surface before applying Multipor" className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl" />
+    <div class="md:col-span-2 grid md:grid-rows-2 gap-y-1">
+      <GridImage src={westWallPlaningHammerDrillImage} alt="Prep work: there was an unfinished, crumbling layer of render on the west wall around the window, which we first removed with a hammer drill before addressing the bow in the wall." className="object-cover h-full w-full rounded md:rounded-tl-xl" />
+      <GridImage src={westWallPlaningJubogletImage} alt="We leveled the wall with a gypsum-based leveling compound, which comes in dry form and is mixed with water to a workable consistency." className="object-cover h-full w-full rounded md:rounded-tl-xl" />
+    </div>
+  </div>
+
+    <SectionP className="mt-20">Aside: a lime-cement render would probably have been preferable to the gypsum-based compound. Gypsum can soften in contact with water or weather, while lime-cement render is more robust and arguably more compatible with the concrete block.
+    But we had the gypsum-based compound on hand, and given that it is inside, protected from the elements, it should work just fine.
+    It is also a bit easier to apply and work than lime-cement render.
+    </SectionP>
+
+  <div class="mt-20 grid md:grid-cols-4 md:grid-rows-[600px] gap-1">
+    <div class="md:col-span-2 grid md:grid-rows-2 gap-y-1">
+      <GridImage src={westWallPlaningWetImage} alt="The leveling compound is applied with a trowel—this is the base coat—more coats will follow." className="object-cover h-full w-full rounded md:rounded-bl-xl" />
+      <GridImage src={westWallPlaningInProgressImage} alt="In progress" className="object-cover h-full w-full rounded md:rounded-bl-xl" />
+    </div>
+    <GridImage src={westWallPlaningLevelImage} alt="The wall after rough leveling—note that the gaps under the straight level are now minimal compared to the original state." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl" />
+  </div>
+
+  <CaptionImage src={westWallPlaningCompleteImage} alt="The now mostly-planar west wall, ready for application of Multipor blocks." className="mt-10 object-cover max-h-[500px] max-w-3xl mx-auto"/>
+
+</section>
+
+<section class="mt-20">
+  <h3 class="text-2xl">Multipor part 2: West wall</h3>
+  <div class="mt-5">
+    <p>Like the north and south walls, we covered the west wall with 200 mm of Multipor, an insulative masonry material. For more on Multipor, see part 1, covering the north and south wall installation.</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-4 md:grid-rows-[600px] gap-1">
+    <div class="md:col-span-2 grid md:grid-rows-2 gap-y-1">
+      <GridImage src={multiporWestLayer1Image} alt="The first layer of Multipor blocks progressing up the wall." className="object-cover h-full w-full rounded md:rounded-bl-xl" />
+      <GridImage src={multiporWestLayer2Image} alt="The second layer of Multipor making its way up the towards the ridge." className="object-cover h-full w-full rounded md:rounded-bl-xl" />
+    </div>
+    <GridImage src={multiporWestLayer1WindowImage} alt="We used wood studs to temporarily support the Multipor above the window until the adhesive cured. The Multipor is light enough that no lintel is needed." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl" />
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
+    <GridImage src={multiporWestPlumbingBathroomImage} alt="We carved out the Multipor blocks to fit around the plumbing installation—luckily the material is quite soft and easily worked." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={multiporWestPlumbingKitchenImage} alt="Details around the plumbing installation for the kitchenette." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={multiporWestAnzeImage} alt="My cousin Anže, who was a crucial help during a few critical phases of the project, including the Multipor installation along the west wall. Here he is holding a block with grooves carved in to fit around water supply lines." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <CaptionImage src={multiporWestCuringImage} alt="The second layer of Multipor freshly installed, with adhesive still curing." className="mt-10 object-cover object-center max-h-[500px]"/>
+
+</section>
+
+<section class="mt-20">
+  <h3 class="text-2xl">Multipor part 3: concrete blocking for radiators</h3>
+  <div class="mt-5">
+    <p>Multipor is nonstructural and too soft and crumbly to anchor meaningful loads to. So before installing radiators into the Multipor wall, I poured two concrete columns to support the radiator. Overkill perhaps, but they definitely got the job done.</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-12 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={radiatorConcreteHolesImage} alt="These two vertical channels cut into the Multipor wall will hold concrete columns supporting a radiator (Multipor is nonstructural and can't hold the radiator). The holes are keyed outward for a better mechanical bond between Multipor and concrete." className="md:col-span-7 object-cover w-full h-full"/>
+    <GridImage src={radiatorConcreteRebarImage} alt="I added rebar stakes into the exterior wall and concrete floor slab as additional structural support, so as to (hopefully) lessen the Multipor's structural role." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={radiatorConcreteFormsClosedImage} alt="The forms holding the concrete, made of OSB with bracing fastened to the wooden sleepers in the subfloor's substructure." className="md:col-span-full md:row-span-2 object-cover w-full h-full"/>
+    <GridImage src={radiatorConcreteConcreteBucketImage} alt="Concrete, ready for pouring." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={radiatorConcreteSawzallImage} alt="A sawzall with the blade removed makes for a great concrete vibrator." className="md:col-span-7 object-cover w-full h-full"/>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={radiatorConcreteCuredImage} alt="The cured concrete support posts, ready to support a future radiator." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={radiatorsAndrejEliImage} alt="Jumping ahead to radiator installation." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={radiatorsAndrejAndrejEliImage} alt="Jumping ahead to radiator installation." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+</section>
+
+<section class="mt-20">
+
+  <h3 class="text-2xl">Multipor part 4: finishing the west wall</h3>
+  <div class="mt-5">
+    <p>We finished the west Multipor wall like the north and south walls: a base coat of Multipor adhesive embedded in fiberglass mesh, followed by a finish coat, followed by some touch-up with leveling compound and then paint. For more on Multipor, see part 1, covering the north and south wall installation.</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={multiporWestFinishingInProgressImage} alt="The beginning of the base coat, which is embedded in a fiberglass mesh, like for a classic lime-cement render finish." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={multiporWestFinishingLadderImage} alt="The base coat progressing along the wall" className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={multiporWestFinishingProfileImage} alt="A metal reinforcing bead is placed on along corners, and embedded into the base coat." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={multiporWestFinishingutilityKnifeImage} alt="The fiberglass reinforcing mesh embedded in the base coat helps prevent cracking." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={multiporWestFinishingBendImage} alt="Details around the windows, where the wall is shaped into a rounded reveal." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={multiporWestFinishingBaseCoatCompleteImage} alt="The completed base coat. (Careful readers might notice the OSB subfloor is suddenly installed—I'm jumping around a bit chronologically for logical consistency, and will cover the subfloor installation in a later section.)" className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-5 md:grid-rows-[600px] gap-1">
+    <div class="md:col-span-3 grid md:grid-rows-2 gap-y-1">
+      <GridImage src={multiporWestFinishingEliTrowelFinishCoatImage} alt="Trowelling on the finish coat—the transport dolly makes for a convenient mobile chair." className="object-cover h-full w-full rounded md:rounded-tl-xl" />
+      <GridImage src={multiporWestFinishingTouchUpImage} alt="Patching a few low spots I missed during the finish coat—the patches are fresh and visible, but will dry to the same color as the rest of the finish." className="object-cover h-full w-full rounded md:rounded-bl-xl" />
+    </div>
+    <GridImage src={multiporWestFinishingTouchUpSandingImage} alt="Sanding down rough spots with a drywall sanding block." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl" />
+  </div>
+
+</section>
+
+<section class="mt-20">
+
+  <h3 class="text-2xl">Multipor part 5: painting</h3>
+  <div class="mt-5">
+    <p>We painted the room with a so-called "natural" limewash paint made by Kreidezeit GmbH, composed of marble lime hydrate, marble powder, sinter water, and methyl cellulose as a binding agent and thickener.</p>
+    <p class="mt-2">We chose a limewash paint for for its vapor diffusivity, natural composition (the lack of VOCs, organic solvents, synthetic resins, etc. made sense in a small, enclosed space), good bond to the masonry substrate, and because the high alkalinity dramaticaly reduces the risk of mold.</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-12 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={multiporWestFinishingEliPaintRollerImage} alt="Painting the wall—the roller and extension pole come in handy for the high areas." className="md:col-span-7 object-cover w-full h-full"/>
+    <GridImage src={multiporWestFinishingXpsAndPaintCansImage} alt="We painted the north and south walls together with the west wall." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={multiporWestFinishingPaintedImage} alt="The completed finish coat." className="md:col-span-full md:row-span-2 object-cover w-full h-full"/>
+    <GridImage src={multiporWestFinishingMartinMaskingTapeImage} alt="All done! Martin, who helped throughout the painting process, is removing masking tape after we finished painting." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={multiporWestFinishingCompleteImage} alt="The painted west wall." className="md:col-span-7 object-cover w-full h-full"/>
+  </div>
+
+</section>

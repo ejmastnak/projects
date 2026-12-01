@@ -1,9 +1,23 @@
 ---
 import "@/assets/css/tailwind.css";
 import Nav from '@/components/Nav.astro'
+import TableOfContents from '@/components/TableOfContents.astro'
+import MobileTableOfContents from '@/components/MobileTableOfContents.astro'
 
-interface Props { string, title: string, description: string, }
-const { title, description, } = Astro.props as Props;
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props { 
+  title: string;
+  description: string;
+  wide?: boolean;
+  headings?: Heading[];
+}
+
+const { title, description, headings, wide=false } = Astro.props as Props;
 ---
 <html lang="en" class="no-js">
   <head>
@@ -18,10 +32,25 @@ const { title, description, } = Astro.props as Props;
     <title>{title}</title>
   </head>
 
-  <body class="bg-[#fafaf0]">
+  <body class="bg-[#fafaf0] min-h-screen flex flex-col">
     <Nav />
-    <main class="max-w-7xl mx-auto relative">
-      <div class="max-w-5xl px-5 sm:px-8 py-8 sm:py-12 mx-auto">
+    <main class={`mx-auto relative flex-grow w-full ${wide ? '' : 'max-w-7xl'} ${headings ? 'lg:flex lg:flex-row-reverse' : ''}`}>
+
+      <!-- MobileTableOfContents -->
+      { headings &&
+      <div class="lg:hidden sticky top-[var(--header-height)]">
+        <MobileTableOfContents headings={headings}/>
+      </div>
+      }
+
+      <!-- TableOfContents -->
+      { headings &&
+      <div class="hidden lg:block shrink-0">
+        <TableOfContents className="sticky top-[var(--toc-height)] max-h-[var(--toc-max-height)] pl-16" headings={headings} />
+      </div>
+      }
+
+      <div class={`${wide ? '' : 'max-w-5xl px-5 sm:px-8'} py-8 sm:py-12 mx-auto`}>
         <slot />
       </div>
     </main>

@@ -46,3 +46,16 @@
     font-display: swap;
   }
 }
+
+:root {
+  --header-height: 4.0rem;
+  --toc-height: calc(var(--header-height) + 2.0rem);
+  --toc-max-height: calc(100vh - var(--toc-height));
+  --mobile-toc-height: 3.5rem;
+}
+
+@layer components {
+  .anchor {
+    @apply scroll-mt-[calc(var(--header-height)_+_var(--mobile-toc-height)_+_0.5rem)] md:scroll-mt-[calc(var(--header-height)_+_0.5rem)];
+  }
+}

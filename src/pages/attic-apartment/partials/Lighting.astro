@@ -1,0 +1,69 @@
+---
+import GridImage from '@/components/GridImage.astro'
+import CaptionImage from '@/components/CaptionImage.astro'
+
+// Ridge lights
+import ridgeLightsRidgeSoffitImage from '@/assets/img/attic-apartment/22-ceiling-lights/01-ridge-soffit.jpg'
+import ridgeLightsRidgeSoffitDriverImage from '@/assets/img/attic-apartment/22-ceiling-lights/02-ridge-soffit-driver.jpg'
+import ridgeLightsMartinWithDrillImage from '@/assets/img/attic-apartment/22-ceiling-lights/03-martin-with-drill.jpg'
+import ridgeLightsCablesImage from '@/assets/img/attic-apartment/22-ceiling-lights/04-cables.jpg'
+import ridgeLightsStuboutsImage from '@/assets/img/attic-apartment/22-ceiling-lights/05-stubouts.jpg'
+import ridgeLightsMartinNailgunImage from '@/assets/img/attic-apartment/22-ceiling-lights/06-martin-nailgun.jpg'
+import ridgeLightsWiringImage from '@/assets/img/attic-apartment/22-ceiling-lights/07-wiring.jpg'
+import ridgeLightsWiring2Image from '@/assets/img/attic-apartment/22-ceiling-lights/08-wiring-2.jpg'
+import ridgeLightsCompleteImage from '@/assets/img/attic-apartment/22-ceiling-lights/09-complete.jpg'
+
+// Track lights
+import trackLightsLightsInBoxImage from '@/assets/img/attic-apartment/23-track-lights/00-lights-in-box.jpg'
+import trackLightsStuboutImage from '@/assets/img/attic-apartment/23-track-lights/01-stubout.jpg'
+import trackLightsPigtailImage from '@/assets/img/attic-apartment/23-track-lights/02-pigtail.jpg'
+import trackLightsGroundImage from '@/assets/img/attic-apartment/23-track-lights/03-ground.jpg'
+import trackLightsCoverImage from '@/assets/img/attic-apartment/23-track-lights/04-cover.jpg'
+import trackLightsDriverImage from '@/assets/img/attic-apartment/23-track-lights/05-driver.jpg'
+import trackLightsCompleteImage from '@/assets/img/attic-apartment/23-track-lights/06-complete.jpg'
+import trackLightsNightLightsImage from '@/assets/img/attic-apartment/23-track-lights/07-night-lights.jpg'
+
+---
+
+<section class="mt-20">
+  <h2 class="text-3xl">Ceiling ridge lights</h2>
+  <div class="mt-5">
+    <p>We installed recessed lights along the length of the ceiling ridge. We first built out a lowered "soffit" at the top of the ridge, which created a flat cavity, into which we could then run cable and install the recessed lights. The lowered soffit also provides a cavity for ventilation of the LED lights' drivers—according to the manufacturer, the lights should have at least 50 mm (2 inches) clear space above.</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-12 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
+    <GridImage src={ridgeLightsRidgeSoffitImage} alt="Test-fitting the OSB soffit that creates the cavity at the ridge into which we will recess the lights." className="md:col-span-7 object-cover w-full h-full"/>
+    <GridImage src={ridgeLightsRidgeSoffitDriverImage} alt="Attaching the soffit to the ridge." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={ridgeLightsMartinWithDrillImage} alt="Martin with the drill and hole saw we used to drill the holes that would hold the recessed lights." className="md:col-span-full md:row-span-2 object-cover w-full h-full"/>
+    <GridImage src={ridgeLightsCablesImage} alt="Running electrical cable from hole to hole to power the lights." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={ridgeLightsMartinNailgunImage} alt="Martin attaching tongue and groove finish ceiling to the OSB soffit." className="md:col-span-7 object-cover w-full h-full"/>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={ridgeLightsStuboutsImage} alt="Completed cabling, with stub-outs protruding from the light holes, ready to supply the lights." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={ridgeLightsWiringImage} alt="Wiring the recessed lights." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={ridgeLightsCompleteImage} alt="Jumping ahead a bit, here are the completed overhead lights." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover object-top"/>
+  </div>
+
+
+</section>
+
+<section class="mt-20">
+  <h2 class="text-3xl">Track lights along beams</h2>
+  <div class="mt-5">
+    <p>We installed track lights along the attic's main structural to serve as accent lights. The lights can slide along an aluminum track mounted on the beams, and can also pivot on a ball joint.</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-12 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={trackLightsLightsInBoxImage} alt="The freshly-delivered track lights, still in their original packaging." className="md:col-span-7 object-cover w-full h-full"/>
+    <GridImage src={trackLightsStuboutImage} alt="Electrical wire comes out of the wall at the beam to supply the track lights." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={trackLightsGroundImage} alt="Making the connections to the terminal block that powers the track lights." className="md:col-span-full md:row-span-2 object-cover w-full h-full"/>
+    <GridImage src={trackLightsPigtailImage} alt="Adding a service loop to the wire (the loop gives some extra length in case of future maintenance or rewiring)." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={trackLightsCoverImage} alt="The completed terminal block—you can see the protruding copper tabs, which attach to copper rails in the track." className="md:col-span-7 object-cover w-full h-full"/>
+  </div>
+
+  <!-- <TmpImage src={trackLightsDriverImage} alt="Attaching the track to the beam."/> -->
+
+  <CaptionImage src={trackLightsNightLightsImage} alt="The installed track lights. A three-way switch by the bed lets you turn the lights off from in bed." className="mt-10 w-full max-w-3xl object-cover object-top mx-auto max-h-[500px]"/>
+
+</section>

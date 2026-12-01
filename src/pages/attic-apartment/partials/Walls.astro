@@ -1,0 +1,185 @@
+---
+import GridImage from '@/components/GridImage.astro'
+import CaptionImage from '@/components/CaptionImage.astro'
+
+// Framing
+import framingLaserLayoutImage from '@/assets/img/attic-apartment/13-framing/01-laser-layout.jpg'
+import framingBottomPlateImage from '@/assets/img/attic-apartment/13-framing/02-bottom-plate.jpg'
+import framingStudsImage from '@/assets/img/attic-apartment/13-framing/03-studs.jpg'
+import framingLevelImage from '@/assets/img/attic-apartment/13-framing/level.jpg'
+
+// Sheathing
+import sheathingFirstPieceImage from '@/assets/img/attic-apartment/15-osb-sheathing/01-first-piece.jpg'
+import sheathingInProgressImage from '@/assets/img/attic-apartment/15-osb-sheathing/03-in-progress.jpg'
+import sheathingMartinDrillingImage from '@/assets/img/attic-apartment/15-osb-sheathing/04-martin-drilling.jpg'
+import sheathingJigsawImage from '@/assets/img/attic-apartment/15-osb-sheathing/05-jigsaw.jpg'
+import sheathingJigsawHoleImage from '@/assets/img/attic-apartment/15-osb-sheathing/06-jigsaw-hole.jpg'
+import sheathingCompleteImage from '@/assets/img/attic-apartment/15-osb-sheathing/07-complete.jpg'
+
+// Wall insulation
+import wallInsulationRollImage from '@/assets/img/attic-apartment/17-insulation-glasswool/01-roll.jpg'
+import wallInsulationLevelImage from '@/assets/img/attic-apartment/17-insulation-glasswool/02-level.jpg'
+import wallInsulationCuttingImage from '@/assets/img/attic-apartment/17-insulation-glasswool/03-cutting.jpg'
+import wallInsulationPanelImage from '@/assets/img/attic-apartment/17-insulation-glasswool/04-panel.jpg'
+import wallInsulationCompleteImage from '@/assets/img/attic-apartment/17-insulation-glasswool/05-complete.jpg'
+
+// Opaz
+import opazPortraitDozaImage from '@/assets/img/attic-apartment/16-opaz-walls/01-portrait-doza.jpg'
+import opazExteriorPerspectiveImage from '@/assets/img/attic-apartment/16-opaz-walls/02-exterior-perspective.jpg'
+import opazMiterSawLaserImage from '@/assets/img/attic-apartment/16-opaz-walls/03-miter-saw-laser.jpg'
+import opazExteriorLaserImage from '@/assets/img/attic-apartment/16-opaz-walls/04-exterior-laser.jpg'
+import opazConduitBeamImage from '@/assets/img/attic-apartment/16-opaz-walls/05-conduit-beam.jpg'
+import opazExteriorBeamConduitImage from '@/assets/img/attic-apartment/16-opaz-walls/05-exterior-beam-conduit.jpg'
+import opazPortraitCompleteImage from '@/assets/img/attic-apartment/16-opaz-walls/06-portrait-complete.jpg'
+
+// Sanding beams
+import sandingBeamsInProgressImage from '@/assets/img/attic-apartment/14-sanding-beams/01-in-progress.jpg'
+import sandingBeamsInProgressLadderImage from '@/assets/img/attic-apartment/14-sanding-beams/02-in-progress-ladder.jpg'
+import sandingBeamsGrinderSandingDustImage from '@/assets/img/attic-apartment/14-sanding-beams/03-grinder-sanding-dust.jpg'
+import sandingBeamsMartinOilingImage from '@/assets/img/attic-apartment/14-sanding-beams/04-martin-oiling.jpg'
+
+// Ceiling opaz
+import ceilingOpazMaterialsImage from '@/assets/img/attic-apartment/21-ceiling-opaz/01-materials.jpg'
+import ceilingOpazMartinNailgunImage from '@/assets/img/attic-apartment/21-ceiling-opaz/02-martin-nailgun.jpg'
+import ceilingOpazNailgunImage from '@/assets/img/attic-apartment/21-ceiling-opaz/02-nailgun.jpg'
+import ceilingOpazHammerJigImage from '@/assets/img/attic-apartment/21-ceiling-opaz/03-hammer-jig.jpg'
+import ceilingOpazBottomCompleteImage from '@/assets/img/attic-apartment/21-ceiling-opaz/04-bottom-complete.jpg'
+import ceilingOpazCeilingNailgunImage from '@/assets/img/attic-apartment/21-ceiling-opaz/05-ceiling-nailgun.jpg'
+import ceilingOpazOshaLadderImage from '@/assets/img/attic-apartment/21-ceiling-opaz/05-osha-ladder.jpg'
+import ceilingOpazSector2InProgressImage from '@/assets/img/attic-apartment/21-ceiling-opaz/05-sector-2-in-progress.jpg'
+import ceilingOpazSector1CompleteImage from '@/assets/img/attic-apartment/21-ceiling-opaz/06-sector-1-complete.jpg'
+import ceilingOpazFinalStripBevelImage from '@/assets/img/attic-apartment/21-ceiling-opaz/07-final-strip-bevel.jpg'
+import ceilingOpazCompleteImage from '@/assets/img/attic-apartment/21-ceiling-opaz/08-complete.jpg'
+import ceilingOpazSawImage from '@/assets/img/attic-apartment/21-ceiling-opaz/saw-2.jpg'
+
+---
+
+<section class="mt-20">
+  <h2 class="text-3xl">Framing</h2>
+  <div class="mt-5">
+    <p>The partition wall (between the finished living space and the rest of the unfinished attic) is framed using standard stud framing techniques, with three nuances:</p>
+    <ul class="mt-2 ml-5 list-disc">
+      <li>We used 50 mm x 80 mm studs—the closest commonly available dimension in Slovenia to the USA's ubiquitous 2 x 4.</li>
+      <li>The studs are placed 625 mm on center (about 24 inches) to match the standard width of sheet goods in the EU.</li>
+      <li>We built the walls in place (rather than building on the floor and tilting them up into place, as is common in commercial platform frame construction) for two reasons: (1) building in place made it easer to match the slopped roof; and (2) I'm a one-man crew and would struggle to lift a full wall into place.</li>
+    </ul>
+  </div>
+
+  <div class="mt-2 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={framingLaserLayoutImage} alt="Using a laser level to lay out the position of the top and bottom plates." className="md:col-span-6 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={framingBottomPlateImage} alt="Installing the top and bottom plates (the bottom plate is notched to allow conduit to come up into the wall)." className="md:col-span-6 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={framingLevelImage} alt="Verifying the studs are level." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={framingStudsImage} alt="The studs installed." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+  </div>
+  
+  <CaptionImage src={framingStudsImage} alt="A second look at the framed partition wall." className="hidden md:block mt-10 w-full max-w-3xl object-cover object-top mx-auto max-h-[500px]"/>
+
+</section>
+
+<section class="mt-20">
+  <h2 class="text-3xl">Sheathing the interior walls</h2>
+  <div class="mt-5">
+    <p>We sheathed interior walls on one side with 12.5 mm tongue-and-groove OSB. This helps tie the wall together structurally, even if it is not a load-bearing wall, is a convenient nailing and mounting surface, and makes it easier to install electrical outlets.</p>
+    <p class="mt-2">We fastened the sheathing to the studs with screws (nails fired from a pneumatic nailgun are more conventional and faster, but I didn't own a framing nailgun at the time of this job).</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-5 md:grid-rows-[600px] gap-1">
+    <GridImage src={sheathingFirstPieceImage} alt="The first piece of sheathing going up on the main partition wall." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-l-xl"/>
+    <div class="md:col-span-3 grid md:grid-rows-2 gap-y-1">
+      <GridImage src={sheathingInProgressImage} alt="Sheathing of the main partition wall halfway complete." className="object-cover h-full w-full rounded md:rounded-tr-xl"/>
+      <GridImage src={sheathingMartinDrillingImage} alt="Martin fastening the OSB to the studs—we worked together on the sheathing—I did the cutting and he did the fastening." className="object-cover h-full w-full rounded md:rounded-br-xl"/>
+    </div>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={sheathingJigsawImage} alt="Using a jigsaw to cut a hole for electrical outlets." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={sheathingJigsawHoleImage} alt="A hole cut in the OSB sheathing for an electrical box that will hold outlets and switches." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={sheathingCompleteImage} alt="The completed sheathing of the main partition wall." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+</section>
+
+
+<section class="mt-20">
+  <h2 class="text-3xl">Insulating the main partition wall</h2>
+  <div class="mt-5">
+    <p>We insulated the main partition wall between the finished living space and the rest of the unfinished attic with glass wool placed between the wall studs.</p>
+  </div>
+
+  <div class="mt-2 grid md:grid-cols-12 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={wallInsulationCuttingImage} alt="Using a straightedge to cut the glass wool to width." className="md:col-span-7 object-cover w-full h-full"/>
+    <GridImage src={wallInsulationLevelImage} alt="Using a straightedge to cut the glass wool to width." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={wallInsulationRollImage} alt="A batt of glass wool, rolled out and ready for installation." className="md:col-span-full md:row-span-2 object-cover w-full h-full"/>
+    <GridImage src={wallInsulationPanelImage} alt="Installing insulation around the conduit near the future electrical panel." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={wallInsulationCompleteImage} alt="All done! The insulation installed in the main partition wall, which is now ready for the tongue and groove wall finish, installed next." className="md:col-span-7 object-cover w-full h-full"/>
+  </div>
+
+</section>
+
+<section class="mt-20">
+  <h2 class="text-3xl">Tounge and groove wall finish</h2>
+  <div class="mt-5">
+    <p>We finished the interior walls with 12 mm spruce tongue and grove boards. We're lucky to have a supplier just a few kilometers from us! The boards were installed with 18 gauge brad nails fired from a pneumatic brad nailer and finished with linseed oil.</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-5 md:grid-rows-[600px] gap-1">
+    <div class="md:col-span-3 grid md:grid-rows-2 gap-y-1">
+      <GridImage src={opazMiterSawLaserImage} alt="The miter saw proved invaluable for making the angled cuts needed to match the slope of the roof. (I didn't own a miter saw before, and bought one specifically for this job.)" className="object-cover h-full w-full rounded md:rounded-tl-xl"/>
+      <GridImage src={opazExteriorPerspectiveImage} alt="We used the same tongue and groove sheathing for the exterior of the main partition wall." className="object-cover h-full w-full rounded md:rounded-bl-xl"/>
+    </div>
+    <GridImage src={opazPortraitDozaImage} alt="The first boards going up on the main partition wall. The natural wood grain makes for a warm, cozy interior." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl"/>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={opazExteriorLaserImage} alt="We used a laser level to ensure the boards were aligned on either side of the doorway." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={opazConduitBeamImage} alt="It took some scribing and jigsaw heroics to match the tongue and groove boards to the contours of the main structural beams." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={opazPortraitCompleteImage} alt="The completed tongue and groove finish on the interior wall." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+</section>
+
+<section class="mt-20">
+  <h2 class="text-3xl">Interlude: refinishing timber beams</h2>
+  <div class="mt-5">
+    <p>The roof is built with heavy timber framing, and we chose to leave the heavy timber beams exposed as an intentional design detail. We made the beams presentable by first sanding down the rough-sawn surface with a flap disk attached to an angle grinder, then finishing the beams with linseed oil.</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={sandingBeamsInProgressImage} alt="Sanding the beams in progress—the sanded surface is on the left, and the original rough-sawn surface on the right." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={sandingBeamsInProgressLadderImage} alt="Most of the sanding was done on a ladder, so as to reach the beams." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={sandingBeamsMartinOilingImage} alt="Here is Martin finishing the beams with linseed oil—he took care of almost all oil-based finishing on the job-both the beams and the later tongue and groove wall finish." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={sandingBeamsGrinderSandingDustImage} alt="We addressed this relatively heavy-duty job using an angle grinder and flap disks, which are far more aggressive than a orbital sander. You can see all the flap disks we burned through on the job." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+</section>
+
+
+<section class="mt-20">
+  <h2 class="text-3xl">Tongue and groove ceiling finish</h2>
+  <div class="mt-5">
+    <p>The original ceiling in the attic came with a nice tongue and groove finish. We removed this and set it aside at the very start of the project so as to insulate the ceiling.
+    With the ceiling insulated, it's now time to reinstall the ceiling finish.</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={ceilingOpazMaterialsImage} alt="The original tongue and groove ceiling boards, ready for reinstallation." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={ceilingOpazSawImage} alt="Cutting the boards to length on the miter saw." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={ceilingOpazMartinNailgunImage} alt="Martin helped throughout the ceiling finish process. Here he is attaching the first few boards with an 18 gauge pneumatic brad nailer." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={ceilingOpazNailgunImage} alt="Nailing a starter course in place..." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
+    <GridImage src={ceilingOpazHammerJigImage} alt="We used a jig made from a piece of tongue and groove OSB to fit the boards tightly. (Hitting the boards directly with a hammer would cause them to split, but the OSB jig fits over the boards and distributes force sufficiently safely.)" className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={ceilingOpazFinalStripBevelImage} alt="The first and final pieces need to be beveled to match the slope of the ceiling." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={ceilingOpazCeilingNailgunImage} alt="Martin wiping down the ceiling before installing the tongue and groove boards." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={ceilingOpazBottomCompleteImage} alt="The first bottom sector almost complete!" className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={ceilingOpazSector2InProgressImage} alt="Here we've brought out the more sensible A-frame ladder." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={ceilingOpazSector1CompleteImage} alt="Almost done! Martin is sweeping away sawdust and residual construction waste before wrapping up for the day." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={ceilingOpazOshaLadderImage} alt="Our not-quite-OSHA-approved setup for reaching the start of the top sector. (I didn't lean the ladder higher up the ceiling at a more comfortable angle because it would risk puncturing the vapor barrier, which has only soft insulation underneath. Although I'm not sure why we didn't use a self-supporting A-frame ladder; perhaps we were playing around intentionally.)" className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  
+</section>

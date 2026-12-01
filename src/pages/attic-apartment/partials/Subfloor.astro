@@ -1,0 +1,143 @@
+---
+import CaptionImage from '@/components/CaptionImage.astro'
+import GridImage from '@/components/GridImage.astro'
+
+// Subfloor
+import subfloorGridFancyImage from '@/assets/img/attic-apartment/02-subfloor/grid-fancy.jpg'
+import subfloorGridImage from '@/assets/img/attic-apartment/02-subfloor/grid.jpg'
+import subfloorLaserImage from '@/assets/img/attic-apartment/02-subfloor/laser.jpg'
+import subfloorSleepers1Image from '@/assets/img/attic-apartment/02-subfloor/sleepers-1.jpg'
+import subfloorSleepers2Image from '@/assets/img/attic-apartment/02-subfloor/sleepers-2.jpg'
+
+// Subfloor cleanup
+import subfloorCleanupDustpanImage from '@/assets/img/attic-apartment/10-subfloor-cleanup/01-dustpan.jpg'
+import subfloorCleanupPilesImage from '@/assets/img/attic-apartment/10-subfloor-cleanup/02-piles.jpg'
+import subfloorCleanupCleanVacuumImage from '@/assets/img/attic-apartment/10-subfloor-cleanup/03-clean-vacuum.jpg'
+import subfloorCleanupCompleteImage from '@/assets/img/attic-apartment/10-subfloor-cleanup/04-complete.jpg'
+
+// Subfloor insulation
+import subfloorInsulationMaterialsImage from '@/assets/img/attic-apartment/11-subfloor-insulation/01-materials.jpg'
+import subfloorInsulationBedCornerImage from '@/assets/img/attic-apartment/11-subfloor-insulation/02-bed-corner.jpg'
+import subfloorInsulationInProgressImage from '@/assets/img/attic-apartment/11-subfloor-insulation/03-in-progress.jpg'
+import subfloorInsulationInsulationCompleteImage from '@/assets/img/attic-apartment/11-subfloor-insulation/04-insulation-complete.jpg'
+import subfloorInsulationPaperInProgressImage from '@/assets/img/attic-apartment/11-subfloor-insulation/05-paper-in-progress.jpg'
+import subfloorInsulationPaperCompleteImage from '@/assets/img/attic-apartment/11-subfloor-insulation/06-paper-complete.jpg'
+
+// OSB subfloor
+import subfloorFirstBoardsImage from '@/assets/img/attic-apartment/12-subfloor-osb/01-first-boards.jpg'
+import subfloorInProgressImage from '@/assets/img/attic-apartment/12-subfloor-osb/02-in-progress.jpg'
+import subfloorDrillDriverImage from '@/assets/img/attic-apartment/12-subfloor-osb/03-drill-driver.jpg'
+import subfloorCompleteImage from '@/assets/img/attic-apartment/12-subfloor-osb/04-complete.jpg'
+import subfloorNotch1Image from '@/assets/img/attic-apartment/12-subfloor-osb/notch-1.jpg'
+import subfloorNotch2Image from '@/assets/img/attic-apartment/12-subfloor-osb/notch-2.jpg'
+
+// Flooring installation
+import floorInstallationReadyImage from '@/assets/img/attic-apartment/41-flooring-installation/01-ready.jpg'
+import floorInstallationTapeImage from '@/assets/img/attic-apartment/41-flooring-installation/02-tape.jpg'
+import floorInstallationJigImage from '@/assets/img/attic-apartment/41-flooring-installation/03-jig.jpg'
+import floorInstallationDriverImage from '@/assets/img/attic-apartment/41-flooring-installation/04-driver.jpg'
+import floorInstallationSawImage from '@/assets/img/attic-apartment/41-flooring-installation/05-saw.jpg'
+import floorInstallationProgressImage from '@/assets/img/attic-apartment/41-flooring-installation/06-progress.jpg'
+import floorInstallationBedroomImage from '@/assets/img/attic-apartment/41-flooring-installation/07-bedroom.jpg'
+import floorInstallationPuttyImage from '@/assets/img/attic-apartment/41-flooring-installation/08-putty.jpg'
+import floorInstallationFilledHolesImage from '@/assets/img/attic-apartment/41-flooring-installation/09-filled-holes.jpg'
+import floorInstallationSanderImage from '@/assets/img/attic-apartment/41-flooring-installation/10-sander.jpg'
+import floorInstallationCompleteFloorImage from '@/assets/img/attic-apartment/41-flooring-installation/11-complete-floor.jpg'
+
+// Floor finishing
+import floorFinishReadyImage from '@/assets/img/attic-apartment/42-flooring-finishing/01-ready.jpg'
+import floorFinishMaterialsSealerImage from '@/assets/img/attic-apartment/42-flooring-finishing/02-materials-sealer.jpg'
+import floorFinishRollerSealerImage from '@/assets/img/attic-apartment/42-flooring-finishing/03-roller-sealer.jpg'
+import floorFinishSealedImage from '@/assets/img/attic-apartment/42-flooring-finishing/04-sealed.jpg'
+import floorFinishSandingImage from '@/assets/img/attic-apartment/42-flooring-finishing/05-sanding.jpg'
+import floorFinishCleaningPortraitImage from '@/assets/img/attic-apartment/42-flooring-finishing/06-cleaning-portrait.jpg'
+import floorFinishAirgunImage from '@/assets/img/attic-apartment/42-flooring-finishing/07-airgun.jpg'
+import floorFinishMaterialsFinishImage from '@/assets/img/attic-apartment/42-flooring-finishing/08-materials-finish.jpg'
+import floorFinishRollerCloseupImage from '@/assets/img/attic-apartment/42-flooring-finishing/09-roller-closeup.jpg'
+import floorFinishRollerFinishImage from '@/assets/img/attic-apartment/42-flooring-finishing/10-roller-finish.jpg'
+import floorFinishFinishWetImage from '@/assets/img/attic-apartment/42-flooring-finishing/11-finish-wet.jpg'
+import floorFinishCompleteImage from '@/assets/img/attic-apartment/42-flooring-finishing/12-complete.jpg'
+
+
+---
+
+<section class="mt-20">
+  <h2 class="text-3xl">Subfloor</h2>
+  <div class="mt-5">
+    <p>
+    The subfloor is built on a substructure of sleepers fastened to the concrete floor slab. The sleepers are leveled with a laser level and shims, creating a level, planar surface above the slab (which was rather roughly poored and is far from planar!). Polyurethane foam under the sleepers provides additional support from below.
+    A perpendicular layer of slats placed across the sleepers gives the floor improved elasticity/bounciness, making the floor more pleasant underfoot.
+    The grid was later covered with tongue and groove OSB subfloor.
+    </p>
+    <p class="mt-2">
+    In hindsight, building the subfloor substructure this early was a mistake.
+    We should have built it only after completing masonry work on walls and insulating the ceiling, in which case the subfloor wouldn't have gotten as dirty from construction waste nor gotten in the way underfoot.
+    </p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={subfloorLaserImage} alt="We used a laser level and chalkline to lay out the grid's position on the floor slab." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={subfloorSleepers1Image} alt='The first sleepers being attached to the concrete floor slab. The sleepers are attached with the Slovene equivalent of TapCon screws ("Turbo vijaki") drilled directly into the concrete, with shims used to level the sleepers. Polyurethane spray foam under the sleepers provides additional support.' className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={subfloorSleepers2Image} alt="Nearing completion of the sleepers. The tripod held the laser level that we used to level the sleepers." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={subfloorGridImage} alt="The completed subfloor substructure, with slats placed perpendicularly across the sleepers for added springiness. Spray foam has been added under the sleepers for additional support from below." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <CaptionImage src={subfloorGridFancyImage} alt="Perspective image from floor height showing the subfloor's grid substructure." className="mt-10 object-cover max-h-[500px] max-w-3xl mx-auto"/>
+
+</section>
+
+<section class="mt-20">
+  <h3 class="text-2xl">Interlude: cleaning up the subfloor substructure</h3>
+  <div class="mt-5">
+    <p>We built the subfloor substructure far earlier than necessary. Result: tons of construction waste accumulating around and under the substructure, which needed to be cleaned up before installing the subfloor.</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-5 md:grid-rows-[600px] gap-1">
+    <div class="md:col-span-3 grid md:grid-rows-2 gap-y-1">
+      <GridImage src={subfloorCleanupDustpanImage} alt="Lots of construction waste accumulated under and around the subfloor substructure." className="object-cover h-full w-full rounded md:rounded-tl-xl" />
+      <GridImage src={subfloorCleanupPilesImage} alt="We first collected the waste in rough piles, which we removed with a dust pan..." className="object-cover h-full w-full rounded md:rounded-bl-xl" />
+    </div>
+    <GridImage src={subfloorCleanupCleanVacuumImage} alt="...followed by a second pass with a shop vac." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl" />
+  </div>
+
+  <CaptionImage src={subfloorCleanupCompleteImage} alt="Done! The cleaned-out subfloor, ready for insulation and the subfloor." className="mt-10 rounded-xl object-cover max-h-[500px] max-w-3xl mx-auto"/>
+
+</section>
+
+<section class="mt-20">
+  <h3 class="text-2xl">Insulating the subfloor</h3>
+  <div class="mt-5">
+    <p>We insulated the subfloor with scraps of mineral wool we had lying around from insulating the ceiling and previous work on the property. This step was not particularly necessary from a building physics perspective because the living space below is heated.
+    But it probably provided some token acoustic insulation, and if nothing else was a great way to dispose of all of the scraps we had lying around in an at least marginally useful manner, rather than hauling them to the dump.</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-12 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip max-w-4xl">
+    <GridImage src={subfloorInsulationMaterialsImage} alt="The mineral wool scraps we would use to insulate the subfloor. This is a mixture of glass and rock wool from insulating the ceiling and previous work on the property." className="md:col-span-7 object-cover w-full h-full"/>
+    <GridImage src={subfloorInsulationBedCornerImage} alt="The first pieces of glass wool packed into the subfloor substructure." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={subfloorInsulationInProgressImage} alt="The subfloor insulation 80% complete." className="md:col-span-full md:row-span-2 object-cover w-full h-full"/>
+    <GridImage src={subfloorInsulationInsulationCompleteImage} alt="All done! The completed subfloor insulation." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={subfloorInsulationPaperInProgressImage} alt="We added a layer of heavy-duty construction paper over the insulation to contain the glass wool, and as an underlayment for the subfloor." className="md:col-span-7 object-cover w-full h-full"/>
+  </div>
+
+  <CaptionImage src={subfloorInsulationPaperCompleteImage} alt="The insulated subfloor covered with construction paper, ready for the OSB subfloor." className="mt-10 rounded-xl object-cover max-h-[500px] max-w-3xl mx-auto"/>
+
+</section>
+
+<section class="mt-20">
+  <h3 class="text-2xl">Installing the OSB subfloor</h3>
+  <div class="mt-5">
+    <p>We used a single layer of 22 mm (a bit under 1 inch) tongue and groove OSB for the subfloor. 
+    The sleepers in the subfloor substructure an spaced to match the factor dimensions of the OSB boards.</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-12 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip max-w-4xl">
+    <GridImage src={subfloorFirstBoardsImage} alt="Test-fitting the first few subfloor boards." className="md:col-span-7 object-cover w-full h-full"/>
+    <GridImage src={subfloorInProgressImage} alt="The installation of the OSB subfloor in progress." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={subfloorDrillDriverImage} alt="We fastened the subfloor to the substructure with screws. (Nails fired from a pneumatic nailgun are more conventional and faster, but I didn't own a framing nailgun at the time of this job. I did own an 18 gauge brad nailer, which will feature prominently when we get to finish work, but a brad nailer is not strong enough to attach the subfloor—you'd want a 15 or 16 gauge framing nailer.)" className="md:col-span-full md:row-span-2 object-cover w-full h-full"/>
+    <GridImage src={subfloorNotch1Image} alt="Detail showing the process of notching the subfloor to fit around electrical conduit coming up out of the floor." className="md:col-span-5 object-cover w-full h-full"/>
+    <GridImage src={subfloorNotch2Image} alt="The notched board fitting nicely around the conduit." className="md:col-span-7 object-cover w-full h-full"/>
+  </div>
+
+  <CaptionImage src={subfloorCompleteImage} alt="The completed OSB subfloor." className="mt-10 rounded-xl object-cover max-h-[500px] max-w-3xl mx-auto"/>
+
+</section>

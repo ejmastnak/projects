@@ -1,0 +1,41 @@
+---
+import GridImage from '@/components/GridImage.astro'
+import CaptionImage from '@/components/CaptionImage.astro'
+import { Image } from 'astro:assets';
+
+// Prep
+import beforeImage from '@/assets/img/attic-apartment/01-cleanup/before.jpg'
+import prepBarrierImage from '@/assets/img/attic-apartment/01-cleanup/barrier.jpg'
+import prepCleanedImage from '@/assets/img/attic-apartment/01-cleanup/cleaned.jpg'
+import prepCleaned2Image from '@/assets/img/attic-apartment/01-cleanup/cleaned-2.jpg'
+import prepOpazImage from '@/assets/img/attic-apartment/01-cleanup/opaz.jpg'
+import prepPlanksImage from '@/assets/img/attic-apartment/01-cleanup/planks.jpg'
+import prepStarmixImage from '@/assets/img/attic-apartment/01-cleanup/starmix.jpg'
+
+---
+
+<section class="mt-20">
+  <h2 class="text-3xl">Clean-up and prep</h2>
+  <div class="mt-5">
+    <p>
+    The job began by emptying the attic the residual junk that tends to accumulated in attics.
+    Next we removed the existing tongue and groove finish ceiling and stored it for future use, then removed the underlying foam sheet material (a makeshift weather barrier?) to expose the rafters.
+    </p>
+    <p class="mt-2">
+    After exposing the rafters, we cleaned the area between the rafters of spiderwebs, residual construction waste from the roofing process, and all manner of other dirt, and finally cleaned the concrete floor slab with a shopvac.
+    </p>
+  </div>
+
+  <section class="mt-10">
+    <div class="mt-2 grid md:grid-cols-12 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
+      <GridImage src={prepOpazImage} alt="The initial state of the project after emptying the attic: a concrete slab floor, and a tongue and groove finish ceiling over uninsulated rafters." className="md:col-span-7 object-cover w-full h-full" />
+      <GridImage src={prepBarrierImage} alt="The finish ceiling removed, showing the foam-like sheet material placed between the finisih ceiling and rafters (perhaps this was a makeshift air or moisture barrier?)." className="md:col-span-5 object-cover w-full h-full" />
+      <GridImage src={beforeImage} alt="The attic when beginning the project." className="md:col-span-full md:row-span-2 object-cover w-full h-full" />
+      <GridImage src={prepPlanksImage} alt="The bare, uninsulated rafters, with the exterior board sheathing visible above the rafters." className="md:col-span-5 object-cover w-full h-full" />
+      <GridImage src={prepStarmixImage} alt="The cleaned floor after finishing the finish ceiling removal. The tripod will later hold a laser level." className="md:col-span-7 object-cover w-full h-full" />
+    </div>
+  </section>
+
+  <CaptionImage src={prepCleaned2Image} alt="The cleaned floor after finishing the finish ceiling removal. The tripod will later hold a laser level." className="mt-8 object-cover w-full max-h-[600px]"/>
+
+</section>

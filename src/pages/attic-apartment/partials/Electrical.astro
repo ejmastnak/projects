@@ -1,0 +1,131 @@
+---
+import GridImage from '@/components/GridImage.astro'
+import CaptionImage from '@/components/CaptionImage.astro'
+
+// Electrical
+import electricalFloorConduitImage from '@/assets/img/attic-apartment/18-electrical-outlets/floor-conduit.jpg'
+
+// Ethernet...
+import electricalEthernetScrewdriverImage from '@/assets/img/attic-apartment/18-electrical-outlets/ethernet/01-ethernet-screwdriver.jpg'
+import electricalEthernetScrewdriverCloseImage from '@/assets/img/attic-apartment/18-electrical-outlets/ethernet/02-ethernet-screwdriver-close.jpg'
+import electricalEthernetOutletsPortraitImage from '@/assets/img/attic-apartment/18-electrical-outlets/ethernet/03-ethernet-outlets-portrait.jpg'
+import electricalEthernetFixturesImage from '@/assets/img/attic-apartment/18-electrical-outlets/ethernet/04-ethernet-fixtures.jpg'
+import electricalEthernetCompleteImage from '@/assets/img/attic-apartment/18-electrical-outlets/ethernet/05-ethernet-complete.jpg'
+
+// Junction box...
+import electricalJunctionHoleImage from '@/assets/img/attic-apartment/18-electrical-outlets/junction/01-junction-hole.jpg'
+import electricalJunctionBoxImage from '@/assets/img/attic-apartment/18-electrical-outlets/junction/02-junction-box.jpg'
+import electricalJunctionStuboutsImage from '@/assets/img/attic-apartment/18-electrical-outlets/junction/03-junction-stubouts.jpg'
+import electricalJunctionCompleteImage from '@/assets/img/attic-apartment/18-electrical-outlets/junction/04-junction-complete.jpg'
+
+// Multipor...
+import electricalMultiporStuboutsImage from '@/assets/img/attic-apartment/18-electrical-outlets/multipor/01-multipor-stubouts.jpg'
+import electricalMultiporFrameImage from '@/assets/img/attic-apartment/18-electrical-outlets/multipor/02-multipor-frame.jpg'
+import electricalMultiporOutletsImage from '@/assets/img/attic-apartment/18-electrical-outlets/multipor/03-multipor-outlets.jpg'
+import electricalMultiporFixturesImage from '@/assets/img/attic-apartment/18-electrical-outlets/multipor/04-multipor-fixtures.jpg'
+import electricalMultiporCompleteImage from '@/assets/img/attic-apartment/18-electrical-outlets/multipor/05-multipor-complete.jpg'
+
+// Opaz...
+import electricalOpazStuboutsImage from '@/assets/img/attic-apartment/18-electrical-outlets/opaz/01-opaz-stubouts.jpg'
+import electricalOpazFrameImage from '@/assets/img/attic-apartment/18-electrical-outlets/opaz/02-opaz-frame.jpg'
+import electricalOpazCompleteImage from '@/assets/img/attic-apartment/18-electrical-outlets/opaz/03-opaz-complete.jpg'
+import electricalOpazMartinCoverImage from '@/assets/img/attic-apartment/18-electrical-outlets/opaz/martin-cover.jpg'
+
+// Electrical panel
+import electricalPanelPreparationImage from '@/assets/img/attic-apartment/19-electrical-panel/01-preparation.jpg'
+import electricalPanelCablesRoutedImage from '@/assets/img/attic-apartment/19-electrical-panel/02-cables-routed.jpg'
+import electricalPanelInsulationImage from '@/assets/img/attic-apartment/19-electrical-panel/03-insulation.jpg'
+import electricalPanelOpazInProgressImage from '@/assets/img/attic-apartment/19-electrical-panel/04-opaz-in-progress.jpg'
+import electricalPanelOpazCompleteImage from '@/assets/img/attic-apartment/19-electrical-panel/05-opaz-complete.jpg'
+import electricalPanelPanelLevelImage from '@/assets/img/attic-apartment/19-electrical-panel/06-panel-level.jpg'
+import electricalPanelConduitImage from '@/assets/img/attic-apartment/19-electrical-panel/07-conduit.jpg'
+import electricalPanelWiresSeparatedImage from '@/assets/img/attic-apartment/19-electrical-panel/08-wires-separated.jpg'
+import electricalPanelServiceLoopsImage from '@/assets/img/attic-apartment/19-electrical-panel/09-service-loops.jpg'
+import electricalPanelGroundsImage from '@/assets/img/attic-apartment/19-electrical-panel/10-grounds.jpg'
+import electricalPanelLoopFidImage from '@/assets/img/attic-apartment/19-electrical-panel/12-loop-fid.jpg'
+import electricalPanelBreakersRailWithNotchImage from '@/assets/img/attic-apartment/19-electrical-panel/13-breakers-rail-with-notch.jpg'
+import electricalPanelCompleteImage from '@/assets/img/attic-apartment/19-electrical-panel/14-complete.jpg'
+import electricalPanelCoverOpenImage from '@/assets/img/attic-apartment/19-electrical-panel/15-cover-open.jpg'
+import electricalPanelCoverClosedImage from '@/assets/img/attic-apartment/19-electrical-panel/16-cover-closed.jpg'
+
+---
+
+<section class="mt-20">
+  <h2 class="text-3xl">Electrical part 1: Outlets and switches</h2>
+  <div class="mt-5">
+    <p>Earlier in the job I first installed conduit and pulled cable to all of the electrical boxes and fixtures. The conduit runs along and is attached to the grid of wooden sleepers in the subfloor substructure. I apparently forgot to take pictures of the process of laying conduit, but you can see the finished job below.</p>
+    <p class="mt-2">We then installed the outlets and switches and made the necessary connections in intermediate junction boxes. Electrical boxes are installed differently in the Multipor walls and wood-framed walls, and I show examples of both below.</p>
+  </div>
+
+  <CaptionImage src={electricalFloorConduitImage} alt="Electrical cable is run in conduit along the grid of wooden sleepers in the subfloor substructure. The large bundle of cables in the foreground will enter the attic subpanel." className="mt-10 w-full max-w-3xl object-cover object-top mx-auto max-h-[500px]"/>
+
+  <h3 class="!mt-16 text-2xl text-center">Outlets and switches in a Multipor wall</h3>
+
+  <div class="mt-2 grid md:grid-cols-12 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={electricalMultiporStuboutsImage} alt="An electrical box in the Multipor wall to hold future outlets and switches. The box is fixed with gypsum-based plaster into a larger keyed hole cut into the Multipor wall. The Multipor itself is too brittle to reliably hold the box." className="md:col-span-7 object-cover w-full h-full" />
+    <GridImage src={electricalMultiporOutletsImage} alt="Switches installed, on to the outlets." className="md:col-span-5 object-cover w-full h-full" />
+    <GridImage src={electricalMultiporFrameImage} alt="Making the electrical connections for the switch controlling the ridge light." className="md:col-span-full md:row-span-2 object-cover w-full h-full" />
+    <GridImage src={electricalMultiporFixturesImage} alt="The outlets and switches click into the gray mounting frame with a (in my opinion) delightful modular clip/tab click-in system made by TEM Čatež, a local Slovenian electrical manufacturer. The system is modular, with an outlet taking up the width of two switches." className="md:col-span-5 object-cover w-full h-full" />
+    <GridImage src={electricalMultiporCompleteImage} alt="The completed outlet and switch box, with the cover plate installed." className="md:col-span-7 object-cover w-full h-full" />
+  </div>
+
+  <div class="mt-8 space-y-8">
+
+    <h3 class="!mt-16 text-2xl text-center">Junction box in a wood-framed wall</h3>
+    <div class="mt-2 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+      <GridImage src={electricalJunctionHoleImage} alt="A hole matching the profile of the junction box is first cut into the wall's surface." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+      <GridImage src={electricalJunctionBoxImage} alt="The box is held in place by mounting clips at the back, which are tensioned with screws at the front of the box to accommodate walls of varying thickness." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+      <GridImage src={electricalJunctionStuboutsImage} alt="Pre-formed holes in the box make it easy to lead in electrical wiring from any direction. Above goes to the panel, down goes into the floor and on to the loads." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+      <GridImage src={electricalJunctionCompleteImage} alt="The wired junction box, which serves as a secondary distribution box from the main panel. The circuits from the main panel split off in this box and travel through the attic living space." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    </div>
+
+    <h3 class="!mt-16 text-2xl text-center">Wiring Ethernet jacks</h3>
+
+    <div class="mt-2 grid md:grid-cols-12 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip">
+      <GridImage src={electricalEthernetScrewdriverImage} alt="We also ran Ethernet cables to the apartment." className="md:col-span-7 object-cover w-full h-full"/>
+      <GridImage src={electricalEthernetScrewdriverCloseImage} alt="The Ethernet jacks have terminals for each of the eight conductors in standard Ethernet cable. Here I'm using a fine screwdriver to insert the conductors into their terminals." className="md:col-span-5 object-cover w-full h-full"/>
+      <GridImage src={electricalEthernetOutletsPortraitImage} alt="The Ethernet jacks wired up and ready for installation." className="md:col-span-full md:row-span-2 object-cover w-full h-full"/>
+      <GridImage src={electricalEthernetFixturesImage} alt="The Ethernet jacks use the same modular click-in system as the outlets and switches, so outlets and Ethernet jacks can live in the same electrical box." className="md:col-span-5 object-cover w-full h-full"/>
+      <GridImage src={electricalEthernetCompleteImage} alt="All done! Wiring complete and cover plate on." className="md:col-span-7 object-cover w-full h-full"/>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="mt-20">
+  <h2 class="text-3xl">Electrical panel</h2>
+  <div class="mt-5">
+    <p>We installed a dedicated subpanel for the attic. The panel is supplied by three phases (we are fortunate to have three-phase power on the property) and has a dedicated RCD (FID switch in colloquial Slovene, serving the same residual current protection role as the GFCI outlets used in the USA) along with the usual miniature circuit breakers for overload protection.</p>
+  </div>
+
+  <div class="mt-2 grid md:grid-cols-5 md:grid-rows-[600px] gap-1">
+    <GridImage src={electricalPanelPreparationImage} alt="The two pieces of horizontal blocking in the stud wall will hold the electrical panel. Cable enters from below—you can see the collection of conduit at the base of the wall." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-l-xl"/>
+    <div class="md:col-span-3 grid md:grid-rows-2 gap-y-1">
+      <GridImage src={electricalPanelInsulationImage} alt="Conduit has been routed up to the future panel location and the wall insulated." className="object-cover h-full w-full rounded md:rounded-tr-xl"/>
+      <GridImage src={electricalPanelOpazInProgressImage} alt="Installation of the tongue and groove wall finish in progress." className="object-cover h-full w-full rounded md:rounded-br-xl"/>
+    </div>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={electricalPanelOpazCompleteImage} alt="Tongue and groove wall finish done (at least to the height of the panel)! The panel is now ready to be installed." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={electricalPanelPanelLevelImage} alt="Ensuring the panel is level." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={electricalPanelConduitImage} alt="The panel's subframe attached to the wall, with conduit routed into the panel." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={electricalPanelWiresSeparatedImage} alt="Conduit trimmed to length and outer cable sheathing stripped, exposing the individual conductors." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={electricalPanelServiceLoopsImage} alt="I added service loops to each conductor, which give you some extra wire in case of future modifications or rerouting." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={electricalPanelGroundsImage} alt="The ground conductors (yellow and green) routed to the ground busbar (top right). I'll then connect the neutrals (blue conductors) to the neutral busbar (top left), and finally install the circuit breakers and wire up the live conductors (brown)." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={electricalPanelLoopFidImage} alt="A hook at the end of the conductors (foreground) makes for a better electrical connection in the terminals. The device in the background with the 2/4/6/N terminals is the RCD, which also serves as the main shutoff switch for the attic's electrical supply." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={electricalPanelBreakersRailWithNotchImage} alt="A copper rail (bottom, with projecting copper teeth) connects the supply (from the RCD, the larger device at the left) to the individual miniature circuit breakers (the smaller devices towards the right). Although barely visible from the picture, there are in fact three separate, electrically insulated rails, one for each phase of the three-phase supply. The teeth in the rails connect to terminals in the bottoms of the breakers. The missing tooth at the fourth-from-left position is intentional, so as to avoid the neutral (N) terminal in the RCD." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={electricalPanelCompleteImage} alt="Wiring complete! The blue conductors at left are neutral, the green/yellow conductors are grounds, and the brown conductors coming out of the circuit breakers are live. The two breakers at right are unused extras for future use." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={electricalPanelCoverOpenImage} alt="The completed panel with the cover on." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={electricalPanelCoverClosedImage} alt="All done!" className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+
+</section>

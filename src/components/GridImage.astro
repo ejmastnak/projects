@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: {
+    src: string,
+    width: number,
+    height: number,
+    format: string
+  };
+  alt: string;
+  caption?: string;
+  className?: string;
+}
+
+const { src, alt, caption, className } = Astro.props as Props;
+---
+
+<Image src={src} alt={alt} class={`rounded ${className ?? className}`} />
