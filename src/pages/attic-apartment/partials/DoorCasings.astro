@@ -1,0 +1,37 @@
+---
+import GridImage from '@/components/GridImage.astro'
+
+// Door casings
+import doorCasingsStockImage from '@/assets/img/attic-apartment/46-door-casings/01-stock.jpg'
+import doorCasingsRouterImage from '@/assets/img/attic-apartment/46-door-casings/02-router.jpg'
+import doorCasingsInProgressImage from '@/assets/img/attic-apartment/46-door-casings/03-in-progress.jpg'
+import doorCasingsCornerImage from '@/assets/img/attic-apartment/46-door-casings/05-corner.jpg'
+import doorCasingsTopImage from '@/assets/img/attic-apartment/46-door-casings/05-top.jpg'
+import doorCasingsNailHolesImage from '@/assets/img/attic-apartment/46-door-casings/06-nail-holes.jpg'
+import doorCasingsSandingImage from '@/assets/img/attic-apartment/46-door-casings/07-sanding.jpg'
+import doorCasingsSandedImage from '@/assets/img/attic-apartment/46-door-casings/08-sanded.jpg'
+import doorCasingsCompleteImage from '@/assets/img/attic-apartment/46-door-casings/09-complete.jpg'
+
+---
+
+<section class="mt-20">
+  <h2 class="text-3xl">Finish carpentry: door casings</h2>
+  <div class="mt-5">
+    <p>The door casings, which cover the gap between the door jambs and rough opening, are made from the same 20 mm spruce stock as the finish floor. We made simple butt casings with a coved profile. Like for the baseboard, the boards are already planed and sanded, and we just ripped them to width and milled the simple profile ourselves with a hand router.</p>
+  </div>
+
+  <div class="mt-8 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={doorCasingsStockImage} alt="The 20 mm spruce stock from which we made the door casings." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={doorCasingsRouterImage} alt="We used a hand router and a coved bit to add a simple decorative profile to the casings." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={doorCasingsInProgressImage} alt="Installing the first piece of casing on the main entry door." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={doorCasingsCornerImage} alt="We used a simple butt joint to join the top and side casings." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
+    <GridImage src={doorCasingsTopImage} alt="The installed casing on the inside of the main entry door. Similar casings are installed on the exterior side, and on the bathroom door." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={doorCasingsNailHolesImage} alt="The casings are attached with 18 gauge brad nails; the nail holes are filled with wood filler..." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={doorCasingsSandingImage} alt="..and then sanded flush to remove any residual filler." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={doorCasingsCompleteImage} alt="The completed casing on the entry door after finishing with linseed oil." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+</section>

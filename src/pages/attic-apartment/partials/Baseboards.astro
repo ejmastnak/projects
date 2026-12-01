@@ -1,0 +1,45 @@
+---
+import GridImage from '@/components/GridImage.astro'
+
+// Baseboards
+import baseboardsRdImage from '@/assets/img/attic-apartment/43-baseboards/00-rd.jpg'
+import baseboardsRippingImage from '@/assets/img/attic-apartment/43-baseboards/01-ripping.jpg'
+import baseboardsRouterImage from '@/assets/img/attic-apartment/43-baseboards/02-router.jpg'
+import baseboardsMilledBoardsImage from '@/assets/img/attic-apartment/43-baseboards/03-milled-boards.jpg'
+import baseboardsCopeImage from '@/assets/img/attic-apartment/43-baseboards/04-cope.jpg'
+import baseboardsCopeDryFitImage from '@/assets/img/attic-apartment/43-baseboards/05-cope-dry-fit.jpg'
+import baseboardsNailgunImage from '@/assets/img/attic-apartment/43-baseboards/06-nailgun.jpg'
+import baseboardsAdhesiveImage from '@/assets/img/attic-apartment/43-baseboards/07-adhesive.jpg'
+import baseboardsWeightsImage from '@/assets/img/attic-apartment/43-baseboards/08-weights.jpg'
+import baseboardsCompleteBathroomImage from '@/assets/img/attic-apartment/43-baseboards/10-complete-bathroom.jpg'
+import baseboardsCompleteCornerImage from '@/assets/img/attic-apartment/43-baseboards/10-complete-corner.jpg'
+
+---
+
+<section class="mt-20">
+  <h2 class="text-3xl">Finish carpentry: floor skirting/baseboards</h2>
+  <div class="mt-5">
+    <p>We finished the perimeter of the floor with simple skirting made from the same locally-sourced spruce stock as the tongue and groove boards used for the wall finish. The boards are already planed and sanded, and we just ripped them to width and milled the simple profile ourselves with a hand router.</p>
+  </div>
+
+  <div class="mt-8 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={baseboardsRdImage} alt="R&D: testing out various board thicknesses and profiles to find the one we liked best." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={baseboardsMilledBoardsImage} alt="We settled for a simple coved profile and 12 mm boards." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={baseboardsRippingImage} alt="Ripping the boards to width on the table saw. We used the same stock as for the tongue and groove wall finish." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
+    <GridImage src={baseboardsRouterImage} alt="We milled the profile with a coved bit and a hand router." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover md:object-top"/>
+    <GridImage src={baseboardsCopeImage} alt="A coped end used to make an interior corner." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={baseboardsCopeDryFitImage} alt="Test-fitting the coped joint." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:auto-rows-[180px] md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={baseboardsNailgunImage} alt="Attaching the baseboards to the wall using an 18 gauge brad nailer." className="md:col-span-7 md:row-span-2 object-cover w-full h-full"/>
+    <GridImage src={baseboardsAdhesiveImage} alt="We attached the boards with construction adhesive in the masonry portions of the wall, which would not accept fasteners." className="md:col-span-5 md:row-span-2 object-cover w-full h-full"/>
+    <GridImage src={baseboardsWeightsImage} alt="Using weights to hold the baseboards in place while the adhesive cures." className="md:col-span-full md:row-span-3 object-cover w-full h-full"/>
+    <GridImage src={baseboardsCompleteBathroomImage} alt="The completed baseboards—they are simple and unobtrusive." className="md:col-span-5 md:row-span-2 object-cover w-full h-full"/>
+    <GridImage src={baseboardsCompleteCornerImage} alt="The completed baseboards in the far corner of the living area." className="md:col-span-7 md:row-span-2 object-cover w-full h-full"/>
+  </div>
+
+</section>

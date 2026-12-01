@@ -1,0 +1,51 @@
+---
+import GridImage from '@/components/GridImage.astro'
+
+// Thresholds
+import thresholdsGapBed1Image from '@/assets/img/attic-apartment/47-thresholds/00-gap-bed-1.jpg'
+import thresholdsGapBed2Image from '@/assets/img/attic-apartment/47-thresholds/00-gap-bed-2.jpg'
+import thresholdsGapBed3Image from '@/assets/img/attic-apartment/47-thresholds/00-gap-bed-3.jpg'
+import thresholdsBevelSaw2Image from '@/assets/img/attic-apartment/47-thresholds/01-bevel-saw-2.jpg'
+import thresholdsBevelSawImage from '@/assets/img/attic-apartment/47-thresholds/01-bevel-saw.jpg'
+import thresholdsShapingRoughImage from '@/assets/img/attic-apartment/47-thresholds/02-shaping-rough.jpg'
+import thresholdsShapingSanderImage from '@/assets/img/attic-apartment/47-thresholds/02-shaping-sander.jpg'
+import thresholdsDoorGapImage from '@/assets/img/attic-apartment/47-thresholds/03-door-gap.jpg'
+import thresholdsDoorReady1Image from '@/assets/img/attic-apartment/47-thresholds/04-door-ready-1.jpg'
+import thresholdsDoorReady2Image from '@/assets/img/attic-apartment/47-thresholds/04-door-ready-2.jpg'
+import thresholdsDoorIn1Image from '@/assets/img/attic-apartment/47-thresholds/05-door-in-1.jpg'
+import thresholdsDoorIn2Image from '@/assets/img/attic-apartment/47-thresholds/05-door-in-2.jpg'
+import thresholdsMaskedEntryImage from '@/assets/img/attic-apartment/47-thresholds/06-masked-entry.jpg'
+import thresholdsCompleteBedImage from '@/assets/img/attic-apartment/47-thresholds/07-complete-bed.jpg'
+import thresholdsCompleteEntry1Image from '@/assets/img/attic-apartment/47-thresholds/08-complete-entry-1.jpg'
+import thresholdsCompleteEntry2Image from '@/assets/img/attic-apartment/47-thresholds/08-complete-entry-2.jpg'
+
+---
+
+<section class="mt-20">
+  <h2 class="text-3xl">Finish carpentry: thresholds</h2>
+  <div class="mt-5">
+    <p>We built thresholds to cover the flooring transitions at the bathroom door, main entry door, and the transition between the main living space and sleeping nook (I intentionally left a small gap as insurance against possible floorboard expansion in the future, and the threshold covers this gap).
+    The thresholds are made from the same spruce lumber as the tongue and groove wall finish, and are made from two pieces joined together on edge—I didn't have any flat stock wide enough to make the thresholds in one piece, and made do with what I had instead of buying new lumber.</p>
+  </div>
+
+  <div class="mt-8 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={thresholdsBevelSaw2Image} alt="Shaping the threshold part 1: the end goal was a curved edge to match the profile of the arch of a human foot; I began by cutting a bevel on the table saw to get the rough shape." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={thresholdsBevelSawImage} alt="On the way to a curved edge—the temporary beveled edge made on the table saw." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={thresholdsShapingRoughImage} alt="I then rounded out the beveled edge with an aggressive sanding disk on the angle grinder..." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={thresholdsShapingSanderImage} alt="...and finally smoothed this out with an orbital sander to create a smooth rounded edge." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
+    <GridImage src={thresholdsDoorGapImage} alt="The first piece of the threshold, which would entirely span the gap in the floor, ready for installation." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={thresholdsDoorReady1Image} alt="The second piece of the threshold, with ends notched to fit around the door jambs, ready for installation." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={thresholdsDoorIn1Image} alt="The second piece of the main entry threshold in place." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={thresholdsCompleteEntry2Image} alt="The main entry threshold after filling, sanding, and finishing." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+  <div class="mt-20 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+    <GridImage src={thresholdsGapBed1Image} alt="The expansion gap between the main living space and sleeping nook, which we would cover with a threshold." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={thresholdsGapBed3Image} alt="Test-fitting the first part of the threshold for the sleeping nook floor gap." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
+    <GridImage src={thresholdsCompleteBedImage} alt="The threshold over the gap between the sleeping nook and living area, made with a analogous procedure as for the main entry threshold." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
+  </div>
+
+</section>
