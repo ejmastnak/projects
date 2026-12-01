@@ -37,26 +37,31 @@ import showcaseFromWImage from '@/assets/img/attic-apartment/showcase/from-w.jpg
 import showcaseNightLightsImage from '@/assets/img/attic-apartment/showcase/night-lights.jpg'
 
 const headings = [
-  {
-    depth: 2,
-    slug: 'foo',
-    text: "Foo",
-  },
-  {
-    depth: 2,
-    slug: 'bar',
-    text: "Bar",
-  },
-  {
-    depth: 2,
-    slug: 'baz',
-    text: "Baz",
-  },
-]
+  { level: 2, slug: 'clean-up', text: "Clean-up and prep", },
+  { level: 2, slug: 'insulation', text: "Insulating the roof", },
+  { level: 2, slug: 'subfloor', text: "Subfloor", },
+  { level: 2, slug: 'multipor', text: "Multipor", },
+  { level: 2, slug: 'plumbing', text: "Plumbing rough-in (subcontracted)", },
+  { level: 2, slug: 'electrical', text: "Electrical part 1: Outlets and switches", },
+  { level: 2, slug: 'electrical-subpanel', text: "Electrical part 2: Subpanel", },
+  { level: 2, slug: 'lighting', text: "Lighting", },
+  { level: 2, slug: 'walls', text: "Framing and interior toungue-and-groove finish", },
+  { level: 2, slug: 'bathroom-rough', text: "Bathroom: floor screed and masonry", },
+  { level: 2, slug: 'bathroom-framing', text: "Bathroom: framing, and drywall", },
+  { level: 2, slug: 'bathroom-bathtub', text: "Bathroom: bathtub", },
+  { level: 2, slug: 'bathroom-tiling', text: "Bathroom: tiling", },
+  { level: 2, slug: 'bathroom-finish', text: "Finishing up the bathroom", },
+  { level: 2, slug: 'finish-floor', text: "Flooring installation", },
+  { level: 2, slug: 'doors', text: "Installing interior doors", },
+  { level: 2, slug: 'door-casings', text: "Door casings", },
+  { level: 2, slug: 'baseboards', text: "Floor skirting/baseboards", },
+  { level: 2, slug: 'thresholds', text: "Thresholds", },
+];
 
 ---
 
-<BaseLayout title={title} description={description} wide={true} >
+<BaseLayout title={title} description={description} wide={true} headings={headings}>
+
   <NarrowWrapper class="max-w-5xl mx-auto">
     <h1 class="text-5xl">Attic Apartment</h1>
     <p class="mt-5">
