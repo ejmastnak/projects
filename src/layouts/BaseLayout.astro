@@ -41,7 +41,7 @@ const { title, description, headings, wide=false } = Astro.props as Props;
 
       <!-- MobileTableOfContents -->
       { headings &&
-      <div class="lg:hidden sticky top-[var(--header-height)]">
+      <div class="lg:hidden sticky top-[var(--header-height)] z-10">
         <MobileTableOfContents headings={headings}/>
       </div>
       }
@@ -49,11 +49,11 @@ const { title, description, headings, wide=false } = Astro.props as Props;
       <!-- TableOfContents -->
       { headings &&
       <div class="hidden lg:block shrink-0">
-        <TableOfContents className="sticky top-[var(--toc-height)] max-h-[var(--toc-max-height)] pl-16" headings={headings} />
+        <TableOfContents className="sticky top-[var(--header-height)] max-h-[var(--toc-max-height)] pl-16" headings={headings} />
       </div>
       }
 
-      <div class={`py-8 sm:py-12 mx-auto ${wide ? '' : 'max-w-5xl px-5 sm:px-8'}`}>
+      <div class={`py-8 sm:py-12 mx-auto overflow-x-auto ${wide ? '' : 'max-w-5xl px-5 sm:px-8'}`}>
         <slot />
       </div>
     </main>
