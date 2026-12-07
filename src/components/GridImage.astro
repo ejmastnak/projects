@@ -81,18 +81,25 @@ const { src, alt, caption, className } = Astro.props as Props;
   document.querySelectorAll('[data-grid-image-fullscreen-button]').forEach((button) => {
     const imageMetadata = JSON.parse(button.dataset.imageMetadata);
     button.addEventListener('click', async () => {
-      if (dialog) {
-        const img = dialog.querySelector('img');
-        if (img) {
-          img.src = imageMetadata.src;
-          img.alt = imageMetadata.alt;
+      if (!dialog) return;
+      const oldImage = dialog.querySelector('img');
+      if (!oldImage) return;
 
-          // Wait until new image loads
-          await img.decode()
+      const newImage = new Image();
+      newImage.src = imageMetadata.src;
+      newImage.alt = imageMetadata.alt;
+      newImage.className = "w-full max-h-[90vh] object-cover";
 
-          dialog.showModal();
-        }
+      try {
+        await newImage.decode();
+      } catch (error) {
+        console.error("Image loading failed:", error);
+        return;
       }
+
+      oldImage.replaceWith(newImage);
+      dialog.showModal();
+
     });
   });
 
