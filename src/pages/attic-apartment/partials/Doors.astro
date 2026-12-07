@@ -1,6 +1,5 @@
 ---
 import GridImage from '@/components/GridImage.astro'
-import CaptionImage from '@/components/CaptionImage.astro'
 
 // Door hinge prep
 import doorHingePrepOldHoleImage from '@/assets/img/attic-apartment/44-door-hinge-prep/01-old-hole.jpg'
@@ -49,7 +48,7 @@ import doorInstallationEntryHungImage from '@/assets/img/attic-apartment/45-door
     Note: this style of hinge is common on simple interior doors in Slovenia, and perhaps unfamiliar to US readers familiar with the usual butt hinges.
   </p>
 
-  <div class="mt-10 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
     <GridImage src={doorHingePrepOldHoleImage} alt="The hole in the door from the old hinge was too large for the new hinges we would use, and would have to be filled." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
     <GridImage src={doorHingePrepDowelImage} alt="Filling the existing hole with a hardwood dowel, which is glued in place and left to sit until the glue dries." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
     <GridImage src={doorHingePrepFlushImage} alt="Cutting the dowel flush with the surface of the door. A flexible fine-toothed Japanese hand saw is the correct tool for the job, but I did not have one on hand, and made due with an oscillating multitool." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
@@ -72,7 +71,7 @@ import doorInstallationEntryHungImage from '@/assets/img/attic-apartment/45-door
   <p class="mt-5">Fun aside: we built the jambs with lumber milled from our own property, and jointed and thickness-planed for me by our neighbor (I have neither a jointer or a thickness planer, but I have neighbors who are both better equipped than I am and gracious with their tools and knowledge!).</p>
 
 
-  <div class="mt-8 grid md:grid-cols-12 md:rounded-3xl gap-1 overflow-clip">
+  <div class="mt-8 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
     <GridImage src={doorInstallationJambsRoughStockImage} alt="Our stack of lumber (mostly spruce—the dominant construction softwood in Slovenia and much of Central Europe), from which we made the door jambs. The jambs are made from nominally 50 mm boards, which were jointed and then planed to 40 mm." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
     <GridImage src={doorInstallationJambsInCarImage} alt="The jointed and planed jambs, freshly picked up from my neighbor, who processed them for me. (As mentioned in the introduction, I have neither a jointer nor a thickness planer, but I have neighbors who are better equipped and gracious with their tools!)" className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
     <GridImage src={doorInstallationLayoutImage} alt="Ripping the jambs to width on the table saw." className="md:col-span-12 md:h-96 rounded-lg md:rounded-none object-cover"/>
@@ -102,14 +101,14 @@ import doorInstallationEntryHungImage from '@/assets/img/attic-apartment/45-door
     <GridImage src={doorInstallationJambsCompleteImage} alt="The completed jambs for the bathroom door." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl"/>
   </div>
 
-  <div class="mt-20 grid md:grid-cols-12 md:auto-rows-[120px] md:rounded-3xl gap-1 overflow-clip">
+  <div class="mt-20 grid md:grid-cols-12 space-y-8 md:space-y-0 md:auto-rows-[120px] md:rounded-3xl gap-1 overflow-clip">
     <GridImage src={doorInstallationCuttingShimsImage} alt="Cutting away the protruding parts of the shims with an oscillating multitool after attaching the jambs." className="md:col-span-6 md:row-span-4 object-cover w-full h-full"/>
     <GridImage src={doorInstallationHingeImage} alt="Attaching the hinges to the jambs. Matching hinges on the door fit over and pivot on the pin hinges in the jambs. These hinges are simple and don't allow any adjustment, so they have to be accurately placed." className="md:col-span-6 md:row-span-4 object-cover w-full h-full"/>
     <GridImage src={doorInstallationHungOpenImage} alt="Testing the door operation after hanging the door." className="md:col-span-full md:row-span-4 object-cover w-full h-full"/>
   </div>
 
   <!-- Arguably unneeded -->
-  <!-- <CaptionImage src={doorInstallationHungImage} alt="All done! The bathroom door successfully hung." className="mt-20 object-cover w-full max-h-[600px] max-w-4xl mx-auto"/> -->
+  <!-- <GridImage src={doorInstallationHungImage} alt="All done! The bathroom door successfully hung." className="mt-20 object-cover w-full max-h-[600px] max-w-4xl mx-auto"/> -->
 
 </section>
 
@@ -117,7 +116,7 @@ import doorInstallationEntryHungImage from '@/assets/img/attic-apartment/45-door
   <h3 class="text-2xl">Main entry door</h3>
   <p class="mt-5">The process of building the jambs and hanging the main entry door is analogous to the process for the bathroom door; here is the finished result.</p>
 
-  <div class="mt-8 grid md:grid-cols-12 gap-1">
+  <div class="mt-8 grid md:grid-cols-12 space-y-8 md:space-y-0 gap-1">
     <GridImage src={doorInstallationEntryOpeningImage} alt="The rough opening for the main entry door into the attic living space." className="md:col-span-6 md:h-[420px] rounded-lg object-cover object-left"/>
     <GridImage src={doorInstallationEntryHungImage} alt="The main entry door hung. The process of building the jambs and hanging the door is analogous to the process for the bathroom door; here is the finished result." className="md:col-span-6 md:h-[420px] rounded-lg object-cover object-left"/>
   </div>

@@ -2,9 +2,11 @@
 import { Image } from 'astro:assets';
 
 import InformationCircle from 'astro-heroicons/outline/InformationCircle.astro';
+import XMark from 'astro-heroicons/outline/XMark.astro';
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import NarrowWrapper from "@/layouts/NarrowWrapper.astro";
+import FullScreenImageDialog from '@/components/FullScreenImageDialog.astro'
 
 import CleanUp from './partials/CleanUp.astro'
 import Insulation from './partials/Insulation.astro'
@@ -65,7 +67,7 @@ const headings = [
   <NarrowWrapper class="max-w-5xl mx-auto">
     <h1 class="text-5xl">Attic Apartment</h1>
     <p class="mt-5">
-      A roughly 35 m2 apartment built in the attic of my Dad's home in the Slovene countryside.
+    A roughly 35 m2 apartment built in the attic of my Dad's home in the Slovene countryside.
     </p>
   </NarrowWrapper>
 
@@ -85,7 +87,6 @@ const headings = [
   </div>
 
   <NarrowWrapper>
-
     <CleanUp />
     <Insulation />
     <Subfloor />
@@ -104,9 +105,8 @@ const headings = [
     <DoorCasings />
     <Baseboards />
     <Thresholds />
-
   </NarrowWrapper>
 
+  <FullScreenImageDialog />
+
 </BaseLayout>
-
-

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import InformationCircle from 'astro-heroicons/outline/InformationCircle.astro';
+import ArrowsPointingOut from 'astro-heroicons/outline/ArrowsPointingOut.astro';
 
 const id = crypto.randomUUID();
 
@@ -19,61 +20,97 @@ interface Props {
 const { src, alt, caption, className } = Astro.props as Props;
 ---
 
-<div class={`relative group w-fit h-fit rounded ${className ?? className}`} data-image-component>
-  <Image src={src} alt={alt} class={`rounded ${className ?? className}`} />
+<!-- Mobile: simple image + caption below -->
+<div class="md:hidden">
+  <Image src={src} alt={alt} class={`rounded-lg ${className ?? className}`} />
+  <p class="md:hidden mt-1 max-w-2xl mx-auto text-center text-sm text-gray-600">{caption ? caption : alt}</p>
+</div>
+
+
+<!-- Desktop: GridImage with icons/buttons -->
+<div class={`hidden md:block relative group w-fit h-fit ${className ?? className}`} data-image-component>
+  <Image src={src} alt={alt} class={`rounded-lg ${className ?? className}`} />
 
   <!-- Overlay -->
-  <div id={`image-overlay-${id}`} class="absolute inset-0 z-10 hidden rounded overflow-auto grid place-items-center bg-black/70 p-5 text-white font-medium text-center text-lg">
+  <div id={`grid-image-overlay-${id}`} class="absolute inset-0 z-10 hidden overflow-auto grid place-items-center bg-black/70 p-5 text-white font-medium text-center text-lg">
     <p class="max-w-3xl">{caption ?? alt}</p>
   </div>
 
   <button
       type="button"
-      id={`image-overlay-${id}`}
-      aria-label="Toggle image information"
-      aria-expanded="false"
-      aria-controls={`image-overlay-${id}`}
-      class="absolute opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100 size-8 grid place-items-center rounded-full bg-white hover:bg-gray-100 border border-gray-200 hover:border-gray-300 bottom-3 right-3 z-20"
-      data-image-toggle
+      id={`grid-image-dialog-${id}`}
+      class="absolute opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100 size-8 p-1 grid place-items-center rounded-full bg-white hover:bg-gray-100 border border-gray-200 hover:border-gray-400 bottom-3 left-3 z-20"
+      data-grid-image-fullscreen-button
+      data-image-metadata={JSON.stringify(src)} 
       >
-      <InformationCircle class="w-full h-full text-gray-600 shrink-0" />
+      <ArrowsPointingOut class="w-full h-full text-gray-600 shrink-0" />
   </button>
+
+    <button
+        type="button"
+              id={`grid-image-caption-button-${id}`}
+        aria-label="Toggle image information"
+        aria-expanded="false"
+        aria-controls={`grid-image-overlay-${id}`}
+        class="absolute opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100 size-8 grid place-items-center rounded-full bg-white hover:bg-gray-100 border border-gray-200 hover:border-gray-400 bottom-3 right-3 z-20"
+        data-grid-image-caption-button
+        >
+        <InformationCircle class="w-full h-full text-gray-600 shrink-0" />
+    </button>
 
 </div>
 
+
 <script>
-  // The script is deduplicated and only runs once per page!
-  document.querySelectorAll('[data-image-toggle]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const overlayId = button.getAttribute('aria-controls');
-      if (!overlayId) return;
 
-      const overlay = document.getElementById(overlayId);
-      if (!overlay) return;
+  // Register click event lister to open captions
+  document.querySelectorAll('[data-grid-image-caption-button]')
+    .forEach((button) => {
+      button.addEventListener('click', () => {
+        const overlayId = button.getAttribute('aria-controls');
+        if (!overlayId) return;
+        const overlay = document.getElementById(overlayId);
+        if (!overlay) return;
+        const isHidden = overlay.classList.toggle('hidden');
+        button.setAttribute('aria-expanded', String(!isHidden));
+      });
+    });
 
-      const isHidden = overlay.classList.toggle('hidden');
+  const dialog = document.getElementById("full-screen-image-dialog");
 
-      button.setAttribute('aria-expanded', String(!isHidden));
+  document.querySelectorAll('[data-grid-image-fullscreen-button]').forEach((button) => {
+    const imageMetadata = JSON.parse(button.dataset.imageMetadata);
+    button.addEventListener('click', async () => {
+      if (dialog) {
+        const img = dialog.querySelector('img');
+        if (img) {
+          img.src = imageMetadata.src;
+          img.alt = imageMetadata.alt;
+
+          // Wait until new image loads
+          await img.decode()
+
+          dialog.showModal();
+        }
+      }
     });
   });
 
-  // Close any open overlays when clicking outside image components
+  // Close any open captions when clicking outside image components
   document.addEventListener('click', (event) => {
     const target = event.target;
-
     if (!(target instanceof Element)) return;
 
-    // Abort if clicking inside a data-image-component
-    if (target.closest('[data-image-component]')) return;
-
-    document
-      .querySelectorAll('[data-image-toggle][aria-expanded="true"]')
-      .forEach((button) => {
-        const overlayId = button.getAttribute('aria-controls');
-        const overlay = document.getElementById(overlayId);
-        overlay?.classList.add('hidden');
-        button.setAttribute('aria-expanded', 'false');
-      });
+    // Close grid image caption if clicking outside a grid image
+    if (!target.closest('[data-image-component]')) {
+      document.querySelectorAll('[data-grid-image-caption-button][aria-expanded="true"]')
+        .forEach((button) => {
+          const overlayId = button.getAttribute('aria-controls');
+          const overlay = document.getElementById(overlayId);
+          overlay?.classList.add('hidden');
+          button.setAttribute('aria-expanded', 'false');
+        });
+    }
 
   });
 

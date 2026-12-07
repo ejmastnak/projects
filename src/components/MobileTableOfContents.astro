@@ -93,10 +93,10 @@ window.addEventListener("beforeunload", () => observer.disconnect());
     <ChevronDownIcon id="toc-icon-open" class="size-5 text-gray-700 shrink-0 hidden transition-transform duration-150" />
   </button>
 
-  <el-popover id="mobile-toc" anchor="bottom-start" anchor-strategy="fixed" popover="" class="mt-2 m-0 w-full bg-[#fafaf0] p-0 shadow-lg transition [transition-behavior:allow-discrete] data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in" tabindex="-1" aria-labelledby="mobile-toc-toggle">
-    <ul class="text-sm">
+  <el-popover id="mobile-toc" anchor="bottom-start" anchor-strategy="fixed" popover="" class="mt-2 m-0 w-full overflow-y-auto bg-[#fafaf0] p-0 shadow-lg transition [transition-behavior:allow-discrete] data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in" tabindex="-1" aria-labelledby="mobile-toc-toggle">
+    <ul class="overflow-y-auto max-h-[50vh]">
       {normalized.map((h, idx) => (
-      <li class={`px-4 py-1.5 transition-colors border-b border-gray-300 ${idx === 0 ? 'border-t' : ''}`} style={`margin-left: ${h.depth * 0.75}rem`} >
+      <li class={`px-4 py-2 transition-colors border-b border-gray-300 ${idx === 0 ? 'border-t' : ''}`} style={`margin-left: ${h.depth * 0.75}rem`} >
         <a
           href={`#${h.slug}`}
           class="block text-gray-700 hover:text-gray-900 mobile-toc-link"
