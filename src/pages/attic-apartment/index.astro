@@ -8,6 +8,8 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import NarrowWrapper from "@/layouts/NarrowWrapper.astro";
 import FullScreenImageDialog from '@/components/FullScreenImageDialog.astro'
 
+import GridImage from '@/components/GridImage.astro'
+
 import CleanUp from './partials/CleanUp.astro'
 import Insulation from './partials/Insulation.astro'
 import Subfloor from './partials/Subfloor.astro'
@@ -66,23 +68,31 @@ const headings = [
 
   <NarrowWrapper class="max-w-5xl mx-auto">
     <h1 class="text-5xl">Attic Apartment</h1>
-    <p class="mt-5">
-    A roughly 35 m2 apartment built in the attic of my Dad's home in the Slovene countryside.
+    <p class="mt-5 max-w-3xl">
+      This project is a roughly 35 m2 apartment built in the attic of my Dad's home in the Slovene countryside.
+    </p>
+
+    <p class="mt-3 max-w-3xl">
+    This page begins with a few "showcase" pictures of the more-or-less completed apartment, followed by photos and descriptions of the project's full progression from initially cleaning out the attic to the concluding finish carpentry.
+    </p>
+
+    <p class="mt-3 max-w-3xl">
+    This page is best viewed on a full-sized laptop or computer screen (the layout of the images will be more visually interesting), but also works fine on a phone or small screen.
     </p>
   </NarrowWrapper>
 
   <div class="mt-16 xl:bg-[#fcc591]">
     <div class="w-fit max-w-7xl relative mx-auto">
-      <Image class="w-full object-cover lg:rounded-xl" src={showcaseFromSWImage} alt=""/>
+      <Image class="w-full object-cover lg:rounded-xl" src={showcaseFromSWImage} alt="The completed apartment viewed from the far corner looking into the room, showing the bathroom and sleeping nook."/>
     </div>
   </div>
 
   <div class="mt-16">
     <div class="mt-5 max-w-6xl mx-auto grid sm:grid-cols-12 sm:rounded-xl gap-2 overflow-clip">
-      <Image src={showcaseFromWImage} alt="" class="sm:block sm:col-span-7 rounded-lg object-cover h-full sm:max-h-[400px]" />
-      <Image src={showcaseBathroomThroughDoorImage} alt="" class="sm:col-span-5 rounded-lg object-cover h-full sm:max-h-[400px]" />
-      <Image src={showcaseNightLightsImage} alt="" class="sm:col-span-5 rounded-lg object-cover h-full sm:max-h-[400px]" />
-      <Image src={showcaseBathroomImage} alt="" class="sm:col-span-7 rounded-lg object-cover h-full sm:max-h-[400px]" />
+      <GridImage breakpoint="sm" src={showcaseFromWImage} alt="The completed apartment viewed from the entryway looking into the main room. The sleeping nook and bathroom are on the right." className="sm:col-span-7 rounded-lg object-cover h-full sm:max-h-[400px]" />
+      <GridImage breakpoint="sm" src={showcaseBathroomThroughDoorImage} alt="The view through the bathroom door into the bathroom." className="sm:col-span-5 rounded-lg object-cover h-full sm:max-h-[400px]" />
+      <GridImage breakpoint="sm" src={showcaseNightLightsImage} alt="The sleeping nook at night with only the warm nightlights on." className="sm:col-span-5 rounded-lg object-cover h-full sm:max-h-[400px]" />
+      <GridImage breakpoint="sm" src={showcaseBathroomImage} alt="The view towards the left after stepping into the bathroom, showing the bathtub and the toilet at the far end." className="sm:col-span-7 rounded-lg object-cover h-full sm:max-h-[400px]" />
     </div>
   </div>
 
