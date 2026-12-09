@@ -1,0 +1,64 @@
+---
+import type { ImageMetadata } from 'astro';
+
+import GridImage from '@/components/GridImage.astro';
+
+interface Props {
+  image1: [ImageMetadata, string];
+  image2: [ImageMetadata, string];
+  image3: [ImageMetadata, string];
+  breakpoint?: string;
+  className?: string;
+  even?: boolean;
+}
+
+const DEFAULT_BREAKPOINT = 'md';
+
+const {
+  image1,
+  image2,
+  image3,
+  breakpoint = DEFAULT_BREAKPOINT,
+  className,
+  even,
+} = Astro.props as Props;
+
+// Complete, statically-defined class strings so Tailwind sees them and generates CSS for them
+const layouts = {
+  sm: {
+    grid: even ? 'sm:grid-cols-4 sm:grid-rows-[600px] sm:space-y-0' : 'sm:grid-cols-5 sm:grid-rows-[600px] sm:space-y-0',
+    nested: even ? 'sm:col-span-2 sm:grid-rows-2 sm:space-y-0' : 'sm:col-span-3 sm:grid-rows-2 sm:space-y-0',
+    top: 'sm:rounded-tl-3xl',
+    bottom: 'sm:rounded-bl-3xl',
+    tall: 'sm:col-span-2 sm:rounded-r-3xl',
+    image: 'sm:rounded overflow-clip w-full h-full',
+  },
+  md: {
+    grid: even ? 'md:grid-cols-4 md:grid-rows-[600px] md:space-y-0' : 'md:grid-cols-5 md:grid-rows-[600px] md:space-y-0',
+    nested: even ? 'md:col-span-2 md:grid-rows-2 md:space-y-0' : 'md:col-span-3 md:grid-rows-2 md:space-y-0',
+    top: 'md:rounded-tl-3xl',
+    bottom: 'md:rounded-bl-3xl',
+    tall: 'md:col-span-2 md:rounded-r-3xl',
+    image: 'md:rounded overflow-clip w-full h-full',
+  },
+  lg: {
+    grid: even ? 'lg:grid-cols-4 lg:grid-rows-[600px] lg:space-y-0' : 'lg:grid-cols-5 lg:grid-rows-[600px] lg:space-y-0',
+    nested: even ? 'lg:col-span-2 lg:grid-rows-2 lg:space-y-0' : 'lg:col-span-3 lg:grid-rows-2 lg:space-y-0',
+    top: 'lg:rounded-tl-3xl',
+    bottom: 'lg:rounded-bl-3xl',
+    tall: 'lg:col-span-2 lg:rounded-r-3xl',
+    image: 'lg:rounded overflow-clip w-full h-full',
+  },
+};
+
+const layout = (breakpoint in layouts) ? layouts[breakpoint] : layouts[DEFAULT_BREAKPOINT];
+
+---
+
+<div class={`grid space-y-8 gap-1 ${layout.grid} ${className ?? ''}`}>
+  <div class={`grid space-y-8 gap-y-1 ${layout.nested}`}>
+    <GridImage src={image1[0]} alt={image1[1]} className={`${layout.image} ${layout.top}`} breakpoint={breakpoint} />
+    <GridImage src={image2[0]} alt={image2[1]} className={`${layout.image} ${layout.bottom}`} breakpoint={breakpoint} />
+  </div>
+  <GridImage src={image3[0]} alt={image3[1]} className={`${layout.image} ${layout.tall}`} breakpoint={breakpoint} />
+</div>

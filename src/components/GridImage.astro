@@ -1,4 +1,6 @@
 ---
+import type { ImageMetadata } from 'astro';
+
 import { Image } from 'astro:assets';
 import InformationCircle from 'astro-heroicons/outline/InformationCircle.astro';
 import ArrowsPointingOut from 'astro-heroicons/outline/ArrowsPointingOut.astro';
@@ -6,34 +8,31 @@ import ArrowsPointingOut from 'astro-heroicons/outline/ArrowsPointingOut.astro';
 const id = crypto.randomUUID();
 
 interface Props {
-  src: {
-    src: string,
-    width: number,
-    height: number,
-    format: string
-  };
+  src: ImageMetadata;
   alt: string;
   caption?: string;
   className?: string;
+  breakpoint?: string;
 }
 
-const { src, alt, caption, className } = Astro.props as Props;
+const { src, alt, caption, className, breakpoint = "md" } = Astro.props as Props;
+
 ---
 
 <!-- Mobile: simple image + caption below -->
-<div class="md:hidden">
-  <Image src={src} alt={alt} class={`rounded-lg ${className ?? className}`} />
-  <p class="md:hidden mt-1 max-w-2xl mx-auto text-center text-sm text-gray-600">{caption ? caption : alt}</p>
+<div class={`${breakpoint}:hidden`}>
+  <Image src={src} alt={alt} class={`rounded-lg object-cover w-full`} />
+  <p class={`mt-1 max-w-2xl mx-auto text-center text-gray-600 ${breakpoint}:hidden`}>{caption ? caption : alt}</p>
 </div>
 
 
 <!-- Desktop: GridImage with icons/buttons -->
-<div class={`hidden md:block relative group w-fit h-fit ${className ?? className}`} data-image-component>
-  <Image src={src} alt={alt} class={`rounded-lg ${className ?? className}`} />
+<div class={`hidden relative group w-fit h-fit ${breakpoint}:block ${className ?? className}`} data-image-component>
+  <Image src={src} alt={alt} class={`rounded object-cover ${className ?? className}`} />
 
   <!-- Overlay -->
-  <div id={`grid-image-overlay-${id}`} class="absolute inset-0 z-10 hidden overflow-auto grid place-items-center bg-black/70 p-5 text-white font-medium text-center text-lg">
-    <p class="max-w-3xl">{caption ?? alt}</p>
+  <div id={`grid-image-overlay-${id}`} class="absolute inset-0 z-10 hidden overflow-auto grid place-items-center bg-black/70 p-5">
+    <p class="max-w-3xl text-white font-medium text-center">{caption ?? alt}</p>
   </div>
 
   <button
