@@ -41,14 +41,14 @@ const { title, description, headings, wide=false } = Astro.props as Props;
 
       <!-- MobileTableOfContents -->
       { headings &&
-      <div class="lg:hidden sticky top-[var(--header-height)] z-10">
+      <div class="lg:hidden sticky top-[var(--header-height)] z-50">
         <MobileTableOfContents headings={headings}/>
       </div>
       }
 
       <!-- TableOfContents -->
       { headings &&
-      <div class="hidden lg:block shrink-0">
+      <div class="hidden lg:block shrink-0 w-96">
         <TableOfContents className="sticky top-[var(--header-height)] max-h-[var(--toc-max-height)] ml-2 pl-8" headings={headings} />
       </div>
       }

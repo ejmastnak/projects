@@ -1,6 +1,8 @@
 ---
 import GridImage from '@/components/GridImage.astro'
 import SectionP from '@/components/SectionP.astro'
+import Bento5 from '@/components/Bento5.astro'
+import Bento3Bottom from '@/components/Bento3Bottom.astro'
 
 // Ridge lights
 import ridgeLightsRidgeSoffitImage from '@/assets/img/attic-apartment/22-ceiling-lights/01-ridge-soffit.jpg'
@@ -40,20 +42,21 @@ import trackLightsNightLightsImage from '@/assets/img/attic-apartment/23-track-l
   <p class="mt-5">We first built out a lowered "soffit" at the top of the ridge, which created a flat cavity, into which we could then run cable and install the recessed lights. The lowered soffit also provides a cavity for ventilation of the LED lights' drivers—according to the manufacturer, the lights should have at least 50 mm (2 inches) clear space above.</p>
   </div>
 
-  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
-    <GridImage src={ridgeLightsRidgeSoffitImage} alt="Test-fitting the OSB soffit that creates the cavity at the ridge into which we will recess the lights." className="md:col-span-7 object-cover w-full h-full"/>
-    <GridImage src={ridgeLightsRidgeSoffitDriverImage} alt="Attaching the soffit to the ridge." className="md:col-span-5 object-cover w-full h-full"/>
-    <GridImage src={ridgeLightsMartinWithDrillImage} alt="Martin with the drill and hole saw we used to drill the holes that would hold the recessed lights." className="md:col-span-full md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={ridgeLightsCablesImage} alt="Running electrical cable from hole to hole to power the lights." className="md:col-span-5 object-cover w-full h-full"/>
-    <GridImage src={ridgeLightsMartinNailgunImage} alt="Martin attaching tongue and groove finish ceiling to the OSB soffit." className="md:col-span-7 object-cover w-full h-full"/>
-  </div>
+  <Bento5
+    className="mt-10"
+    image1={[ridgeLightsRidgeSoffitImage, "Test-fitting the OSB soffit that creates the cavity at the ridge into which we will recess the lights."]}
+    image2={[ridgeLightsRidgeSoffitDriverImage, "Attaching the soffit to the ridge."]}
+    image3={[ridgeLightsMartinWithDrillImage, "Martin with the drill and hole saw we used to drill the holes that would hold the recessed lights."]}
+    image4={[ridgeLightsCablesImage, "Running electrical cable from hole to hole to power the lights."]}
+    image5={[ridgeLightsMartinNailgunImage, "Martin attaching tongue and groove finish ceiling to the OSB soffit."]}
+  />
 
-  <div class="mt-20 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={ridgeLightsStuboutsImage} alt="Completed cabling, with stub-outs protruding from the light holes, ready to supply the lights." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={ridgeLightsWiringImage} alt="Wiring the recessed lights." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={ridgeLightsCompleteImage} alt="Jumping ahead a bit, here are the completed overhead lights." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover object-top"/>
-  </div>
-
+  <Bento3Bottom
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[ridgeLightsStuboutsImage, "Completed cabling, with stub-outs protruding from the light holes, ready to supply the lights."]}
+    image2={[ridgeLightsWiringImage, "Wiring the recessed lights."]}
+    image3={[ridgeLightsCompleteImage, "Jumping ahead a bit, here are the completed overhead lights."]}
+  />
 
 </section>
 
@@ -63,13 +66,14 @@ import trackLightsNightLightsImage from '@/assets/img/attic-apartment/23-track-l
     <p>We installed track lights along the attic's main structural to serve as accent lights. The lights can slide along an aluminum track mounted on the beams, and can also pivot on a ball joint.</p>
   </div>
 
-  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={trackLightsLightsInBoxImage} alt="The freshly-delivered track lights, still in their original packaging." className="md:col-span-7 object-cover w-full h-full"/>
-    <GridImage src={trackLightsStuboutImage} alt="Electrical wire comes out of the wall at the beam to supply the track lights." className="md:col-span-5 object-cover w-full h-full"/>
-    <GridImage src={trackLightsGroundImage} alt="Making the connections to the terminal block that powers the track lights." className="md:col-span-full md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={trackLightsPigtailImage} alt="Adding a service loop to the wire (the loop gives some extra length in case of future maintenance or rewiring)." className="md:col-span-5 object-cover w-full h-full"/>
-    <GridImage src={trackLightsCoverImage} alt="The completed terminal block—you can see the protruding copper tabs, which attach to copper rails in the track." className="md:col-span-7 object-cover w-full h-full"/>
-  </div>
+  <Bento5
+    className="mt-10"
+    image1={[trackLightsLightsInBoxImage, "The freshly-delivered track lights, still in their original packaging."]}
+    image2={[trackLightsStuboutImage, "Electrical wire comes out of the wall at the beam to supply the track lights."]}
+    image3={[trackLightsGroundImage, "Making the connections to the terminal block that powers the track lights."]}
+    image4={[trackLightsPigtailImage, "Adding a service loop to the wire (the loop gives some extra length in case of future maintenance or rewiring)."]}
+    image5={[trackLightsCoverImage, "The completed terminal block—you can see the protruding copper tabs, which attach to copper rails in the track."]}
+  />
 
   <!-- <TmpImage src={trackLightsDriverImage} alt="Attaching the track to the beam."/> -->
   <SectionP>

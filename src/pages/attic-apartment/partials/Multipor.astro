@@ -1,6 +1,11 @@
 ---
 import GridImage from '@/components/GridImage.astro'
 import SectionP from '@/components/SectionP.astro'
+import Bento4 from '@/components/Bento4.astro'
+import Bento5 from '@/components/Bento5.astro'
+import Bento3Bottom from '@/components/Bento3Bottom.astro'
+import Bento3Left from '@/components/Bento3Left.astro'
+import Bento3Right from '@/components/Bento3Right.astro'
 
 // Multipor NS
 import multiporInProgressImage from '@/assets/img/attic-apartment/04-multipor-ns/01-in-progress.jpg'
@@ -64,7 +69,6 @@ import multiporWestFinishingutilityKnifeImage from '@/assets/img/attic-apartment
 import radiatorsAndrejAndrejEliImage from '@/assets/img/attic-apartment/radiators/andrej-andrej-eli.jpg'
 import radiatorsAndrejEliImage from '@/assets/img/attic-apartment/radiators/andrej-eli.jpg'
 
-
 ---
 
 <section class="mt-20">
@@ -83,22 +87,24 @@ import radiatorsAndrejEliImage from '@/assets/img/attic-apartment/radiators/andr
 
   </div>
 
-  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={multiporMaterialsMortarImage} alt="The Multipor blocks and adhesive mortar used to bind them." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={multiporInProgressImage} alt="The second layer of Multipor being installed along the south wall. We installed two 100 mm layers for a total thickness of 200 mm." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={multiporBricksImage} alt="The completed Multipor installation along the south wall." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento3Bottom
+    className="mt-10"
+    image1={[multiporMaterialsMortarImage, "The Multipor blocks and adhesive mortar used to bind them."]}
+    image2={[multiporInProgressImage, "The second layer of Multipor being installed along the south wall. We installed two 100 mm layers for a total thickness of 200 mm."]}
+    image3={[multiporBricksImage, "The completed Multipor installation along the south wall."]}
+  />
 
   <SectionP>
     Multipor is laid with a mortar-like adhesive like regular aerated autoclaved concrete blocks, and finished with a base coat of mortar embedded in a fiberglass mash, followed by a trowelled finish coat (similar to standard lime-cement render). It is soft and can be easily cut with a hand saw.
   </SectionP>
 
-  <div class="mt-20 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
-    <GridImage src={multiporMeshMortarImage} alt="The Multipor blocks are finished similarly to how the process for rendering a masonry wall — first with a base coat of mortar embedded in fiberglass mesh, followed by a trowelled-on finish coat." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={multiporMeshMortarCloseupImage} alt="The base coat progressing along the south wall." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={multiporFinishImage} alt="The finish coat progressing along the south wall." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={multiporCompleteCloseupImage} alt="The finished south wall, which will later be painted." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento4
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[multiporMeshMortarImage, "The Multipor blocks are finished similarly to how the process for rendering a masonry wall — first with a base coat of mortar embedded in fiberglass mesh, followed by a trowelled-on finish coat."]}
+    image2={[multiporMeshMortarCloseupImage, "The base coat progressing along the south wall."]}
+    image3={[multiporFinishImage, "The finish coat progressing along the south wall."]}
+    image4={[multiporCompleteCloseupImage, "The finished south wall, which will later be painted."]}
+  />
 
 </section>
 
@@ -110,32 +116,31 @@ import radiatorsAndrejEliImage from '@/assets/img/attic-apartment/radiators/andr
     (The bow in the wall was too large, in my assessment, to simply pad out with extra Multipor adhesive.)
   </div>
 
-  <div class="mt-10 grid md:grid-cols-4 md:grid-rows-[600px] gap-1">
-    <GridImage src={westWallPlaningOutOfLevelImage} alt="The existing wall is bowed outward—note the large gap under the straight level. We leveled this bow so as to create an approximately planar surface before applying Multipor" className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl" />
-    <div class="md:col-span-2 grid md:grid-rows-2 gap-y-1">
-      <GridImage src={westWallPlaningHammerDrillImage} alt="Prep work: there was an unfinished, crumbling layer of render on the west wall around the window, which we first removed with a hammer drill before addressing the bow in the wall." className="object-cover h-full w-full rounded md:rounded-tr-xl" />
-      <GridImage src={westWallPlaningJubogletImage} alt="We leveled the wall with a gypsum-based leveling compound, which comes in dry form and is mixed with water to a workable consistency." className="object-cover h-full w-full rounded md:rounded-br-xl" />
-    </div>
-  </div>
+  <Bento3Left
+    className="mt-10"
+    even
+    image1={[westWallPlaningOutOfLevelImage, "The existing wall is bowed outward—note the large gap under the straight level. We leveled this bow so as to create an approximately planar surface before applying Multipor."]}
+    image2={[westWallPlaningHammerDrillImage, "Prep work: there was an unfinished, crumbling layer of render on the west wall around the window, which we first removed with a hammer drill before addressing the bow in the wall."]}
+    image3={[westWallPlaningJubogletImage, "We leveled the wall with a gypsum-based leveling compound, which comes in dry form and is mixed with water to a workable consistency."]}
+  />
 
     <SectionP>Aside: a lime-cement render would probably have been preferable to the gypsum-based compound I used. Gypsum can soften in contact with water, while lime-cement render is more robust and arguably more compatible with the concrete block.
     But we had the gypsum-based compound on hand, and given that it is inside and protected from the elements, it should work just fine.
     Gypsum plaster is also a bit easier to apply and work than lime-cement render.
     </SectionP>
 
-  <div class="mt-20 grid md:grid-cols-4 md:grid-rows-[600px] gap-1">
-    <div class="md:col-span-2 grid md:grid-rows-2 gap-y-1">
-      <GridImage src={westWallPlaningWetImage} alt="The leveling compound is applied with a trowel—this is the base coat—more coats will follow." className="object-cover h-full w-full rounded md:rounded-tl-xl" />
-      <GridImage src={westWallPlaningInProgressImage} alt="In progress" className="object-cover h-full w-full rounded md:rounded-bl-xl" />
-    </div>
-    <GridImage src={westWallPlaningLevelImage} alt="The wall after rough leveling—note that the gaps under the straight level are now minimal compared to the original state." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl" />
-  </div>
+  <Bento3Right
+    className="mt-20"
+    image1={[westWallPlaningWetImage, "The leveling compound is applied with a trowel—this is the base coat—more coats will follow."]}
+    image2={[westWallPlaningInProgressImage, "In progress"]}
+    image3={[westWallPlaningLevelImage, "The wall after rough leveling—note that the gaps under the straight level are now minimal compared to the original state."]}
+  />
 
   <SectionP>
     With the bow in the wall largely gone, we were ready to proceed with installing Multipor on the West wall.
   </SectionP>
 
-  <GridImage src={westWallPlaningCompleteImage} alt="The now mostly-planar west wall, ready for application of Multipor blocks." className="mt-10 object-cover max-h-[500px] max-w-3xl mx-auto"/>
+  <GridImage src={westWallPlaningCompleteImage} alt="The now mostly-planar west wall, ready for application of Multipor blocks." className="mt-10 object-cover max-h-[500px] w-full max-w-3xl mx-auto"/>
 
 </section>
 
@@ -146,24 +151,25 @@ import radiatorsAndrejEliImage from '@/assets/img/attic-apartment/radiators/andr
     Like the north and south walls, we covered the west wall with 200 mm of Multipor, an insulative masonry material. For more on Multipor, see part 1, covering the north and south wall installation.
   </p>
 
-  <div class="mt-10 grid md:grid-cols-4 md:grid-rows-[600px] gap-1">
-    <div class="md:col-span-2 grid md:grid-rows-2 gap-y-1">
-      <GridImage src={multiporWestLayer1Image} alt="The first layer of Multipor blocks progressing up the wall." className="object-cover h-full w-full rounded md:rounded-tl-xl" />
-      <GridImage src={multiporWestLayer2Image} alt="The second layer of Multipor making its way up the towards the ridge." className="object-cover h-full w-full rounded md:rounded-bl-xl" />
-    </div>
-    <GridImage src={multiporWestLayer1WindowImage} alt="We used wood studs to temporarily support the Multipor above the window until the adhesive cured. The Multipor is light enough that no lintel is needed." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl" />
-  </div>
+  <Bento3Right
+    even
+    className="mt-10"
+    image1={[multiporWestLayer1Image, "The first layer of Multipor blocks progressing up the wall."]}
+    image2={[multiporWestLayer2Image, "The second layer of Multipor making its way up the towards the ridge."]}
+    image3={[multiporWestLayer1WindowImage, "We used wood studs to temporarily support the Multipor above the window until the adhesive cured. The Multipor is light enough that no lintel is needed."]}
+  />
 
   <SectionP>
     The west wall contains most of the plumbing, so it took some heroics to carve out the Multipor blocks to accommodate the plumbing lines. Luckily Multipor is soft and easily shaped.
   </SectionP>
 
-  <div class="mt-2 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
-    <GridImage src={multiporWestPlumbingBathroomImage} alt="We carved out the Multipor blocks to fit around the plumbing installation—luckily the material is quite soft and easily worked." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={multiporWestPlumbingKitchenImage} alt="Details around the plumbing installation for the kitchenette." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={multiporWestAnzeImage} alt="My cousin Anže, who was a crucial help during a few critical phases of the project, including the Multipor installation along the west wall. Here he is holding a block with grooves carved in to fit around water supply lines." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={multiporWestCuringImage} alt="The second layer of Multipor freshly installed, with adhesive still curing." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento4 
+    className="mt-2 max-w-4xl mx-auto"
+    image1={[multiporWestPlumbingBathroomImage, "We carved out the Multipor blocks to fit around the plumbing installation—luckily the material is quite soft and easily worked."]}
+    image2={[multiporWestPlumbingKitchenImage, "Details around the plumbing installation for the kitchenette."]}
+    image3={[multiporWestAnzeImage, "My cousin Anže, who was a crucial help during a few critical phases of the project, including the Multipor installation along the west wall. Here he is holding a block with grooves carved in to fit around water supply lines."]}
+    image4={[multiporWestCuringImage, "The second layer of Multipor freshly installed, with adhesive still curing."]}
+  />
 
 </section>
 
@@ -174,23 +180,25 @@ import radiatorsAndrejEliImage from '@/assets/img/attic-apartment/radiators/andr
     The concrete posts were perhaps overkill/over-engineered, but they certainly got the job done.</p>
   </div>
 
-  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={radiatorConcreteHolesImage} alt="These two vertical channels cut into the Multipor wall will hold concrete columns supporting a radiator (Multipor is nonstructural and can't hold the radiator). The holes are keyed outward for a better mechanical bond between Multipor and concrete." className="md:col-span-7 object-cover w-full h-full"/>
-    <GridImage src={radiatorConcreteRebarImage} alt="I added rebar stakes into the exterior wall and concrete floor slab as additional structural support, so as to (hopefully) lessen the Multipor's structural role." className="md:col-span-5 object-cover w-full h-full"/>
-    <GridImage src={radiatorConcreteFormsClosedImage} alt="The forms holding the concrete, made of OSB with bracing fastened to the wooden sleepers in the subfloor's substructure." className="md:col-span-full md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={radiatorConcreteConcreteBucketImage} alt="Concrete, ready for pouring." className="md:col-span-5 object-cover w-full h-full"/>
-    <GridImage src={radiatorConcreteSawzallImage} alt="A sawzall with the blade removed makes for a great concrete vibrator." className="md:col-span-7 object-cover w-full h-full"/>
-  </div>
+  <Bento5
+    className="mt-10"
+    image1={[radiatorConcreteHolesImage, "These two vertical channels cut into the Multipor wall will hold concrete columns supporting a radiator (Multipor is nonstructural and can't hold the radiator). The holes are keyed outward for a better mechanical bond between Multipor and concrete."]}
+    image2={[radiatorConcreteRebarImage, "I added rebar stakes into the exterior wall and concrete floor slab as additional structural support, so as to (hopefully) lessen the Multipor's structural role."]}
+    image3={[radiatorConcreteFormsClosedImage, "The forms holding the concrete, made of OSB with bracing fastened to the wooden sleepers in the subfloor's substructure."]}
+    image4={[radiatorConcreteConcreteBucketImage, "Concrete, ready for pouring."]}
+    image5={[radiatorConcreteSawzallImage, "A sawzall with the blade removed makes for a great concrete vibrator."]}
+  />
 
   <SectionP>
     Once the concrete posts cured, we could install the window radiator using anchor bolts drilled into concrete posts.
   </SectionP>
 
-  <div class="mt-20 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
-    <GridImage src={radiatorConcreteCuredImage} alt="The cured concrete support posts, ready to support a future radiator." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={radiatorsAndrejEliImage} alt="Jumping ahead to radiator installation." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={radiatorsAndrejAndrejEliImage} alt="Jumping ahead to radiator installation." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento3Bottom
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[radiatorConcreteCuredImage, "The cured concrete support posts, ready to support the future radiator."]}
+    image2={[radiatorsAndrejEliImage, "Installing a radiator over the finished wall."]}
+    image3={[radiatorsAndrejAndrejEliImage, "Installing a radiator over the finished wall."]}
+  />
 
 </section>
 
@@ -201,25 +209,26 @@ import radiatorsAndrejEliImage from '@/assets/img/attic-apartment/radiators/andr
     <p>We finished the west Multipor wall like the north and south walls: with a base coat of Multipor adhesive embedded in fiberglass mesh, followed by a finish coat, followed by some touch-up with leveling compound and then paint. For more on Multipor, see part 1, covering the north and south wall installation.</p>
   </div>
 
-  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={multiporWestFinishingInProgressImage} alt="The beginning of the base coat, which is embedded in a fiberglass mesh, like for a classic lime-cement render finish." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={multiporWestFinishingLadderImage} alt="The base coat progressing along the wall" className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={multiporWestFinishingProfileImage} alt="A metal reinforcing bead is placed on along corners, and embedded into the base coat." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento3Bottom
+    className="mt-10"
+    image1={[multiporWestFinishingInProgressImage, "The beginning of the base coat, which is embedded in a fiberglass mesh, like for a classic lime-cement render finish."]}
+    image2={[multiporWestFinishingLadderImage, "The base coat progressing along the wall"]}
+    image3={[multiporWestFinishingProfileImage, "A metal reinforcing bead is placed on along corners, and embedded into the base coat."]}
+  />
 
-  <div class="mt-20 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
-    <GridImage src={multiporWestFinishingutilityKnifeImage} alt="The fiberglass reinforcing mesh embedded in the base coat helps prevent cracking." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={multiporWestFinishingBendImage} alt="Details around the windows, where the wall is shaped into a rounded reveal." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={multiporWestFinishingBaseCoatCompleteImage} alt="The completed base coat." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento3Bottom
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[multiporWestFinishingutilityKnifeImage, "The fiberglass reinforcing mesh embedded in the base coat helps prevent cracking."]}
+    image2={[multiporWestFinishingBendImage, "Details around the windows, where the wall is shaped into a rounded reveal."]}
+    image3={[multiporWestFinishingBaseCoatCompleteImage, "The completed base coat."]}
+  />
 
-  <div class="mt-20 grid md:grid-cols-5 md:grid-rows-[600px] gap-1">
-    <div class="md:col-span-3 grid md:grid-rows-2 gap-y-1">
-      <GridImage src={multiporWestFinishingEliTrowelFinishCoatImage} alt="Trowelling on the finish coat—the transport dolly makes for a convenient mobile chair." className="object-cover h-full w-full rounded md:rounded-tl-xl" />
-      <GridImage src={multiporWestFinishingTouchUpImage} alt="Patching a few low spots I missed during the finish coat—the patches are fresh and visible, but will dry to the same color as the rest of the finish." className="object-cover h-full w-full rounded md:rounded-bl-xl" />
-    </div>
-    <GridImage src={multiporWestFinishingTouchUpSandingImage} alt="Sanding down rough spots with a drywall sanding block." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl" />
-  </div>
+  <Bento3Right
+    className="mt-20"
+    image1={[multiporWestFinishingEliTrowelFinishCoatImage, "Trowelling on the finish coat—the transport dolly makes for a convenient mobile chair."]}
+    image2={[multiporWestFinishingTouchUpImage, "Patching a few low spots I missed during the finish coat—the patches are fresh and visible, but will dry to the same color as the rest of the finish."]}
+    image3={[multiporWestFinishingTouchUpSandingImage, "Sanding down rough spots with a drywall sanding block."]}
+  />
 
 </section>
 
@@ -231,12 +240,13 @@ import radiatorsAndrejEliImage from '@/assets/img/attic-apartment/radiators/andr
     <p class="mt-2">We chose a limewash paint for for its vapor diffusivity, natural composition (the lack of VOCs, organic solvents, synthetic resins, etc. made sense in a small, enclosed space), good bond to the masonry substrate, and because the high alkalinity dramatically reduces the risk of mold.</p>
   </div>
 
-  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={multiporWestFinishingEliPaintRollerImage} alt="Painting the wall—the roller and extension pole come in handy for the high areas." className="md:col-span-7 object-cover w-full h-full"/>
-    <GridImage src={multiporWestFinishingXpsAndPaintCansImage} alt="We painted the north and south walls together with the west wall." className="md:col-span-5 object-cover w-full h-full"/>
-    <GridImage src={multiporWestFinishingPaintedImage} alt="The completed finish coat." className="md:col-span-full md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={multiporWestFinishingMartinMaskingTapeImage} alt="All done! Martin, who helped throughout the painting process, is removing masking tape after we finished painting." className="md:col-span-5 object-cover w-full h-full"/>
-    <GridImage src={multiporWestFinishingCompleteImage} alt="The painted west wall." className="md:col-span-7 object-cover w-full h-full"/>
-  </div>
+  <Bento5
+    className="mt-10"
+    image1={[multiporWestFinishingEliPaintRollerImage, "Painting the wall—the roller and extension pole come in handy for the high areas."]}
+    image2={[multiporWestFinishingXpsAndPaintCansImage, "We painted the north and south walls together with the west wall."]}
+    image3={[multiporWestFinishingPaintedImage, "The completed finish coat."]}
+    image4={[multiporWestFinishingMartinMaskingTapeImage, "All done! Martin, who helped throughout the painting process, is removing masking tape after we finished painting."]}
+    image5={[multiporWestFinishingCompleteImage, "The painted west wall."]}
+  />
 
 </section>

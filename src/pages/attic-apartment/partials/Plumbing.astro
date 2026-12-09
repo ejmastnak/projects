@@ -1,6 +1,6 @@
 ---
-import TmpImage from '@/components/TmpImage.astro'
 import GridImage from '@/components/GridImage.astro'
+import Bento5 from '@/components/Bento5.astro'
 
 // Plumbing rough-in
 import roughInAluplastCoilsImage from '@/assets/img/attic-apartment/05-plumbing-rough-in/aluplast-coils.jpg'
@@ -27,12 +27,13 @@ import roughInWestWallImage from '@/assets/img/attic-apartment/05-plumbing-rough
     </p>
   </div>
 
-  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={roughInAluplastCoilsImage} alt="Supply lines (made of Aluplast, similar to the PEX used in the USA) come in large coils, conveniently coming in both a red and blue color to indicate hot and cold lines." className="md:col-span-7 object-cover w-full h-full"/>
-    <GridImage src={roughInSewerImage} alt="We ran the main drain and supply lines from the downstairs bathroom through the floor slab." className="md:col-span-5 object-cover w-full h-full"/>
-    <GridImage src={roughInCompleteImage} alt="The far corner will hold the bathroom—you can make out the drain lines on the floor for the future bath and sink. (The tubing in the foreground is electrical conduit, unrelated to the plumbing job.)" className="md:col-span-full md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={roughInGeberitImage} alt="The drain and supply lines for the toilet and bath. The Geberit piece is the substructure that will hold the suspended toilet." className="md:col-span-5 object-cover w-full h-full"/>
-    <GridImage src={roughInKitchenSinkImage} alt="Drain and supply lines for a future kitchenette." className="md:col-span-7 object-cover w-full h-full"/>
-  </div>
+  <Bento5
+    className="mt-10"
+    image1={[roughInAluplastCoilsImage, "Supply lines (made of Aluplast, similar to the PEX used in the USA) come in large coils, conveniently coming in both a red and blue color to indicate hot and cold lines."]}
+    image2={[roughInSewerImage, "We ran the main drain and supply lines from the downstairs bathroom through the floor slab."]}
+    image3={[roughInCompleteImage, "The far corner will hold the bathroom—you can make out the drain lines on the floor for the future bath and sink. (The tubing in the foreground is electrical conduit, unrelated to the plumbing job.)"]}
+    image4={[roughInGeberitImage, "The drain and supply lines for the toilet and bath. The Geberit piece is the substructure that will hold the suspended toilet."]}
+    image5={[roughInKitchenSinkImage, "Drain and supply lines for a future kitchenette."]}
+  />
 
 </section>

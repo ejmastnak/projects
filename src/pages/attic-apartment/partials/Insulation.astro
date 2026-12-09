@@ -1,6 +1,8 @@
 ---
 import GridImage from '@/components/GridImage.astro'
 import SectionP from '@/components/SectionP.astro'
+import Bento3Bottom from '@/components/Bento3Bottom.astro'
+import Bento4 from '@/components/Bento4.astro'
 
 // Insulation
 import prepCleanedImage from '@/assets/img/attic-apartment/01-cleanup/cleaned.jpg'
@@ -25,22 +27,25 @@ import insulationXpsFurringImage from '@/assets/img/attic-apartment/03-insulatio
     The rock wool is placed in two layers—one 150 mm layer between the rafters, with an additional 50 mm layer placed continuously over the rafters to eliminate thermal bridging.
   </p>
 
-  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={prepCleanedImage} alt="The bare rafters before installing insulation." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover" />
-    <GridImage src={insulation100Image} alt="The first layer of rock wool batts (100 mm thick) going in between the rafters. The boards temporarily hold the rock wool batts in place until the polyurethane adhesive on the back cures." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover" />
-    <GridImage src={insulation100CuredImage} alt="The first layer of rock wool continuing up the ceiling." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover" />
-  </div>
+  <Bento3Bottom
+    className="mt-10"
+    image1={[prepCleanedImage, "The bare rafters before installing insulation."]}
+    image2={[insulation100Image, "The first layer of rock wool batts (100 mm thick) going in between the rafters. The boards temporarily hold the rock wool batts in place until the polyurethane adhesive on the back cures."]}
+    image3={[insulation100CuredImage, "The first layer of rock wool continuing up the ceiling."]}
+  />
 
   <SectionP className="my-16">
     The rock wool between the rafters is nominally attached with a friction fit, but we also used a bit of polyurethane spray foam as an adhesive for insurance.
   </SectionP>
 
-  <div class="grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={insulationXpsFurringImage} alt="We furred out the 140 mm rafters with 10 mm of XPS to match the final thickness of the rock wool; besides equalizing depths of rafters and insulation, the XPS has the additional benefit of decreasing thermal bridging." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover" />
-    <GridImage src={insulation50WithBoardsImage} alt="The second layer of rock wool batts (50 mm thick) placed between the rafters, flush with the XPS furring over the rafters. The wooden boards temporarily hold the batts in place until the polyurethane adhesive on the back cures (the adhesive supplements the friction fit)." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover" />
-    <GridImage src={insulation50RoofImage} alt="The second layer of rock wool batts continuing up the ceiling." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover" />
-    <GridImage src={insulation50CuredImage} alt="The boards removed after the adhesive has cured." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover" />
-  </div>
+
+  <Bento4
+    className="mt-10"
+    image1={[insulationXpsFurringImage, "We furred out the 140 mm rafters with 10 mm of XPS to match the final thickness of the rock wool; besides equalizing depths of rafters and insulation, the XPS has the additional benefit of decreasing thermal bridging."]}
+    image2={[insulation50WithBoardsImage, "The second layer of rock wool batts (50 mm thick) placed between the rafters, flush with the XPS furring over the rafters. The wooden boards temporarily hold the batts in place until the polyurethane adhesive on the back cures (the adhesive supplements the friction fit)."]}
+    image3={[insulation50RoofImage, "The second layer of rock wool batts continuing up the ceiling."]}
+    image4={[insulation50CuredImage, "The boards removed after the adhesive has cured."]}
+  />
 
   <SectionP>
     The rafters are 140 mm deep, but our building materials supplier did not have 140 mm thick rock wool in stock that would match the depth of the rafters.
@@ -48,12 +53,12 @@ import insulationXpsFurringImage from '@/assets/img/attic-apartment/03-insulatio
     (Aside: the 150 mm layer between the rafters was made in turn of separate 100 mm and 50 mm layers, because 150 mm was <span class="italic">also</span> not in stock. We improvised a bit, but things worked out well in the end.)
 </SectionP>
 
-  <div class="grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={insulationCrossBattens} alt="A grid of 50 mm thick wooden cross battens placed over the rafters will hold the final layer of rock wool in place." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={insulationAnzeImage} alt="The final layer of rock wool (50 mm thick, placed continuously over the rafters) making its way up the ceiling." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={insulation50OverlayWithBoardsImage} alt="The final layer of rock wool in place, with battens still holding the upper pieces in place while the polyurethane adhesive sets." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={insulation50OverlayCuredImage} alt="The final layer of rock wool installed. This layer is placed continuously over the entire surface of the ceiling, eliminating thermal bridging through the rafters." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento4
+    image1={[insulationCrossBattens, "A grid of 50 mm thick wooden cross battens placed over the rafters will hold the final layer of rock wool in place."]}
+    image2={[insulationAnzeImage, "The final layer of rock wool (50 mm thick, placed continuously over the rafters) making its way up the ceiling."]}
+    image3={[insulation50OverlayWithBoardsImage, "The final layer of rock wool in place, with battens still holding the upper pieces in place while the polyurethane adhesive sets."]}
+    image4={[insulation50OverlayCuredImage, "The final layer of rock wool installed. This layer is placed continuously over the entire surface of the ceiling, eliminating thermal bridging through the rafters."]}
+  />
 
   <SectionP>
     We concluded the insulation phase, as is standard, with a vapor barrier and taped seams placed on the interior side of the insulation. This prevents warm moisture form the interior spaces from migrating into the roof insulation, where it could potentially condense as it reaches the cold exterior.

@@ -1,5 +1,6 @@
 ---
 import GridImage from '@/components/GridImage.astro'
+import Bento5 from '@/components/Bento5.astro'
 import SectionP from '@/components/SectionP.astro'
 import { Image } from 'astro:assets';
 
@@ -24,17 +25,18 @@ import prepStarmixImage from '@/assets/img/attic-apartment/01-cleanup/starmix.jp
   </div>
 
   <section class="mt-10">
-    <div class="mt-2 grid md:grid-cols-12 space-y-8 md:space-y-0 md:auto-rows-[300px] md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
-      <GridImage src={prepOpazImage} alt="The initial state of the project after emptying the attic: a concrete slab floor, and a tongue and groove finish ceiling over uninsulated rafters." className="md:col-span-7 object-cover w-full h-full" />
-      <GridImage src={prepBarrierImage} alt="The finish ceiling removed, showing the foam-like sheet material placed between the finisih ceiling and rafters (perhaps this was a makeshift air or moisture barrier?)." className="md:col-span-5 object-cover w-full h-full" />
-      <GridImage src={beforeImage} alt="The attic when beginning the project." className="md:col-span-full md:row-span-2 object-cover w-full h-full" />
-      <GridImage src={prepPlanksImage} alt="The bare, uninsulated rafters, with the exterior board sheathing visible above the rafters." className="md:col-span-5 object-cover w-full h-full" />
-      <GridImage src={prepStarmixImage} alt="The Starmix shop vac used to clean the floor." className="md:col-span-7 object-cover w-full h-full" />
-    </div>
+    <Bento5 
+      className="max-w-4xl mx-auto"
+      image1={[prepOpazImage, "The initial state of the project after emptying the attic: a concrete slab floor, and a tongue and groove finish ceiling over uninsulated rafters."]}
+      image2={[prepBarrierImage, "The finish ceiling removed, showing the foam-like sheet material placed between the finisih ceiling and rafters (perhaps this was a makeshift air or moisture barrier?)."]}
+      image3={[beforeImage, "The attic when beginning the project."]}
+      image4={[prepPlanksImage, "The bare, uninsulated rafters, with the exterior board sheathing visible above the rafters."]}
+      image5={[prepStarmixImage, "The Starmix shop vac used to clean the floor."]}
+    />
   </section>
 
   <SectionP>
-  After exposing the rafters, we cleaned the area between the rafters of spiderwebs, residual construction waste from the roofing process, and all manner of other dirt, and finally cleaned the concrete floor slab with a shopvac.
+    After exposing the rafters, we cleaned the area between the rafters of spiderwebs, residual construction waste from the roofing process, and all manner of other dirt, and finally cleaned the concrete floor slab with a shopvac.
   </SectionP>
 
   <GridImage src={prepCleaned2Image} alt="The cleaned floor after finishing the finish ceiling removal. The tripod will later hold a laser level." className="mt-8 object-cover w-full max-h-[600px]"/>
