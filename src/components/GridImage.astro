@@ -15,54 +15,75 @@ interface Props {
   breakpoint?: string;
 }
 
-const { src, alt, caption, className, breakpoint = "md" } = Astro.props as Props;
+const DEFAULT_BREAKPOINT = 'md';
+
+const { src, alt, caption, className, breakpoint = DEFAULT_BREAKPOINT, } = Astro.props as Props;
+
+// Complete, statically-defined class strings so Tailwind sees them and generates CSS for them
+const layouts = {
+  sm: {
+    mobile: 'sm:hidden',
+    desktop: 'sm:block',
+  },
+  md: {
+    mobile: 'md:hidden',
+    desktop: 'md:block',
+  },
+  lg: {
+    mobile: 'lg:hidden',
+    desktop: 'lg:block',
+  },
+};
+
+const layout = (breakpoint in layouts) ? layouts[breakpoint] : layouts[DEFAULT_BREAKPOINT];
 
 ---
 
 <!-- Mobile: simple image + caption below -->
-<div class={`${breakpoint}:hidden`}>
-  <Image src={src} alt={alt} class={`rounded-lg object-cover w-full`} />
-  <p class={`mt-1 max-w-2xl mx-auto text-center text-gray-600 ${breakpoint}:hidden`}>{caption ? caption : alt}</p>
+<div class={layout.mobile}>
+  <Image src={src} alt={alt} class="rounded-lg object-cover w-full" />
+  <p class={`mt-1 max-w-2xl mx-auto text-center text-gray-600 ${layout.mobile}`}>
+    {caption ? caption : alt}
+  </p>
 </div>
 
-
 <!-- Desktop: GridImage with icons/buttons -->
-<div class={`hidden relative group w-fit h-fit ${breakpoint}:block ${className ?? className}`} data-image-component>
+<div
+  class={`hidden relative group w-fit h-fit ${layout.desktop} ${className ?? className}`}
+  data-image-component
+>
   <Image src={src} alt={alt} class={`rounded object-cover ${className ?? className}`} />
 
   <!-- Overlay -->
-  <div id={`grid-image-overlay-${id}`} class="absolute inset-0 z-10 hidden overflow-auto grid place-items-center bg-black/70 p-5">
+  <div id={`grid-image-overlay-${id}`} class="absolute inset-0 z-10 hidden overflow-auto grid place-items-center bg-black/70 p-5" >
     <p class="max-w-3xl text-white font-medium text-center">{caption ?? alt}</p>
   </div>
 
   <button
-      type="button"
-      id={`grid-image-dialog-${id}`}
-      class="absolute opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100 size-8 p-1 grid place-items-center rounded-full bg-white hover:bg-gray-100 border border-gray-200 hover:border-gray-400 bottom-3 left-3 z-20"
-      data-grid-image-fullscreen-button
-      data-image-metadata={JSON.stringify(src)} 
-      >
-      <ArrowsPointingOut class="w-full h-full text-gray-600 shrink-0" />
+    type="button"
+    id={`grid-image-dialog-${id}`}
+    class="absolute opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100 size-8 p-1 grid place-items-center rounded-full bg-white hover:bg-gray-100 border border-gray-200 hover:border-gray-400 bottom-3 left-3 z-20"
+    data-grid-image-fullscreen-button
+    data-image-metadata={JSON.stringify(src)}
+  >
+    <ArrowsPointingOut class="w-full h-full text-gray-600 shrink-0" />
   </button>
 
-    <button
-        type="button"
-              id={`grid-image-caption-button-${id}`}
-        aria-label="Toggle image information"
-        aria-expanded="false"
-        aria-controls={`grid-image-overlay-${id}`}
-        class="absolute opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100 size-8 grid place-items-center rounded-full bg-white hover:bg-gray-100 border border-gray-200 hover:border-gray-400 bottom-3 right-3 z-20"
-        data-grid-image-caption-button
-        >
-        <InformationCircle class="w-full h-full text-gray-600 shrink-0" />
-    </button>
-
+  <button
+    type="button"
+    id={`grid-image-caption-button-${id}`}
+    aria-label="Toggle image information"
+    aria-expanded="false"
+    aria-controls={`grid-image-overlay-${id}`}
+    class="absolute opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100 size-8 grid place-items-center rounded-full bg-white hover:bg-gray-100 border border-gray-200 hover:border-gray-400 bottom-3 right-3 z-20"
+    data-grid-image-caption-button
+  >
+    <InformationCircle class="w-full h-full text-gray-600 shrink-0" />
+  </button>
 </div>
 
-
 <script>
-
-  // Register click event lister to open captions
+  // Register click event listener to open captions
   document.querySelectorAll('[data-grid-image-caption-button]')
     .forEach((button) => {
       button.addEventListener('click', () => {
@@ -98,7 +119,6 @@ const { src, alt, caption, className, breakpoint = "md" } = Astro.props as Props
 
       oldImage.replaceWith(newImage);
       dialog.showModal();
-
     });
   });
 
@@ -107,7 +127,6 @@ const { src, alt, caption, className, breakpoint = "md" } = Astro.props as Props
     const target = event.target;
     if (!(target instanceof Element)) return;
 
-    // Close grid image caption if clicking outside a grid image
     if (!target.closest('[data-image-component]')) {
       document.querySelectorAll('[data-grid-image-caption-button][aria-expanded="true"]')
         .forEach((button) => {
@@ -117,7 +136,5 @@ const { src, alt, caption, className, breakpoint = "md" } = Astro.props as Props
           button.setAttribute('aria-expanded', 'false');
         });
     }
-
   });
-
 </script>
