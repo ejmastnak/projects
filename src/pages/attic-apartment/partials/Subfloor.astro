@@ -1,6 +1,6 @@
 ---
-import GridImage from '@/components/GridImage.astro'
 import SectionP from '@/components/SectionP.astro'
+import Bento1 from '@/components/Bento1.astro'
 import Bento5 from '@/components/Bento5.astro'
 import Bento4 from '@/components/Bento4.astro'
 import Bento3Right from '@/components/Bento3Right.astro'
@@ -59,7 +59,10 @@ import subfloorNotch2Image from '@/assets/img/attic-apartment/12-subfloor-osb/no
     We should have built it only after completing masonry work on walls and insulating the ceiling, in which case the subfloor wouldn't have gotten as dirty from construction waste nor gotten in the way underfoot.
   </SectionP>
 
-  <GridImage src={subfloorGridFancyImage} alt="Perspective image from floor height showing the subfloor's grid substructure." className="mt-10 object-cover max-h-[500px] max-w-3xl mx-auto"/>
+  <Bento1
+    className="mt-10 max-w-3xl mx-auto max-h-[500px]"
+    image1={[subfloorGridFancyImage, "Perspective image from floor height showing the subfloor's grid substructure."]}
+  />
 
 </section>
 
@@ -76,7 +79,10 @@ import subfloorNotch2Image from '@/assets/img/attic-apartment/12-subfloor-osb/no
     image3={[subfloorCleanupCleanVacuumImage, "...followed by a second pass with a shop vac."]}
   />
 
-  <GridImage src={subfloorCleanupCompleteImage} alt="Done! The cleaned-out subfloor, ready for insulation and the subfloor." className="mt-10 rounded-xl object-cover max-h-[500px] max-w-3xl mx-auto"/>
+  <Bento1
+    className="mt-10 max-w-3xl mx-auto max-h-[500px]"
+    image1={[subfloorCleanupCompleteImage, "Done! The cleaned-out subfloor, ready for insulation and the subfloor."]}
+  />
 
 </section>
 
@@ -100,7 +106,10 @@ import subfloorNotch2Image from '@/assets/img/attic-apartment/12-subfloor-osb/no
     But it probably provided some token acoustic insulation, and if nothing else was a great way to dispose of all of the mineral wool scraps we had lying around in an at least marginally useful manner, rather than hauling them to the dump.</p>
   </SectionP>
 
-  <GridImage src={subfloorInsulationPaperCompleteImage} alt="The insulated subfloor covered with construction paper, ready for the OSB subfloor." className="mt-10 rounded-xl object-cover max-h-[500px] max-w-3xl mx-auto"/>
+  <Bento1
+    className="mt-10 max-w-3xl mx-auto max-h-[500px]"
+    image1={[subfloorInsulationPaperCompleteImage, "The insulated subfloor covered with construction paper, ready for the OSB subfloor."]}
+  />
 
 </section>
 
@@ -124,6 +133,9 @@ import subfloorNotch2Image from '@/assets/img/attic-apartment/12-subfloor-osb/no
     Electrical, plumbing, and heating lines ran under the OSB subfloor. They will come up through the perimeter of the floor into the future walls where needed.
   </SectionP>
 
-  <GridImage src={subfloorCompleteImage} alt="The completed OSB subfloor." className="mt-10 rounded-xl object-cover max-h-[500px] max-w-3xl mx-auto"/>
+  <Bento1
+    className="mt-10 max-w-3xl mx-auto max-h-[500px]"
+    image1={[subfloorCompleteImage, "The completed OSB subfloor."]}
+  />
 
 </section>

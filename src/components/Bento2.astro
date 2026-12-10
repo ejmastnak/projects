@@ -1,0 +1,59 @@
+---
+import type { ImageMetadata } from 'astro';
+import GridImage from '@/components/GridImage.astro';
+
+interface Props {
+  image1: [ImageMetadata, string];
+  image2: [ImageMetadata, string];
+  breakpoint?: string;
+  inverted?: boolean;
+  className?: string;
+  even?: boolean;
+}
+
+const DEFAULT_BREAKPOINT = 'md';
+
+const {
+  image1, image2,
+  breakpoint = DEFAULT_BREAKPOINT,
+  inverted = false,
+  className,
+  even = false,
+} = Astro.props as Props;
+
+const layouts = {
+  sm: {
+    grid: 'sm:grid-cols-12 sm:rounded-3xl sm:space-y-0',
+    colA: inverted ? (even ? 'sm:col-span-6' : 'sm:col-span-5') : (even ? 'sm:col-span-6' : 'sm:col-span-7'),
+    colB: inverted ? (even ? 'sm:col-span-6' : 'sm:col-span-7') : (even ? 'sm:col-span-6' : 'sm:col-span-5'),
+    left: 'sm:h-96 sm:rounded-l-3xl',
+    right: 'sm:h-96 sm:rounded-r-3xl',
+    image: 'sm:rounded overflow-clip',
+  },
+  md: {
+    grid: 'md:grid-cols-12 md:rounded-3xl md:space-y-0',
+    colA: inverted ? (even ? 'md:col-span-6' : 'md:col-span-5') : (even ? 'md:col-span-6' : 'md:col-span-7'),
+    colB: inverted ? (even ? 'md:col-span-6' : 'md:col-span-7') : (even ? 'md:col-span-6' : 'md:col-span-5'),
+    left: 'md:h-96 md:rounded-l-3xl',
+    right: 'md:h-96 md:rounded-r-3xl',
+    image: 'md:rounded overflow-clip',
+  },
+  lg: {
+    grid: 'lg:grid-cols-12 lg:rounded-3xl lg:space-y-0',
+    colA: inverted ? (even ? 'lg:col-span-6' : 'lg:col-span-5') : (even ? 'lg:col-span-6' : 'lg:col-span-7'),
+    colB: inverted ? (even ? 'lg:col-span-6' : 'lg:col-span-7') : (even ? 'lg:col-span-6' : 'lg:col-span-5'),
+    left: 'lg:h-96 lg:rounded-l-3xl',
+    right: 'lg:h-96 lg:rounded-r-3xl',
+    image: 'lg:rounded overflow-clip',
+  },
+};
+
+const layout = (breakpoint in layouts)
+  ? layouts[breakpoint as keyof typeof layouts]
+  : layouts[DEFAULT_BREAKPOINT];
+---
+
+<div class={`grid space-y-8 gap-1 ${layout.grid} ${className ?? ''}`}>
+  <GridImage src={image1[0]} alt={image1[1]} className={`${layout.colA} ${layout.left} ${layout.image}`} breakpoint={breakpoint} />
+  <GridImage src={image2[0]} alt={image2[1]} className={`${layout.colB} ${layout.right} ${layout.image}`} breakpoint={breakpoint} />
+</div>

@@ -1,5 +1,5 @@
 ---
-import GridImage from '@/components/GridImage.astro'
+import Bento1 from '@/components/Bento1.astro'
 import Bento5 from '@/components/Bento5.astro'
 import Bento4 from '@/components/Bento4.astro'
 import Bento3Left from '@/components/Bento3Left.astro'
@@ -60,7 +60,10 @@ import electricalPanelCoverClosedImage from '@/assets/img/attic-apartment/19-ele
     <p class="mt-2">We then installed the outlets and switches and made the necessary connections in intermediate junction boxes. Electrical boxes are installed differently in the Multipor walls and wood-framed walls, and I show examples of both below.</p>
   </div>
 
-  <GridImage src={electricalFloorConduitImage} alt="Electrical cable is run in conduit along the grid of wooden sleepers in the subfloor substructure. The large bundle of cables in the foreground will enter the attic subpanel." className="mt-10 w-full max-w-3xl object-cover object-top mx-auto max-h-[500px]"/>
+  <Bento1
+    className="mt-10 max-w-3xl mx-auto max-h-[500px]"
+    image1={[electricalFloorConduitImage, "Electrical cable is run in conduit along the grid of wooden sleepers in the subfloor substructure. The large bundle of cables in the foreground will enter the attic subpanel."]}
+  />
 
   <h3 class="mt-16 text-2xl text-center">Outlets and switches in a Multipor wall</h3>
   <Bento5 

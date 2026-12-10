@@ -1,5 +1,8 @@
 ---
-import GridImage from '@/components/GridImage.astro'
+import Bento3Bottom from '@/components/Bento3Bottom.astro'
+import Bento4 from '@/components/Bento4.astro'
+import Bento5 from '@/components/Bento5.astro'
+import Bento2 from '@/components/Bento2.astro'
 
 // Bathroom lights
 import bathroomLightsBoxLevelImage from '@/assets/img/attic-apartment/31-bathroom-lights/box-level.jpg'
@@ -63,63 +66,71 @@ import bathroomShelfInstalledImage from '@/assets/img/attic-apartment/40-bathroo
     <p>We reused the bathroom lights from an old apartment!</p>
   </div>
 
-  <div class="mt-8 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={bathroomLightsBoxLevelImage} alt="Checking the light box for level." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomLightsBoxWiredImage} alt="The wired up light box." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomLightsCompleteImage} alt="The completed bathroom lights." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento3Bottom
+    className="mt-8"
+    image1={[bathroomLightsBoxLevelImage, "Checking the light box for level."]}
+    image2={[bathroomLightsBoxWiredImage, "The wired up light box."]}
+    image3={[bathroomLightsCompleteImage, "The completed bathroom lights."]}
+  />
 
-  <div class="mt-20 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
-    <GridImage src={bathroomFanStuboutsImage} alt="Supply conductors and ducting for the ventilation fan. The four holes in the wall are wall anchors for the ventilation's mounting frame." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomFanFrameImage} alt="The fan's mounting frame attached, with wiring routed in." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomFanWiredImage} alt="The wired-up bathroom fan." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomFanCompleteImage} alt="The completed bathroom ventilation fan." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover md:object-left"/>
-  </div>
+  <Bento4
+    inverted
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[bathroomFanStuboutsImage, "Supply conductors and ducting for the ventilation fan. The four holes in the wall are wall anchors for the ventilation's mounting frame."]}
+    image2={[bathroomFanFrameImage, "The fan's mounting frame attached, with wiring routed in."]}
+    image3={[bathroomFanWiredImage, "The wired-up bathroom fan."]}
+    image4={[bathroomFanCompleteImage, "The completed bathroom ventilation fan."]}
+  />
+  
 </section>
 
 
 <section class="mt-20">
   <h3 class="text-2xl">Bathroom cabinets</h3>
   <div class="mt-5">
-    <p>We went for the easy route and purchased a stock bathroom cabinets instead of building the bathroom cabinets myself. However, the stock cabinet needed a bit of modification to fit under the sloped bathroom ceiling.</p>
+    <p>I went for the easy route and purchased a stock bathroom cabinets instead of building the bathroom cabinets myself. However, the stock cabinet needed a bit of modification to fit under the sloped bathroom ceiling.</p>
   </div>
 
-  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:auto-rows-[180px] md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={bathroomCabinetDisassembledImage} alt="I separated the mirror from the shelf, because otherwise the assembly was too wide to install under the sloped bathroom ceiling." className="md:col-span-7 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={bathroomCabinetBackHangersImage} alt="This OSB board will hold the mirror. The clips at the four corners will slip onto mounting brackets on the wall." className="md:col-span-5 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={bathroomCabinetInstalledImage} alt="The installed mirror and cabinet. A cap piece holding an LED strip light will later go over the top of the mirror." className="md:col-span-full md:row-span-3 object-cover w-full h-full"/>
-    <GridImage src={bathroomCabinetAdhesiveImage} alt="Attaching the mirror to the OSB mounting board with construction adhesive." className="md:col-span-5 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={bathroomCabinetMirrorAttachedImage} alt="The mirror attached to the mounting board." className="md:col-span-7 md:row-span-2 object-cover w-full h-full"/>
-  </div>
+  <Bento5
+    className="mt-10"
+    image1={[bathroomCabinetDisassembledImage, "I separated the mirror from the shelf, because otherwise the assembly was too wide to install under the sloped bathroom ceiling."]}
+    image2={[bathroomCabinetBackHangersImage, "This OSB board will hold the mirror. The clips at the four corners will slip onto mounting brackets on the wall."]}
+    image3={[bathroomCabinetInstalledImage, "The installed mirror and cabinet. A cap piece holding an LED strip light will later go over the top of the mirror."]}
+    image4={[bathroomCabinetAdhesiveImage, "Attaching the mirror to the OSB mounting board with construction adhesive."]}
+    image5={[bathroomCabinetMirrorAttachedImage, "The mirror attached to the mounting board."]}
+  />
 
 </section>
 
 <section class="mt-20">
 
   <h3 class="mt-16 text-2xl text-center">Bathtub faucet</h3>
-  <div class="mt-2 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
-    <GridImage src={bathroomFaucetMaterialsImage} alt="The various materials for installing the bathtub faucet (fittings, escutcheons, sealing thread, the old temporary plugs)." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomFaucetWrenchImage} alt="Tightening on the female-to-male fittings for the bathtub faucet." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomFaucetFittingsAttachedImage} alt="The installed fittings. The fittings intentionally project out of the wall so the water from the faucet will comfortably reach over the lip of the bathtub." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomFaucetCompleteImage} alt="Installing the bathtub faucet." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-  </div>
+
+  <Bento4
+    className="mt-2 max-w-4xl mx-auto"
+    image1={[bathroomFaucetMaterialsImage, "The various materials for installing the bathtub faucet (fittings, escutcheons, sealing thread, the old temporary plugs)."]}
+    image2={[bathroomFaucetWrenchImage, "Tightening on the female-to-male fittings for the bathtub faucet."]}
+    image3={[bathroomFaucetFittingsAttachedImage, "The installed fittings. The fittings intentionally project out of the wall so the water from the faucet will comfortably reach over the lip of the bathtub."]}
+    image4={[bathroomFaucetCompleteImage, "Installing the bathtub faucet."]}
+  />
 
   <!-- Sink -->
   <h3 class="!mt-16 text-2xl text-center">Sink</h3>
-  <div class="mt-2 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={bathroomSinkMaskingTapePortraitImage} alt="Test-fitting the sink before installing. The masking tape protects the area around the sink from the silicone sealant used to attach the sink to the base cabinet." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomSinkDryFitImage} alt="The installed sink." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento2
+    className="mt-2"
+    image1={[bathroomSinkMaskingTapePortraitImage, "Test-fitting the sink before installing. The masking tape protects the area around the sink from the silicone sealant used to attach the sink to the base cabinet."]}
+    image2={[bathroomSinkDryFitImage, "The installed sink."]}
+  />
 
   <!-- Shelf -->
   <h3 class="!mt-16 text-2xl text-center">Shelf over the utility area</h3>
-  <div class="mt-2 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
-    <GridImage src={bathroomShelfDryFitImage} alt="Test-fitting a piece of water-resistant drywall to cover the utility area (there are two columns near the far corner to support the board at all edges)." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomShelfWaterproofingImage} alt="Waterproofing the shelf board." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomShelfCompleteImage} alt="Waterproofing complete." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomShelfInstalledImage} alt="The installed shelf over the utility area. I'll tile it at some point..." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-  </div>
-
+  <Bento4
+    className="mt-2 max-w-4xl mx-auto"
+    image1={[bathroomShelfDryFitImage, "Test-fitting a piece of water-resistant drywall to cover the utility area (there are two columns near the far corner to support the board at all edges)."]}
+    image2={[bathroomShelfWaterproofingImage, "Waterproofing the shelf board."]}
+    image3={[bathroomShelfCompleteImage, "Waterproofing complete."]}
+    image4={[bathroomShelfInstalledImage, "The installed shelf over the utility area. I'll tile it at some point..."]}
+  />
 
 </section>
 

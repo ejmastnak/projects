@@ -1,8 +1,8 @@
 ---
-import GridImage from '@/components/GridImage.astro'
 import SectionP from '@/components/SectionP.astro'
 import Bento5 from '@/components/Bento5.astro'
 import Bento3Bottom from '@/components/Bento3Bottom.astro'
+import Bento1 from '@/components/Bento1.astro'
 
 // Ridge lights
 import ridgeLightsRidgeSoffitImage from '@/assets/img/attic-apartment/22-ceiling-lights/01-ridge-soffit.jpg'
@@ -80,6 +80,9 @@ import trackLightsNightLightsImage from '@/assets/img/attic-apartment/23-track-l
     The track lights illuminating the sleeping nook can be switched off with a three-way switch placed by the head of the bed, so you can switch off the lights from bed.
   </SectionP>
 
-  <GridImage src={trackLightsNightLightsImage} alt="The warm track lights give a cozy feeling to the sleeping area. A three-way switch by the bed lets you turn the lights off from in bed." className="mt-10 w-full max-w-3xl object-cover object-top mx-auto max-h-[500px]"/>
+  <Bento1
+    className="mt-10 max-w-3xl mx-auto max-h-[500px]"
+    image1={[trackLightsNightLightsImage, "The warm track lights give a cozy feeling to the sleeping area. A three-way switch by the bed lets you turn the lights off from in bed."]}
+  />
 
 </section>

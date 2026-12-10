@@ -1,5 +1,8 @@
 ---
-import GridImage from '@/components/GridImage.astro'
+import Bento3Top from '@/components/Bento3Top.astro'
+import Bento3Bottom from '@/components/Bento3Bottom.astro'
+import Bento5 from '@/components/Bento5.astro'
+import Bento4 from '@/components/Bento4.astro'
 
 // Bathroom Siporex
 import bathroomSiporexLaserImage from '@/assets/img/attic-apartment/33-bathroom-siporex/01-laser.jpg'
@@ -37,17 +40,19 @@ import bathtubCompleteImage from '@/assets/img/attic-apartment/35-bathroom-batht
 
   <p class="mt-5">The enclosure holding the bathtub is built out of aerated concrete, with a large flat shelf area (e.g. for towels, soap, shampoo, etc.) in the "dead area" under the slope of the roof.</p>
 
-  <div class="mt-8 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={bathroomSiporexLaserImage} alt="Using a laser level to mark the final height of the bathtub walls." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomSiporexBackRowImage} alt="The bathtub enclosure is made of aerated concrete blocks. This is the first row of the flat area behind the bathtub." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomSiporexSawImage} alt="The aerated concrete blocks are cut without too much difficulty using hand saw (there a specialized saws for this purpose with large proprietary teeth, but a regular wood saw worked fine for me on this small-scale job)." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento3Top
+    className="mt-8"
+    image1={[bathroomSiporexLaserImage, "Using a laser level to mark the final height of the bathtub walls."]}
+    image2={[bathroomSiporexBackRowImage, "The bathtub enclosure is made of aerated concrete blocks. This is the first row of the flat area behind the bathtub."]}
+    image3={[bathroomSiporexSawImage, "The aerated concrete blocks are cut without too much difficulty using hand saw (there a specialized saws for this purpose with large proprietary teeth, but a regular wood saw worked fine for me on this small-scale job)."]}
+  />
 
-  <div class="mt-20 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
-    <GridImage src={bathroomSiporexLevelImage} alt="Checking the walls for level. The wall in the foreground will support the bathtub; the area in the back will be a flat space on which to place towels, soap, etc." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomSiporexFinalBrickImage} alt="Setting in place the final block of far bathtub wall." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomSiporexCompleteImage} alt="The (nearly complete) bathtub enclosure. I would later add the front wall and fill in the small trench in the flat area in the back." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento3Bottom
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[bathroomSiporexLevelImage, "Checking the walls for level. The wall in the foreground will support the bathtub; the area in the back will be a flat space on which to place towels, soap, etc."]}
+    image2={[bathroomSiporexFinalBrickImage, "Setting in place the final block of far bathtub wall."]}
+    image3={[bathroomSiporexCompleteImage, "The (nearly complete) bathtub enclosure. I would later add the front wall and fill in the small trench in the flat area in the back."]}
+  />
 
 </section>
 
@@ -57,13 +62,14 @@ import bathtubCompleteImage from '@/assets/img/attic-apartment/35-bathroom-batht
     <p>We formed the final few centimeters of the bathtub enclosure with cementitious screed, which provides a good surface for tile and is easily shaped to slope towards the bathtub in all directions so that water drains properly.</p>
   </div>
 
-  <div class="mt-8 grid md:grid-cols-12 space-y-8 md:space-y-0 md:auto-rows-[180px] md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={bathtubScreedFormsImage} alt="Small strips of OSB serve as the formwork for the screed." className="md:col-span-7 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={bathtubScreedLevelImage} alt="The formwork is intentionally taller in the back to create a slope that will make water run into the bathtub." className="md:col-span-5 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={bathtubScreedConcreteReadyImage} alt="Screed mixed and ready for laying." className="md:col-span-full md:row-span-3 object-cover md:object-bottom w-full h-full"/>
-    <GridImage src={bathtubScreedConcreteInProgressImage} alt="Striking off the screed using a level as a straightedge." className="md:col-span-5 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={bathtubScreedCompleteImage} alt="The completed screed, ready to receive tiles." className="md:col-span-7 md:row-span-2 object-cover w-full h-full"/>
-  </div>
+  <Bento5
+    className="mt-8"
+    image1={[bathtubScreedFormsImage, "Small strips of OSB serve as the formwork for the screed."]}
+    image2={[bathtubScreedLevelImage, "The formwork is intentionally taller in the back to create a slope that will make water run into the bathtub."]}
+    image3={[bathtubScreedConcreteReadyImage, "Screed mixed and ready for laying."]}
+    image4={[bathtubScreedConcreteInProgressImage, "Striking off the screed using a level as a straightedge."]}
+    image5={[bathtubScreedCompleteImage, "The completed screed, ready to receive tiles."]}
+  />
 
 </section>
 
@@ -72,11 +78,13 @@ import bathtubCompleteImage from '@/assets/img/attic-apartment/35-bathroom-batht
   <div class="mt-5">
     <p>The bathtub is a standard acrylic tub, placed on the enclosure built in the previous section. One detail worth mentioning: we filled the gaps between the bathtub and the enclosure walls with a combination of XPS and spray foam. This both insulates the bathtub (so it holds heat for longer) and mechanically supports the bathtub, so it won't flex on the inside if you push it or stand on it.</p>
   </div>
-  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={bathtubLegsImage} alt="Attaching the legs to the bathtub." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathtubTestFitImage} alt="Test-fitting the bathtub. The legs are adjustable, making it easy to level the bathtub, but they were too short, so the bathtub rests on aerated concrete block (and is additionally supported around its edge by the wall enclosure)." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathtubWallInProgressImage} alt="Insulating the area between the bathtub and enclosure walls with XPS and spray foam. This supports the bathtub mechanically and retains heat in the water." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathtubCompleteImage} alt="The completed front wall, again built of aerated concrete block." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-  </div>
+
+  <Bento4
+    className="mt-10"
+    image1={[bathtubLegsImage, "Attaching the legs to the bathtub."]}
+    image2={[bathtubTestFitImage, "Test-fitting the bathtub. The legs are adjustable, making it easy to level the bathtub, but they were too short, so the bathtub rests on aerated concrete block (and is additionally supported around its edge by the wall enclosure)."]}
+    image3={[bathtubWallInProgressImage, "Insulating the area between the bathtub and enclosure walls with XPS and spray foam. This supports the bathtub mechanically and retains heat in the water."]}
+    image4={[bathtubCompleteImage, "The completed front wall, again built of aerated concrete block."]}
+  />
 
 </section>

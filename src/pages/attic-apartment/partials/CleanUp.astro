@@ -1,5 +1,5 @@
 ---
-import GridImage from '@/components/GridImage.astro'
+import Bento1 from '@/components/Bento1.astro'
 import Bento5 from '@/components/Bento5.astro'
 import SectionP from '@/components/SectionP.astro'
 import { Image } from 'astro:assets';
@@ -39,6 +39,9 @@ import prepStarmixImage from '@/assets/img/attic-apartment/01-cleanup/starmix.jp
     After exposing the rafters, we cleaned the area between the rafters of spiderwebs, residual construction waste from the roofing process, and all manner of other dirt, and finally cleaned the concrete floor slab with a shopvac.
   </SectionP>
 
-  <GridImage src={prepCleaned2Image} alt="The cleaned floor after finishing the finish ceiling removal. The tripod will later hold a laser level." className="mt-8 object-cover w-full max-h-[600px]"/>
+  <Bento1 
+    className="mt-8"
+    image1={[prepCleaned2Image, "The cleaned floor after removing the original finish ceiling. The tripod will later hold a laser level used to level the new floor."]}
+  />
 
 </section>

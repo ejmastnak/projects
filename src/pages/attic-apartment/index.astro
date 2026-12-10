@@ -7,8 +7,7 @@ import XMark from 'astro-heroicons/outline/XMark.astro';
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import NarrowWrapper from "@/layouts/NarrowWrapper.astro";
 import FullScreenImageDialog from '@/components/FullScreenImageDialog.astro'
-
-import GridImage from '@/components/GridImage.astro'
+import Bento4 from '@/components/Bento4.astro'
 
 import CleanUp from './partials/CleanUp.astro'
 import Insulation from './partials/Insulation.astro'
@@ -87,14 +86,14 @@ const headings = [
     </div>
   </div>
 
-  <div class="mt-16">
-    <div class="mt-5 max-w-6xl mx-auto grid sm:grid-cols-12 sm:rounded-xl gap-2 overflow-clip">
-      <GridImage breakpoint="sm" src={showcaseFromWImage} alt="The completed apartment viewed from the entryway looking into the main room. The sleeping nook and bathroom are on the right." className="sm:col-span-7 rounded-lg object-cover h-full sm:max-h-[400px]" />
-      <GridImage breakpoint="sm" src={showcaseBathroomThroughDoorImage} alt="The view through the bathroom door into the bathroom." className="sm:col-span-5 rounded-lg object-cover h-full sm:max-h-[400px]" />
-      <GridImage breakpoint="sm" src={showcaseNightLightsImage} alt="The sleeping nook at night with only the warm nightlights on." className="sm:col-span-5 rounded-lg object-cover h-full sm:max-h-[400px]" />
-      <GridImage breakpoint="sm" src={showcaseBathroomImage} alt="The view towards the left after stepping into the bathroom, showing the bathtub and the toilet at the far end." className="sm:col-span-7 rounded-lg object-cover h-full sm:max-h-[400px]" />
-    </div>
-  </div>
+  <Bento4
+    breakpoint="sm"
+    className="mt-16 max-w-6xl mx-auto"
+    image1={[showcaseFromWImage, "The completed apartment viewed from the entryway looking into the main room. The sleeping nook and bathroom are on the right."]}
+    image2={[showcaseBathroomThroughDoorImage, "The view through the bathroom door into the bathroom."]}
+    image3={[showcaseNightLightsImage, "The sleeping nook at night with only the warm nightlights on."]}
+    image4={[showcaseBathroomImage, "The view towards the left after stepping into the bathroom, showing the bathtub and the toilet at the far end."]}
+  />
 
   <NarrowWrapper>
     <CleanUp />

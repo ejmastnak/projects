@@ -8,8 +8,9 @@ import XMark from 'astro-heroicons/outline/XMark.astro';
     <el-dialog-panel>
       <div method="dialog" id="full-screen-image-dialog-image-container" class="relative border border-gray-600 border-2 shadow z-50 rounded-xl overflow-clip">
         <img class="w-full max-h-[90vh] object-cover" src={null} alt="" />
-        <button id="full-screen-image-dialog-close" command="close" commandfor="full-screen-image-dialog" type="button" class="absolute top-4 right-4 bg-gray-50 size-8 rounded-full grid place-items-center bg-white hover:bg-gray-100 border border-gray-200 hover:border-gray-400">
-          <XMark class="size-6 text-gray-600 shrink-0" />
+        <button id="full-screen-image-dialog-close" command="close" commandfor="full-screen-image-dialog" type="button" class="absolute bottom-4 left-4 bg-gray-50 rounded-full flex items-center pl-1 pr-3 py-1.5 bg-white hover:bg-gray-100 border border-gray-600 hover:border-gray-800">
+          <XMark class="size-8 text-gray-600 shrink-0" />
+          <span class="ml-0.5 -translate-y-px">Close</span>
         </button>
       </div>
     </el-dialog-panel>

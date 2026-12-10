@@ -1,6 +1,6 @@
 ---
-import GridImage from '@/components/GridImage.astro'
 import SectionP from '@/components/SectionP.astro'
+import Bento1 from '@/components/Bento1.astro'
 import Bento5 from '@/components/Bento5.astro'
 import Bento4 from '@/components/Bento4.astro'
 import Bento3Left from '@/components/Bento3Left.astro'
@@ -83,7 +83,10 @@ import ceilingOpazSawImage from '@/assets/img/attic-apartment/21-ceiling-opaz/sa
     After framing, we would then sheath and insulate the main partition wall. We framed and sheathed the bathroom similarly, again with stud-frame construction and OSB, but did that later in the job, before beginning work on the bathroom. 
   </SectionP>
   
-  <GridImage src={framingStudsImage} alt="A second look at the framed partition wall." className="hidden md:block mt-10 w-full max-w-3xl object-cover object-top mx-auto max-h-[500px]"/>
+  <Bento1
+    className="hidden md:block mt-10 max-w-3xl mx-auto max-h-[500px]"
+    image1={[framingStudsImage, "A second look at the framed partition wall."]}
+  />
 
 </section>
 

@@ -1,5 +1,8 @@
 ---
-import GridImage from '@/components/GridImage.astro'
+import Bento1 from '@/components/Bento1.astro'
+import Bento3Bottom from '@/components/Bento3Bottom.astro'
+import Bento5 from '@/components/Bento5.astro'
+import Bento4 from '@/components/Bento4.astro'
 
 // Bathroom framing
 import bathroomFramingFramedImage from '@/assets/img/attic-apartment/26-bathroom-framing-sheathing/01-framed.jpg'
@@ -55,17 +58,19 @@ import bathroomWaterproofingCompleteImage from '@/assets/img/attic-apartment/29-
   <h3 class="text-2xl">Framing and sheathing the bathroom walls</h3>
   <p class="mt-5">The bathroom is framed with standard stud-wall construction and sheathed with 12 mm tongue and groove OSB on the exterior and a combination of drywall and cementboard on the interior.</p>
 
-  <div class="mt-8 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={bathroomFramingFramedImage} alt="The framed bathroom walls. The conduit running up the studs will supply the bathroom lights, ventilation fan, and outlets." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomFramingHolesCompassImage} alt="We drilled holes in the OSB sheathing to fit over plumbing lines." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomFramingOsbImage} alt='I attached a temporary "handle" to the back of the final piece of sheathing to allow me to maneuver it into place.' className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento3Bottom
+    className="mt-8"
+    image1={[bathroomFramingFramedImage, "The framed bathroom walls. The conduit running up the studs will supply the bathroom lights, ventilation fan, and outlets."]}
+    image2={[bathroomFramingHolesCompassImage, "We drilled holes in the OSB sheathing to fit over plumbing lines."]}
+    image3={[bathroomFramingOsbImage, 'I attached a temporary "handle" to the back of the final piece of sheathing to allow me to maneuver it into place.']}
+  />
 
-  <div class="mt-20 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip max-w-3xl mx-auto">
-    <GridImage src={bathroomFramingMartinDrillingImage} alt="Martin helped throughout sheathing of the bathroom walls. Here he is attaching the final board." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomFramingSheathedInteriorImage} alt="All done! The bathroom sheathing completed." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomFramingHappyMartinImage} alt="Martin, happy with a job well done!" className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento3Bottom
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[bathroomFramingMartinDrillingImage, "Martin helped throughout sheathing of the bathroom walls. Here he is attaching the final board."]}
+    image2={[bathroomFramingSheathedInteriorImage, "All done! The bathroom sheathing completed."]}
+    image3={[bathroomFramingHappyMartinImage, "Martin, happy with a job well done!"]}
+  />
 
 
   <!-- TODO: Add final image and make 3 -->
@@ -82,20 +87,22 @@ import bathroomWaterproofingCompleteImage from '@/assets/img/attic-apartment/29-
     <p>The bathroom interior is finished with a combination of cement board and water-resistant drywall ("Glasroc X" and "Aquaroc", respectively, both manufactured by Saint Gobain). We used cementboard in the heavily water-exposed areas (e.g. around the bath and sink) and drywall in the ceiling and on the less-exposed walls.</p>
   </div>
 
-  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:auto-rows-[180px] md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
-    <GridImage src={bathroomDrywallSlatsLevelImage} alt="Using a straight edge to ensure the slats for the drywall are planar." className="md:col-span-7 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={bathroomDrywallSlatsImage} alt="These wooden slats will provide a fastening surface for the drywall boards." className="md:col-span-5 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={bathroomDrywallEliAnzeImage} alt="Anže attaching the ceiling drywall while I hold the board in place." className="md:col-span-full md:row-span-3 object-cover w-full h-full"/>
-    <GridImage src={bathroomDrywallEliBackImage} alt="Holding up the first board of ceiling drywall with my back while my cousin Anže, who once again came to rescue, attaches the board below." className="md:col-span-5 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={bathroomDrywallDrywallInstalledImage} alt="Completed ceiling drywall installation." className="md:col-span-7 md:row-span-2 object-cover w-full h-full"/>
-  </div>
+  <Bento5
+    className="mt-10"
+    image1={[bathroomDrywallSlatsLevelImage, "Using a straight edge to ensure the slats for the drywall are planar."]}
+    image2={[bathroomDrywallSlatsImage, "These wooden slats will provide a fastening surface for the drywall boards."]}
+    image3={[bathroomDrywallEliAnzeImage, "Anže attaching the ceiling drywall while I hold the board in place."]}
+    image4={[bathroomDrywallEliBackImage, "Holding up the first board of ceiling drywall with my back while my cousin Anže, who once again came to rescue, attaches the board below."]}
+    image5={[bathroomDrywallDrywallInstalledImage, "Completed ceiling drywall installation."]}
+  />
 
-  <div class="mt-20 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={bathroomDrywallCementboardHoleImage} alt="Marking and drilling holes in the cement board to fit over plumbing lines. True to its name, the cement board is difficult to work and will immediatly dull a conventional drywall hole saw. I instead drilled out the circumference of large holes with a masonry bit, then punched out the hole." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomDrywallCementboardInProgressImage} alt="Installing the first pieces of cement board (we used cement board in the water-exposed areas near the bathtub and sink)." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomDrywallCompleteImage} alt="The completed drywall/cement board installation." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={bathroomDrywallCompleteFinishedImage} alt="The completed interior surfaces after taping and finishing. We finished the drywall with standard gypsum-based drywall compound and finished the cement board with a lime-cement render. The ceiling and some of the walls will later be painted, and some tiled." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento4
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[bathroomDrywallCementboardHoleImage, "Marking and drilling holes in the cement board to fit over plumbing lines. True to its name, the cement board is difficult to work and will immediatly dull a conventional drywall hole saw. I instead drilled out the circumference of large holes with a masonry bit, then punched out the hole."]}
+    image2={[bathroomDrywallCementboardInProgressImage, "Installing the first pieces of cement board (we used cement board in the water-exposed areas near the bathtub and sink)."]}
+    image3={[bathroomDrywallCompleteImage, "The completed drywall/cement board installation."]}
+    image4={[bathroomDrywallCompleteFinishedImage, "The completed interior surfaces after taping and finishing. We finished the drywall with standard gypsum-based drywall compound and finished the cement board with a lime-cement render. The ceiling and some of the walls will later be painted, and some tiled."]}
+  />
 </section>
 
 <section class="mt-20">
@@ -103,7 +110,11 @@ import bathroomWaterproofingCompleteImage from '@/assets/img/attic-apartment/29-
   <div class="mt-5">
     <p>We walled off the plumbing area in the far corner of the bathroom with a hip-height "pony wall" built from aerated concrete block. The wall also holds the hot and cold water lines for the future bathtub. The walled-off area will later be covered and serve as a shelf.</p>
   </div>
-  <GridImage src={bathroomPonyWallCompleteImage} alt='The completed "pony wall" that holds the hot and cold water lines for the bathtub and walls of the plumbing in the back.' className="mt-10 w-full max-w-3xl object-cover object-top mx-auto max-h-[500px]"/>
+
+  <Bento1
+    className="mt-10 max-w-3xl mx-auto max-h-[500px]"
+    image1={[bathroomPonyWallCompleteImage, 'The completed "pony wall" that holds the hot and cold water lines for the bathtub and walls of the plumbing in the back.']}
+  />
 
 </section>
 
@@ -113,12 +124,13 @@ import bathroomWaterproofingCompleteImage from '@/assets/img/attic-apartment/29-
     <p>We waterproofed the bathroom with an acrylic, brushed-on waterproofing compound manufactured by Ceresit. The surfaces are first impregnated with a primer (CT17), then finished with two brushed-on layers of waterproofing compound (CL51), applied in perpendicular directions.</p>
   </div>
 
-  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:auto-rows-[180px] md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={bathroomWaterproofingPrimerPortraitImage} alt="We first applied a coat of primer to all waterproofed surfaces to ensure a better bond of the waterproofing compound." className="md:col-span-7 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={bathroomWaterproofingTapeImage} alt="An elastic waterproofing tape is applied over all corners; the waterproofing compound is then applied over the tape." className="md:col-span-5 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={bathroomWaterproofingCl51Image} alt="CL51, a brushed-on acrylic waterproofing compound." className="md:col-span-full md:row-span-3 object-cover w-full h-full"/>
-    <GridImage src={bathroomWaterproofingTapeBrushImage} alt="Beginning the waterproofing. The waterproofing compound is applied by brush in two layers. The second layer is applied, with brush strokes perpendicular to the first layer, a few hours after the first layer." className="md:col-span-5 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={bathroomWaterproofingCompleteImage} alt="The waterproofed bathroom. We covered the entire floor and the walls around the wet areas by the bathroom and sink." className="md:col-span-7 md:row-span-2 object-cover w-full h-full"/>
-  </div>
+  <Bento5
+    className="mt-10"
+    image1={[bathroomWaterproofingPrimerPortraitImage, "We first applied a coat of primer to all waterproofed surfaces to ensure a better bond of the waterproofing compound."]}
+    image2={[bathroomWaterproofingTapeImage, "An elastic waterproofing tape is applied over all corners; the waterproofing compound is then applied over the tape."]}
+    image3={[bathroomWaterproofingCl51Image, "CL51, a brushed-on acrylic waterproofing compound."]}
+    image4={[bathroomWaterproofingTapeBrushImage, "Beginning the waterproofing. The waterproofing compound is applied by brush in two layers. The second layer is applied, with brush strokes perpendicular to the first layer, a few hours after the first layer."]}
+    image5={[bathroomWaterproofingCompleteImage, "The waterproofed bathroom. We covered the entire floor and the walls around the wet areas by the bathroom and sink."]}
+  />
 
 </section>

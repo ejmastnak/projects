@@ -1,6 +1,6 @@
 ---
-import GridImage from '@/components/GridImage.astro'
 import SectionP from '@/components/SectionP.astro'
+import Bento1 from '@/components/Bento1.astro'
 import Bento3Bottom from '@/components/Bento3Bottom.astro'
 import Bento4 from '@/components/Bento4.astro'
 
@@ -64,6 +64,9 @@ import insulationXpsFurringImage from '@/assets/img/attic-apartment/03-insulatio
     We concluded the insulation phase, as is standard, with a vapor barrier and taped seams placed on the interior side of the insulation. This prevents warm moisture form the interior spaces from migrating into the roof insulation, where it could potentially condense as it reaches the cold exterior.
   </SectionP>
 
-  <GridImage src={insulationVaporBarrierImage} alt="The vapor barrier placed over the insulation, with seams taped. The roof is now ready for the finish ceiling." className="mt-10 w-full max-w-3xl object-cover object-top mx-auto max-h-[500px]"/>
+  <Bento1
+    className="mt-10 max-w-3xl mx-auto max-h-[500px]"
+    image1={[insulationVaporBarrierImage, "The vapor barrier placed over the insulation, with seams taped. The roof is now ready for the finish ceiling."]}
+  />
 
 </section>

@@ -1,6 +1,6 @@
 ---
-import GridImage from '@/components/GridImage.astro'
 import SectionP from '@/components/SectionP.astro'
+import Bento1 from '@/components/Bento1.astro'
 import Bento4 from '@/components/Bento4.astro'
 import Bento5 from '@/components/Bento5.astro'
 import Bento3Bottom from '@/components/Bento3Bottom.astro'
@@ -140,7 +140,10 @@ import radiatorsAndrejEliImage from '@/assets/img/attic-apartment/radiators/andr
     With the bow in the wall largely gone, we were ready to proceed with installing Multipor on the West wall.
   </SectionP>
 
-  <GridImage src={westWallPlaningCompleteImage} alt="The now mostly-planar west wall, ready for application of Multipor blocks." className="mt-10 object-cover max-h-[500px] w-full max-w-3xl mx-auto"/>
+  <Bento1
+    className="mt-10 max-w-3xl mx-auto max-h-[500px]"
+    image1={[westWallPlaningCompleteImage, "The now mostly-planar west wall, ready for application of Multipor blocks."]}
+  />
 
 </section>
 

@@ -1,5 +1,7 @@
 ---
-import GridImage from '@/components/GridImage.astro'
+import Bento3Bottom from '@/components/Bento3Bottom.astro'
+import Bento3Top from '@/components/Bento3Top.astro'
+import Bento5 from '@/components/Bento5.astro'
 
 // Baseboards
 import baseboardsRdImage from '@/assets/img/attic-apartment/43-baseboards/00-rd.jpg'
@@ -22,24 +24,27 @@ import baseboardsCompleteCornerImage from '@/assets/img/attic-apartment/43-baseb
     <p>We finished the perimeter of the floor with simple skirting made from the same locally-sourced spruce stock as the tongue and groove boards used for the wall finish. The boards are already planed and sanded, and we just ripped them to width and milled the simple profile ourselves with a hand router.</p>
   </div>
 
-  <div class="mt-8 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={baseboardsRdImage} alt="R&D: testing out various board thicknesses and profiles to find the one we liked best." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={baseboardsMilledBoardsImage} alt="We settled for a simple coved profile and 12 mm boards." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={baseboardsRippingImage} alt="Ripping the boards to width on the table saw. We used the same stock as for the tongue and groove wall finish." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento3Bottom
+    className="mt-8"
+    image1={[baseboardsRdImage, "R&D: testing out various board thicknesses and profiles to find the one we liked best."]}
+    image2={[baseboardsMilledBoardsImage, "We settled for a simple coved profile and 12 mm boards."]}
+    image3={[baseboardsRippingImage, "Ripping the boards to width on the table saw. We used the same stock as for the tongue and groove wall finish."]}
+  />
 
-  <div class="mt-20 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip max-w-4xl mx-auto">
-    <GridImage src={baseboardsRouterImage} alt="We milled the profile with a coved bit and a hand router." className="md:col-span-12 w-full md:h-[512px] rounded-lg md:rounded-none object-cover md:object-top"/>
-    <GridImage src={baseboardsCopeImage} alt="A coped end used to make an interior corner." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={baseboardsCopeDryFitImage} alt="Test-fitting the coped joint." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento3Top
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[baseboardsRouterImage, "We milled the profile with a coved bit and a hand router."]}
+    image2={[baseboardsCopeImage, "A coped end used to make an interior corner."]}
+    image3={[baseboardsCopeDryFitImage, "Test-fitting the coped joint."]}
+  />
 
-  <div class="mt-20 grid md:grid-cols-12 space-y-8 md:space-y-0 md:auto-rows-[180px] md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={baseboardsNailgunImage} alt="Attaching the baseboards to the wall using an 18 gauge brad nailer." className="md:col-span-7 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={baseboardsAdhesiveImage} alt="We attached the boards with construction adhesive in the masonry portions of the wall, which would not accept fasteners." className="md:col-span-5 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={baseboardsWeightsImage} alt="Using weights to hold the baseboards in place while the adhesive cures." className="md:col-span-full md:row-span-3 object-cover w-full h-full"/>
-    <GridImage src={baseboardsCompleteBathroomImage} alt="The completed baseboards—they are simple and unobtrusive." className="md:col-span-5 md:row-span-2 object-cover w-full h-full"/>
-    <GridImage src={baseboardsCompleteCornerImage} alt="The completed baseboards in the far corner of the living area." className="md:col-span-7 md:row-span-2 object-cover w-full h-full"/>
-  </div>
+  <Bento5
+    className="mt-20"
+    image1={[baseboardsNailgunImage, "Attaching the baseboards to the wall using an 18 gauge brad nailer."]}
+    image2={[baseboardsAdhesiveImage, "We attached the boards with construction adhesive in the masonry portions of the wall, which would not accept fasteners."]}
+    image3={[baseboardsWeightsImage, "Using weights to hold the baseboards in place while the adhesive cures."]}
+    image4={[baseboardsCompleteBathroomImage, "The completed baseboards—they are simple and unobtrusive."]}
+    image5={[baseboardsCompleteCornerImage, "The completed baseboards in the far corner of the living area."]}
+  />
 
 </section>

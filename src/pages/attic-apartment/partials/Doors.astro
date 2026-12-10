@@ -1,5 +1,9 @@
 ---
-import GridImage from '@/components/GridImage.astro'
+import Bento4 from '@/components/Bento4.astro'
+import Bento3Right from '@/components/Bento3Right.astro'
+import Bento3Bottom from '@/components/Bento3Bottom.astro'
+import Bento3Left from '@/components/Bento3Left.astro'
+import Bento2 from '@/components/Bento2.astro'
 
 // Door hinge prep
 import doorHingePrepOldHoleImage from '@/assets/img/attic-apartment/44-door-hinge-prep/01-old-hole.jpg'
@@ -48,21 +52,21 @@ import doorInstallationEntryHungImage from '@/assets/img/attic-apartment/45-door
     Note: this style of hinge is common on simple interior doors in Slovenia, and perhaps unfamiliar to US readers familiar with the usual butt hinges.
   </p>
 
-  <div class="mt-10 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={doorHingePrepOldHoleImage} alt="The hole in the door from the old hinge was too large for the new hinges we would use, and would have to be filled." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={doorHingePrepDowelImage} alt="Filling the existing hole with a hardwood dowel, which is glued in place and left to sit until the glue dries." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={doorHingePrepFlushImage} alt="Cutting the dowel flush with the surface of the door. A flexible fine-toothed Japanese hand saw is the correct tool for the job, but I did not have one on hand, and made due with an oscillating multitool." className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={doorHingePrepPilotHoleImage} alt="Drilling a starter guide hole with a thin-diameter drill bit." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento4
+    className="mt-10"
+    image1={[doorHingePrepOldHoleImage, "The hole in the door from the old hinge was too large for the new hinges we would use, and would have to be filled."]}
+    image2={[doorHingePrepDowelImage, "Filling the existing hole with a hardwood dowel, which is glued in place and left to sit until the glue dries."]}
+    image3={[doorHingePrepFlushImage, "Cutting the dowel flush with the surface of the door. A flexible fine-toothed Japanese hand saw is the correct tool for the job, but I did not have one on hand, and made due with an oscillating multitool."]}
+    image4={[doorHingePrepPilotHoleImage, "Drilling a starter guide hole with a thin-diameter drill bit."]}
+  />
 
-  <div class="mt-20 grid md:grid-cols-5 space-y-8 md:space-y-0 md:grid-rows-[600px] gap-1 max-w-4xl mx-auto">
-    <div class="md:col-span-3 grid md:grid-rows-2 space-y-8 md:space-y-0 gap-y-1">
-      <GridImage src={doorHingePrepHoleImage} alt="Drilling the correct diameter pilot hole for the new hinges." className="object-cover h-full w-full rounded md:rounded-tl-xl"/>
-      <GridImage src={doorHingePrepHingeImage} alt="The new hinge is screwed into the new pilot hole and fits over a matching pin in the door jamb." className="object-cover h-full w-full rounded md:rounded-bl-xl"/>
-    </div>
-    <GridImage src={doorHingePrepHingeInImage} alt="The new hinge installed. The door is now ready to be hung." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl"/>
-  </div>
-
+  <Bento3Right
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[doorHingePrepHoleImage, "Drilling the correct diameter pilot hole for the new hinges."]}
+    image2={[doorHingePrepHingeImage, "The new hinge is screwed into the new pilot hole and fits over a matching pin in the door jamb."]}
+    image3={[doorHingePrepHingeInImage, "The new hinge installed. The door is now ready to be hung."]}
+  />
+  
 </section>
 
 <section class="mt-20">
@@ -70,45 +74,41 @@ import doorInstallationEntryHungImage from '@/assets/img/attic-apartment/45-door
 
   <p class="mt-5">Fun aside: we built the jambs with lumber milled from our own property, and jointed and thickness-planed for me by our neighbor (I have neither a jointer or a thickness planer, but I have neighbors who are both better equipped than I am and gracious with their tools and knowledge!).</p>
 
+  <Bento3Bottom
+    className="mt-8"
+    image1={[doorInstallationJambsRoughStockImage, "Our stack of lumber (mostly spruce—the dominant construction softwood in Slovenia and much of Central Europe), from which we made the door jambs. The jambs are made from nominally 50 mm boards, which were jointed and then planed to 40 mm."]}
+    image2={[doorInstallationJambsInCarImage, "The jointed and planed jambs, freshly picked up from my neighbor, who processed them for me. (As mentioned in the introduction, I have neither a jointer nor a thickness planer, but I have neighbors who are better equipped and gracious with their tools!)"]}
+    image3={[doorInstallationLayoutImage, "Ripping the jambs to width on the table saw."]}
+  />
 
-  <div class="mt-8 grid md:grid-cols-12 space-y-8 md:space-y-0 md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={doorInstallationJambsRoughStockImage} alt="Our stack of lumber (mostly spruce—the dominant construction softwood in Slovenia and much of Central Europe), from which we made the door jambs. The jambs are made from nominally 50 mm boards, which were jointed and then planed to 40 mm." className="md:col-span-7 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={doorInstallationJambsInCarImage} alt="The jointed and planed jambs, freshly picked up from my neighbor, who processed them for me. (As mentioned in the introduction, I have neither a jointer nor a thickness planer, but I have neighbors who are better equipped and gracious with their tools!)" className="md:col-span-5 md:h-96 rounded-lg md:rounded-none object-cover"/>
-    <GridImage src={doorInstallationLayoutImage} alt="Ripping the jambs to width on the table saw." className="md:col-span-12 md:h-96 rounded-lg md:rounded-none object-cover"/>
-  </div>
+  <Bento3Right
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[doorInstallationReadyImage, "The bathroom rough opening and door, ready for installation."]}
+    image2={[doorInstallationMiterSawImage, "Cutting the jambs to length on the miter saw..."]}
+    image3={[doorInstallationDryFitImage, "Test-fitting the jambs before attaching them. I left a roughly 8 mm gap between the rough opening and jambs. The test fit looks good!"]}
+  />
 
-  <div class="mt-20 grid md:grid-cols-5 space-y-8 md:space-y-0 md:grid-rows-[600px] gap-1 max-w-4xl mx-auto">
-    <div class="md:col-span-3 grid md:grid-rows-2 space-y-8 md:space-y-0 gap-y-1">
-      <GridImage src={doorInstallationReadyImage} alt="The bathroom rough opening and door, ready for installation." className="object-cover h-full w-full rounded md:rounded-tl-xl"/>
-      <GridImage src={doorInstallationMiterSawImage} alt="Cutting the jambs to length on the miter saw..." className="object-cover h-full w-full rounded md:rounded-bl-xl"/>
-    </div>
-    <GridImage src={doorInstallationDryFitImage} alt="Test-fitting the jambs before attaching them. I left a roughly 8 mm gap between the rough opening and jambs. The test fit looks good!" className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl"/>
-  </div>
+  <Bento3Left
+    className="mt-20"
+    image1={[doorInstallationLevelImage, "Ensuring the side jambs are plumb before attaching them."]}
+    image2={[doorInstallationShimsMiterSawImage, "Cutting shims on the miter saw. I would use these shims to plumb and level the jambs."]}
+    image3={[doorInstallationShimsImage, "Shims are used to plumb and level the side and top jambs, and to provide mechanical support the jambs where they are screwed into the framing."]}
+  />
 
-  <div class="mt-20 grid md:grid-cols-5 space-y-8 md:space-y-0 md:grid-rows-[600px] gap-1">
-    <GridImage src={doorInstallationLevelImage} alt="Ensuring the side jambs are plumb before attaching them." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-l-xl"/>
-    <div class="md:col-span-3 grid md:grid-rows-2 space-y-8 md:space-y-0 gap-y-1">
-      <GridImage src={doorInstallationShimsMiterSawImage} alt="Cutting shims on the miter saw. I would use these shims to plumb and level the jambs." className="object-cover h-full w-full rounded md:rounded-tr-xl"/>
-      <GridImage src={doorInstallationShimsImage} alt="Shims are used to plumb and level the side and top jambs, and to provide mechanical support the jambs where they are screwed into the framing." className="object-cover h-full w-full rounded md:rounded-br-xl"/>
-    </div>
-  </div>
+  <Bento3Right
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[doorInstallationPilotHolesImage, "Attaching the side jambs—we used countersunk construction screws, and later filled the screw holes with wood filler."]}
+    image2={[doorInstallationFillingScrewHolesImage, "Filling the screw holes with wood filler."]}
+    image3={[doorInstallationJambsCompleteImage, "The completed jambs for the bathroom door."]}
+  />
 
-  <div class="mt-20 grid md:grid-cols-5 space-y-8 md:space-y-0 md:grid-rows-[600px] gap-1 max-w-4xl mx-auto">
-    <div class="md:col-span-3 grid md:grid-rows-2 space-y-8 md:space-y-0 gap-y-1">
-      <GridImage src={doorInstallationPilotHolesImage} alt="Attaching the side jambs—we used countersunk construction screws, and later filled the screw holes with wood filler." className="object-cover h-full w-full rounded md:rounded-tl-xl"/>
-      <GridImage src={doorInstallationFillingScrewHolesImage} alt="Filling the screw holes with wood filler." className="object-cover h-full w-full rounded md:rounded-bl-xl"/>
-    </div>
-    <GridImage src={doorInstallationJambsCompleteImage} alt="The completed jambs for the bathroom door." className="md:col-span-2 object-cover w-full h-full rounded md:rounded-r-xl"/>
-  </div>
+  <Bento3Bottom
+    className="mt-20"
+    image1={[doorInstallationCuttingShimsImage, "Cutting away the protruding parts of the shims with an oscillating multitool after attaching the jambs."]}
+    image2={[doorInstallationHingeImage, "Attaching the hinges to the jambs. Matching hinges on the door fit over and pivot on the pin hinges in the jambs. These hinges are simple and don't allow any adjustment, so they have to be accurately placed."]}
+    image3={[doorInstallationHungOpenImage, "Testing the door operation after hanging the door."]}
+  />
 
-  <div class="mt-20 grid md:grid-cols-12 space-y-8 md:space-y-0 md:auto-rows-[120px] md:rounded-3xl gap-1 overflow-clip">
-    <GridImage src={doorInstallationCuttingShimsImage} alt="Cutting away the protruding parts of the shims with an oscillating multitool after attaching the jambs." className="md:col-span-6 md:row-span-4 object-cover w-full h-full"/>
-    <GridImage src={doorInstallationHingeImage} alt="Attaching the hinges to the jambs. Matching hinges on the door fit over and pivot on the pin hinges in the jambs. These hinges are simple and don't allow any adjustment, so they have to be accurately placed." className="md:col-span-6 md:row-span-4 object-cover w-full h-full"/>
-    <GridImage src={doorInstallationHungOpenImage} alt="Testing the door operation after hanging the door." className="md:col-span-full md:row-span-4 object-cover w-full h-full"/>
-  </div>
-
-  <!-- Arguably unneeded -->
-  <!-- <GridImage src={doorInstallationHungImage} alt="All done! The bathroom door successfully hung." className="mt-20 object-cover w-full max-h-[600px] max-w-4xl mx-auto"/> -->
 
 </section>
 
@@ -116,9 +116,11 @@ import doorInstallationEntryHungImage from '@/assets/img/attic-apartment/45-door
   <h3 class="text-2xl">Main entry door</h3>
   <p class="mt-5">The process of building the jambs and hanging the main entry door is analogous to the process for the bathroom door; here is the finished result.</p>
 
-  <div class="mt-8 grid md:grid-cols-12 space-y-8 md:space-y-0 gap-1">
-    <GridImage src={doorInstallationEntryOpeningImage} alt="The rough opening for the main entry door into the attic living space." className="md:col-span-6 md:h-[420px] rounded-lg object-cover object-left"/>
-    <GridImage src={doorInstallationEntryHungImage} alt="The main entry door hung. The process of building the jambs and hanging the door is analogous to the process for the bathroom door; here is the finished result." className="md:col-span-6 md:h-[420px] rounded-lg object-cover object-left"/>
-  </div>
+  <Bento2
+    className="mt-8"
+    even
+    image1={[doorInstallationEntryOpeningImage, "The rough opening for the main entry door into the attic living space."]}
+    image2={[doorInstallationEntryHungImage, "The main entry door hung. The process of building the jambs and hanging the door is analogous to the process for the bathroom door; here is the finished result."]}
+  />
 
 </section>

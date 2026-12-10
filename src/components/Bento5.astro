@@ -21,22 +21,25 @@ const {image1, image2, image3, image4, image5, breakpoint = DEFAULT_BREAKPOINT, 
 // Complete, statically-defined class strings so Tailwind sees them and generates CSS for them
 const layouts = {
   sm: {
-    grid: 'sm:grid-cols-12 sm:auto-rows-[300px] sm:rounded-3xl sm:space-y-0',
-    main: 'sm:col-span-full sm:row-span-2',
+    grid: 'sm:grid-cols-12 sm:auto-rows-[180px] sm:rounded-3xl sm:space-y-0',
+    aux: 'sm:row-span-2',
+    main: 'sm:col-span-full sm:row-span-3',
     colA: inverted ? 'sm:col-span-5' : 'sm:col-span-7',
     colB: inverted ? 'sm:col-span-7' : 'sm:col-span-5',
     image: 'w-full h-full sm:rounded overflow-clip',
   },
   md: {
-    grid: 'md:grid-cols-12 md:auto-rows-[300px] md:rounded-3xl md:space-y-0',
-    main: 'md:col-span-full md:row-span-2',
+    grid: 'md:grid-cols-12 md:auto-rows-[180px] md:rounded-3xl md:space-y-0',
+    aux: 'md:row-span-2',
+    main: 'md:col-span-full md:row-span-3',
     colA: inverted ? 'md:col-span-5' : 'md:col-span-7',
     colB: inverted ? 'md:col-span-7' : 'md:col-span-5',
     image: 'w-full h-full md:rounded overflow-clip',
   },
   lg: {
-    grid: 'lg:grid-cols-12 lg:auto-rows-[300px] lg:rounded-3xl lg:space-y-0',
-    main: 'lg:col-span-full lg:row-span-2',
+    grid: 'lg:grid-cols-12 lg:auto-rows-[180px] lg:rounded-3xl lg:space-y-0',
+    aux: 'lg:row-span-2',
+    main: 'lg:col-span-full lg:row-span-3',
     colA: inverted ? 'lg:col-span-5' : 'lg:col-span-7',
     colB: inverted ? 'lg:col-span-7' : 'lg:col-span-5',
     image: 'w-full h-full lg:rounded overflow-clip',
@@ -48,9 +51,9 @@ const layout = (breakpoint in layouts) ? layouts[breakpoint] : layouts[DEFAULT_B
 ---
 
 <div class={`grid space-y-8 gap-1 overflow-clip ${layout.grid} ${className ?? ''}`}>
-  <GridImage className={`${layout.colA} ${layout.image}`} src={image1[0]} alt={image1[1]} breakpoint={breakpoint} />
-  <GridImage className={`${layout.colB} ${layout.image}`} src={image2[0]} alt={image2[1]} breakpoint={breakpoint} />
+  <GridImage className={`${layout.colA} ${layout.aux} ${layout.image}`} src={image1[0]} alt={image1[1]} breakpoint={breakpoint} />
+  <GridImage className={`${layout.colB} ${layout.aux} ${layout.image}`} src={image2[0]} alt={image2[1]} breakpoint={breakpoint} />
   <GridImage className={`${layout.main} ${layout.image}`} src={image3[0]} alt={image3[1]} breakpoint={breakpoint} />
-  <GridImage className={`${layout.colB} ${layout.image}`} src={image4[0]} alt={image4[1]} breakpoint={breakpoint} />
-  <GridImage className={`${layout.colA} ${layout.image}`} src={image5[0]} alt={image5[1]} breakpoint={breakpoint} />
+  <GridImage className={`${layout.colB} ${layout.aux} ${layout.image}`} src={image4[0]} alt={image4[1]} breakpoint={breakpoint} />
+  <GridImage className={`${layout.colA} ${layout.aux} ${layout.image}`} src={image5[0]} alt={image5[1]} breakpoint={breakpoint} />
 </div>

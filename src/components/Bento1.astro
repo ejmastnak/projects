@@ -1,0 +1,37 @@
+---
+import type { ImageMetadata } from 'astro';
+import GridImage from '@/components/GridImage.astro';
+
+interface Props {
+  image1: [ImageMetadata, string];
+  breakpoint?: string;
+  className?: string;
+}
+
+const DEFAULT_BREAKPOINT = 'md';
+
+const {
+  image1,
+  breakpoint = DEFAULT_BREAKPOINT,
+  className,
+} = Astro.props as Props;
+
+const layouts = {
+  sm: {
+    image: 'overflow-clip sm:rounded-3xl',
+  },
+  md: {
+    image: 'overflow-clip md:rounded-3xl',
+  },
+  lg: {
+    image: 'overflow-clip lg:rounded-3xl',
+  },
+};
+
+const layout = (breakpoint in layouts)
+  ? layouts[breakpoint as keyof typeof layouts]
+  : layouts[DEFAULT_BREAKPOINT];
+---
+
+<GridImage src={image1[0]} alt={image1[1]} className={`${layout.image} ${className ?? ''}`} breakpoint={breakpoint} />
+
