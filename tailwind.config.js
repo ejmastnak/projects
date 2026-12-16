@@ -1,4 +1,5 @@
 import defaultTheme from 'tailwindcss/defaultTheme'
+import plugin from 'tailwindcss/plugin'
 
 export default {
   content: [
@@ -11,4 +12,9 @@ export default {
       },
     },
   },
+  plugins: [
+    plugin(({ addVariant }) => {
+      addVariant('can-hover', '@media (hover: hover)')
+    }),
+  ],
 }
