@@ -18,55 +18,110 @@ import insulation50RoofImage from '@/assets/img/attic-apartment/03-insulation/ro
 import insulation50WithBoardsImage from '@/assets/img/attic-apartment/03-insulation/rockwool-50-with-boards.jpg'
 import insulationVaporBarrierImage from '@/assets/img/attic-apartment/03-insulation/vapor-barrier.jpg'
 import insulationXpsFurringImage from '@/assets/img/attic-apartment/03-insulation/xps-furring.jpg'
+
+const locale = Astro.currentLocale;
 ---
 
 <section class="mt-20">
-  <h2 id="insulation" class="anchor text-3xl">Insulating the roof</h2>
+  <h2 id="insulation" class="anchor text-3xl">{locale === "en" ? "Insulating the roof" : "Izolacija strehe"}</h2>
   <p class="mt-5">
-    We insulated the roof with 200 mm of rock wool (Isover PLE MAX, made by Saint Gobain, with thermal conductivity 0.037 W/(m K)).
-    The rock wool is placed in two layers—one 150 mm layer between the rafters, with an additional 50 mm layer placed continuously over the rafters to eliminate thermal bridging.
+    {locale === "en"
+      ? "We insulated the roof with 200 mm of rock wool (Isover PLE MAX, made by Saint Gobain, with thermal conductivity 0.037 W/(m K)). The rock wool is placed in two layers—one 150 mm layer between the rafters, with an additional 50 mm layer placed continuously over the rafters to eliminate thermal bridging."
+      : "Streho smo izolirali z 200 mm kamene volne Isover PLE MAX proizvajalca Saint-Gobain s toplotno prevodnostjo 0,037 W/(m·K). Med špirovce smo položili 150 mm volne, pod njimi pa po vsej površini še 50 mm, da smo prekinili toplotne mostove na mestih, kjer potekajo špirovci."}
   </p>
 
   <Bento3Bottom
     className="mt-10"
-    image1={[prepCleanedImage, "The bare rafters before installing insulation."]}
-    image2={[insulation100Image, "The first layer of rock wool batts (100 mm thick) going in between the rafters. The boards temporarily hold the rock wool batts in place until the polyurethane adhesive on the back cures."]}
-    image3={[insulation100CuredImage, "The first layer of rock wool continuing up the ceiling."]}
+    image1={[prepCleanedImage,
+      locale === "en"
+        ? "The bare rafters before installing insulation."
+        : "Špirovci pred polaganjem izolacije."
+    ]}
+    image2={[insulation100Image,
+      locale === "en"
+        ? "The first layer of rock wool batts (100 mm thick) going in between the rafters. The boards temporarily hold the rock wool batts in place until the polyurethane adhesive on the back cures."
+        : "Med špirovce vstavljamo prve plošče kamene volne debeline 100 mm. Z deskami smo jih začasno podprli, dokler se poliuretansko lepilo na hrbtni strani ni strdilo."
+    ]}
+    image3={[insulation100CuredImage,
+      locale === "en"
+        ? "The first layer of rock wool continuing up the ceiling."
+        : "Prvi sloj kamene volne sega že skoraj do slemena."
+    ]}
   />
 
   <SectionP className="my-16">
-    The rock wool between the rafters is nominally attached with a friction fit, but we also used a bit of polyurethane spray foam as an adhesive for insurance.
+    {locale === "en"
+      ? "The rock wool between the rafters is nominally attached with a friction fit, but we also used a bit of polyurethane spray foam as an adhesive for insurance."
+      : "Plošče kamene volne se že same dovolj tesno prilegajo špirovcem, da ostanejo na mestu. Za vsak primer smo jih prilepili še z malo poliuretanske pene."}
   </SectionP>
 
 
   <Bento4
     className="mt-10"
-    image1={[insulationXpsFurringImage, "We furred out the 140 mm rafters with 10 mm of XPS to match the final thickness of the rock wool; besides equalizing depths of rafters and insulation, the XPS has the additional benefit of decreasing thermal bridging."]}
-    image2={[insulation50WithBoardsImage, "The second layer of rock wool batts (50 mm thick) placed between the rafters, flush with the XPS furring over the rafters. The wooden boards temporarily hold the batts in place until the polyurethane adhesive on the back cures (the adhesive supplements the friction fit)."]}
-    image3={[insulation50RoofImage, "The second layer of rock wool batts continuing up the ceiling."]}
-    image4={[insulation50CuredImage, "The boards removed after the adhesive has cured."]}
+    image1={[insulationXpsFurringImage,
+      locale === "en"
+        ? "We furred out the 140 mm rafters with 10 mm of XPS to match the final thickness of the rock wool; besides equalizing depths of rafters and insulation, the XPS has the additional benefit of decreasing thermal bridging."
+        : "Na 140 mm visoke špirovce smo pritrdili 10 mm debele trakove XPS. Tako smo jih poravnali z izolacijo in obenem nekoliko zmanjšali toplotne mostove."
+    ]}
+    image2={[insulation50WithBoardsImage,
+      locale === "en"
+        ? "The second layer of rock wool batts (50 mm thick) placed between the rafters, flush with the XPS furring over the rafters. The wooden boards temporarily hold the batts in place until the polyurethane adhesive on the back cures (the adhesive supplements the friction fit)."
+        : "Drugi sloj kamene volne med špirovci je debel 50 mm in poravnan s trakovi XPS. Tudi te plošče smo poleg tesnega vpetja še prilepili in jih z deskami podprli, dokler se poliuretansko lepilo ni strdilo."
+    ]}
+    image3={[insulation50RoofImage,
+      locale === "en"
+        ? "The second layer of rock wool batts continuing up the ceiling."
+        : "Z drugim slojem se bližamo slemenu."
+    ]}
+    image4={[insulation50CuredImage,
+      locale === "en"
+        ? "The boards removed after the adhesive has cured."
+        : "Ko je lepilo prijelo, smo deske odstranili."
+    ]}
   />
 
   <SectionP>
-    The rafters are 140 mm deep, but our building materials supplier did not have 140 mm thick rock wool in stock that would match the depth of the rafters.
-    We worked around this by placing 150 mm of rock wool (the closest match to 140 mm) between the rafters, and then furred out the rafters with 10 mm of XPS, to match the depth of the 150 mm insulation (hence the thin strips of pink XPS you see covering the rafters in the pictures).
-    (Aside: the 150 mm layer between the rafters was made in turn of separate 100 mm and 50 mm layers, because 150 mm was <span class="italic">also</span> not in stock. We improvised a bit, but things worked out well in the end.)
-</SectionP>
+    {locale === "en"
+      ? (<>The rafters are 140 mm deep, but our building materials supplier did not have 140 mm thick rock wool in stock that would match the depth of the rafters. We worked around this by placing 150 mm of rock wool (the closest match to 140 mm) between the rafters, and then furred out the rafters with 10 mm of XPS, to match the depth of the 150 mm insulation (hence the thin strips of pink XPS you see covering the rafters in the pictures). (Aside: the 150 mm layer between the rafters was made in turn of separate 100 mm and 50 mm layers, because 150 mm was <span class="italic">also</span> not in stock. We improvised a bit, but things worked out well in the end.)</>)
+      : (<>Špirovci so visoki 140 mm, pri našem trgovcu pa ravno tako debele kamene volne niso imeli na zalogi. Najbližja mera je bila 150 mm, zato smo razliko nadomestili z 10 mm debelimi trakovi XPS. To so tisti rožnati trakovi, ki jih na fotografijah vidite na špirovcih. Mimogrede, <span class="italic">tudi</span> 150-milimetrske volne niso imeli na zalogi, zato smo teh 150 mm sestavili iz dveh slojev, enega debeline 100 in drugega 50 mm. Malo smo improvizirali, pa se je na koncu lepo izšlo.</>)}
+  </SectionP>
 
   <Bento4
-    image1={[insulationCrossBattens, "A grid of 50 mm thick wooden cross battens placed over the rafters will hold the final layer of rock wool in place."]}
-    image2={[insulationAnzeImage, "The final layer of rock wool (50 mm thick, placed continuously over the rafters) making its way up the ceiling."]}
-    image3={[insulation50OverlayWithBoardsImage, "The final layer of rock wool in place, with battens still holding the upper pieces in place while the polyurethane adhesive sets."]}
-    image4={[insulation50OverlayCuredImage, "The final layer of rock wool installed. This layer is placed continuously over the entire surface of the ceiling, eliminating thermal bridging through the rafters."]}
+    image1={[insulationCrossBattens,
+      locale === "en"
+        ? "A grid of 50 mm thick wooden cross battens placed over the rafters will hold the final layer of rock wool in place."
+        : "Pravokotno na špirovce smo pritrdili 50 mm debele lesene letve, ki bodo držale zadnji sloj kamene volne."
+    ]}
+    image2={[insulationAnzeImage,
+      locale === "en"
+        ? "The final layer of rock wool (50 mm thick, placed continuously over the rafters) making its way up the ceiling."
+        : "Še zadnjih 50 mm kamene volne. Tokrat izolacija poteka neprekinjeno pod špirovci vse do slemena."
+    ]}
+    image3={[insulation50OverlayWithBoardsImage,
+      locale === "en"
+        ? "The final layer of rock wool in place, with battens still holding the upper pieces in place while the polyurethane adhesive sets."
+        : "Zadnji sloj je na mestu. Zgornje plošče smo podprli z letvami, dokler se poliuretansko lepilo ne strdi."
+    ]}
+    image4={[insulation50OverlayCuredImage,
+      locale === "en"
+        ? "The final layer of rock wool installed. This layer is placed continuously over the entire surface of the ceiling, eliminating thermal bridging through the rafters."
+        : "Končano. Ker zadnji sloj prekriva vso površino stropa, smo z njim prekinili toplotne mostove prek špirovcev."
+    ]}
   />
 
   <SectionP>
-    We concluded the insulation phase, as is standard, with a vapor barrier and taped seams placed on the interior side of the insulation. This prevents warm moisture form the interior spaces from migrating into the roof insulation, where it could potentially condense as it reaches the cold exterior.
+    {locale === "en"
+      ? "We concluded the insulation phase, as is standard, with a vapor barrier and taped seams placed on the interior side of the insulation. This prevents warm moisture form the interior spaces from migrating into the roof insulation, where it could potentially condense as it reaches the cold exterior."
+      : "Za konec smo na notranjo stran izolacije kot običajno namestili parno zaporo in s trakom zatesnili vse stike. Tako vodna para iz toplega stanovanja ne prodira v izolacijo, kjer bi ob hladnejši zunanji strani strehe lahko kondenzirala."}
   </SectionP>
 
   <Bento1
     className="mt-10 max-w-3xl mx-auto max-h-[500px]"
-    image1={[insulationVaporBarrierImage, "The vapor barrier placed over the insulation, with seams taped. The roof is now ready for the finish ceiling."]}
+    image1={[insulationVaporBarrierImage,
+      locale === "en"
+        ? "The vapor barrier placed over the insulation, with seams taped. The roof is now ready for the finish ceiling."
+        : "Parna zapora z zalepljenimi stiki. Zdaj lahko strop spet obložimo z lesom."
+    ]}
   />
 
 </section>

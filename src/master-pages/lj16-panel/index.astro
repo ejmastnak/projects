@@ -1,6 +1,5 @@
 ---
 import { Code } from 'astro:components';
-import { Image } from 'astro:assets';
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SimpleImagePanel from '@/components/SimpleImagePanel.astro'
 import BentoCard from '@/components/BentoCard.astro'
@@ -15,7 +14,6 @@ import busbarBadImg from '@/assets/img/lj16-panel/busbar-bad.jpg'
 import labelsImg from '@/assets/img/lj16-panel/labels.jpg'
 import screwdriverImg from '@/assets/img/lj16-panel/screwdriver.jpg'
 import supplyDisconnectedImg from '@/assets/img/lj16-panel/supply-disconnected.jpg'
-import onePhaseBusbarImg from '@/assets/img/lj16-panel/1-phase-busbar.jpg'
 import frameOutImg from '@/assets/img/lj16-panel/frame-out.jpg'
 import cableStrippingImg from '@/assets/img/lj16-panel/cable-stripping.jpg'
 import newPanelInImg from '@/assets/img/lj16-panel/new-panel-in.jpg'
@@ -28,141 +26,273 @@ import completeImg from '@/assets/img/lj16-panel/complete.jpg'
 import wires2circuits from './code/_wires2circuits.yaml?raw';
 import circuits2breakers from './code/_circuits2breakers.yaml?raw';
 
-const title = "Electrical Panel Replacement"
-const description = "Replacing a small electrical panel in my Ljubljana apartment to add neutral and ground busbars and a residual current circuit breaker."
+const locale = Astro.currentLocale;
+const title = locale === "en" ? "Electrical Panel Replacement" : "Menjava električne omarice";
+const description = locale === "en"
+  ? "Replacing a small electrical panel in my Ljubljana apartment to add neutral and ground busbars and a residual current circuit breaker."
+  : "V ljubljanskem stanovanju sem zamenjal električno razdelilno omarico in vanjo vgradil stikalo FID ter zbiralki za nevtralne in zaščitne vodnike.";
 
 const wires = [
-  { wire: "cable-1-black", destination: "Breaker 4"},
-  { wire: "cable-1-brown", destination: "Breaker 4"},
-  { wire: "cable-1-grey", destination: "Capped"},
-  { wire: "cable-1-neutral", destination: "Neutral busbar"},
-  { wire: "cable-1-ground", destination: "Ground busbar"},
-  { wire: "cable-2-black", destination: "Breaker 10"},
-  { wire: "cable-2-neutral", destination: "Neutral busbar"},
-  { wire: "cable-2-ground", destination: "Ground busbar"},
-  { wire: "cable-3-black", destination: "Breaker 10"},
-  { wire: "cable-3-brown", destination: "Capped"},
-  { wire: "cable-3-grey", destination: "Capped"},
-  { wire: "cable-3-neutral", destination: "Neutral busbar"},
-  { wire: "cable-3-ground", destination: "Ground busbar"},
-]
+  { wire: locale === "en" ? "cable-1-black" : "kabel-1-črna", destination: locale === "en" ? "Breaker 4" : "Odklopnik 4" },
+  { wire: locale === "en" ? "cable-1-brown" : "kabel-1-rjava", destination: locale === "en" ? "Breaker 4" : "Odklopnik 4" },
+  { wire: locale === "en" ? "cable-1-grey" : "kabel-1-siva", destination: locale === "en" ? "Capped" : "Izoliran konec" },
+  { wire: locale === "en" ? "cable-1-neutral" : "kabel-1-nevtralna", destination: locale === "en" ? "Neutral busbar" : "Zbiralka N" },
+  { wire: locale === "en" ? "cable-1-ground" : "kabel-1-zaščitna", destination: locale === "en" ? "Ground busbar" : "Zbiralka PE" },
+  { wire: locale === "en" ? "cable-2-black" : "kabel-2-črna", destination: locale === "en" ? "Breaker 10" : "Odklopnik 10" },
+  { wire: locale === "en" ? "cable-2-neutral" : "kabel-2-nevtralna", destination: locale === "en" ? "Neutral busbar" : "Zbiralka N" },
+  { wire: locale === "en" ? "cable-2-ground" : "kabel-2-zaščitna", destination: locale === "en" ? "Ground busbar" : "Zbiralka PE" },
+  { wire: locale === "en" ? "cable-3-black" : "kabel-3-črna", destination: locale === "en" ? "Breaker 10" : "Odklopnik 10" },
+  { wire: locale === "en" ? "cable-3-brown" : "kabel-3-rjava", destination: locale === "en" ? "Capped" : "Izoliran konec" },
+  { wire: locale === "en" ? "cable-3-grey" : "kabel-3-siva", destination: locale === "en" ? "Capped" : "Izoliran konec" },
+  { wire: locale === "en" ? "cable-3-neutral" : "kabel-3-nevtralna", destination: locale === "en" ? "Neutral busbar" : "Zbiralka N" },
+  { wire: locale === "en" ? "cable-3-ground" : "kabel-3-zaščitna", destination: locale === "en" ? "Ground busbar" : "Zbiralka PE" },
+];
+
+const wireExample = locale === "en" ? wires2circuits : `# Katere tokokroge napajajo posamezni vodniki?
+vodniki:
+  "kabel-1-črna": "Vtičnice nad kuhinjskim pultom"
+  "kabel-1-rjava": "Strežnik"
+  "kabel-1-siva": null  # Konec nepriključene žile je izoliran.
+  "kabel-1-nevtralna": "Zbiralka N"
+  "kabel-1-zaščitna": "Zbiralka PE"
+
+  "kabel-2-črna": "Vtičnice ob jedilni mizi"
+  "kabel-2-nevtralna": "Zbiralka N"
+  "kabel-2-zaščitna": "Zbiralka PE"
+
+  "kabel-3-črna": "Vtičnice za računalnik v dnevni sobi"
+  "kabel-3-rjava": null
+  "kabel-3-siva": null
+  "kabel-3-nevtralna": "Zbiralka N"
+  "kabel-3-zaščitna": "Zbiralka PE"
+
+  # In tako naprej za vseh 11 kablov …`;
+
+const breakerExample = locale === "en" ? circuits2breakers : `# Na kateri odklopnik je priključen posamezen tokokrog?
+odklopniki:
+  "Mini pisarna": "Odklopnik 1"
+  "Kuhinjske luči": "Odklopnik 2"
+  "Vtičnica pri vhodnih vratih": "Odklopnik 3"
+  "Strežnik": "Odklopnik 4"
+  "Vtičnice nad kuhinjskim pultom": "Odklopnik 4"
+  "Hladilnik in pečica": "Odklopnik 5"
+  "Luč in vtičnice v kopalnici": "Odklopnik 6"
+  "Pralni stroj": "Odklopnik 7"
+  "Bojler": "Odklopnik 7"
+  "Vtičnice v telovadnici": "Odklopnik 8"
+  "Vtičnice na predelni steni": "Odklopnik 8"
+  "Luč v dnevni sobi": "Odklopnik 9"
+  "Vtičnice za računalnik v dnevni sobi": "Odklopnik 10"
+  "Vtičnice ob jedilni mizi": "Odklopnik 10"`;
 
 ---
 
 <BaseLayout title={title} description={description}>
-  <h1 class="text-5xl">Electrical Panel Replacement</h1>
+  <h1 class="text-4xl sm:text-5xl">{title}</h1>
 
   <div class="mt-12">
     <SimpleImagePanel
       reverse={true}
       img={multimeterImg}
-      imgAlt="Mapping out continuity of breakers in the panel before the replacement using a multimeter."
-      imgCaption="Investigating the panel before beginning the rewire and replacement."
+      imgAlt={locale === "en"
+        ? "Mapping out continuity of breakers in the panel before the replacement using a multimeter."
+        : "Pred menjavo z multimetrom preverjam, kako so povezani odklopniki v omarici."}
+      imgCaption={locale === "en"
+        ? "Investigating the panel before beginning the rewire and replacement."
+        : "Preden sem se lotil menjave omarice in prevezave vodnikov, sem moral ugotoviti, kaj je sploh povezano s čim."}
       imgClasses="h-96 w-full max-w-sm object-top mx-auto border border-gray-300"
     >
       <p class="max-w-xl">
-        <strong class="font-bold">Summary:</strong>
-        This page documents replacing the electrical panel in our family's Ljubljana apartment.
+        {locale === "en"
+          ? (<><strong class="font-bold">Summary:</strong> This page documents replacing the electrical panel in our family's Ljubljana apartment.</>)
+          : (<><strong class="font-bold">Na kratko.</strong> Takole sem v našem stanovanju v Ljubljani zamenjal električno razdelilno omarico.</>)}
       </p>
 
       <p class="mt-3">
-        My initial motivation was to install a residual current circuit breaker (RCCB) as a basic safety measure, but the panel had enough questionable traits beyond the lack of an RCCB that I opted for a full replacement—the details are covered in the following text.
+        {locale === "en"
+          ? "My initial motivation was to install a residual current circuit breaker (RCCB) as a basic safety measure, but the panel had enough questionable traits beyond the lack of an RCCB that I opted for a full replacement—the details are covered in the following text."
+          : "Sprva sem hotel zaradi varnosti vgraditi le zaščitno stikalo na diferenčni tok, po domače FID. Ko sem omarico malo bolje pogledal, pa sem poleg manjkajočega stikala odkril še toliko drugih čudnih rešitev, da sem se odločil zamenjati kar celo. Več o tem v nadaljevanju."}
       </p>
 
       <p class="mt-3">
-        The end result is more cramped than I would have liked—a consequence of reusing the existing cavity instead of cutting a new, larger cavity into into the masonry wall to free up space.
-        But, crucially, I ended up with properly balanced circuits, residual current/ground fault protection, and a clear picture of what's going on in the panel. 
+        {locale === "en"
+          ? "The end result is more cramped than I would have liked—a consequence of reusing the existing cavity instead of cutting a new, larger cavity into into the masonry wall to free up space. But, crucially, I ended up with properly balanced circuits, residual current/ground fault protection, and a clear picture of what's going on in the panel."
+          : "V novi omarici je malo bolj na tesno, kot bi si želel. Uporabil sem namreč obstoječo odprtino, da mi v zid ni bilo treba dolbsti večje. Glavno pa je, da so zdaj obremenitve bolj enakomerno razporejene po tokokrogih, da imamo zaščito na diferenčni tok in da končno vem, kaj je v omarici povezano s čim."}
       </p>
 
     </SimpleImagePanel>
   </div>
 
-  <h2 class="mt-16 text-4xl text-left">Problems with the previous panel</h2>
+  <h2 class="mt-16 text-4xl text-left">{locale === "en" ? "Problems with the previous panel" : "Kaj je bilo narobe s staro omarico?"}</h2>
 
   <div class="mt-8">
     <SimpleImagePanel
       reverse={true}
       img={originalImg}
-      imgAlt="The original panel, showing chaotic wiring and no cover"
-      imgCaption="The original panel was visibly chaotic even to the casual observer, with a number of less-visible quirks described in the text below."
+      imgAlt={locale === "en"
+        ? "The original panel, showing chaotic wiring and no cover"
+        : "Stara omarica brez pokrova in z zmešnjavo žic."}
+      imgCaption={locale === "en"
+        ? "The original panel was visibly chaotic even to the casual observer, with a number of less-visible quirks described in the text below."
+        : "Da je v stari omarici zmešnjava, je bilo jasno že na prvi pogled. Nekatere manj očitne posebnosti sem opisal spodaj."}
       imgClasses="h-80 w-full max-w-md mx-auto md:h-80"
       captionClasses="max-w-sm"
     >
       <p>
-        <span class="font-bold">Initial status:</span>
-        Following the sacred electrician's tradition of talking shit on the existing work (not that I can claim to be an electrician, only a shit-talker), here are some of the, um, questionable characteristics I discovered and replaced in the original panel.
-        Some are dangerous, some merely curiosities to chuckle at:
+        {locale === "en"
+          ? (<><span class="font-bold">Initial status:</span> Following the sacred electrician's tradition of talking shit on the existing work (not that I can claim to be an electrician, only a shit-talker), here are some of the, um, questionable characteristics I discovered and replaced in the original panel. Some are dangerous, some merely curiosities to chuckle at:</>)
+          : (<><span class="font-bold">Kako je bilo prej?</span> Kot se za električarja spodobi, bom najprej malo spljuval delo svojega predhodnika. Sicer zase težko rečem, da sem električar, pljuvati pa znam. V stari omarici sem našel in odpravil kar nekaj, hm, zanimivih rešitev. Nekatere so bile nevarne, drugim se lahko samo nasmehneš.</>)}
       </p>
 
       <ul class="list-disc mt-5 ml-5">
-        <li>No cover</li>
-        <li>No neutral or ground busbars</li>
-        <li>No ground fault protection</li>
-        <li>Overly-stripped wire around connectors (read: exposed copper)</li>
-        <li>An undersized 10 ampere main breaker</li>
-        <li>Overloaded shared neutral wires</li>
-        <li>A 3-phase main breaker and supply rail, even though I have one-phase supply</li>
+        <li>{locale === "en" ? "No cover" : "Omarica ni imela pokrova."}</li>
+        <li>{locale === "en" ? "No neutral or ground busbars" : "Manjkali sta zbiralki za nevtralne in zaščitne vodnike."}</li>
+        <li>{locale === "en" ? "No ground fault protection" : "Ni bilo zaščite na diferenčni tok."}</li>
+        <li>
+          {locale === "en"
+            ? "Overly-stripped wire around connectors (read: exposed copper)"
+            : "Pri sponkah je bilo odstranjenega preveč izolacije. Z drugimi besedami, iz njih je gledal gol baker."}
+        </li>
+        <li>
+          {locale === "en"
+            ? "An undersized 10 ampere main breaker"
+            : "Glavni odklopnik je bil za naš priključek prešibek, le 10 A."}
+        </li>
+        <li>
+          {locale === "en"
+            ? "Overloaded shared neutral wires"
+            : "Nekateri tokokrogi so si delili nevtralne vodnike in jih preobremenjevali."}
+        </li>
+        <li>
+          {locale === "en"
+            ? "A 3-phase main breaker and supply rail, even though I have one-phase supply"
+            : "Glavni odklopnik in zbiralka sta bila trifazna, čeprav imamo enofazni priključek."}
+        </li>
       </ul>
 
     </SimpleImagePanel>
 
-    <p class="mt-5">Following is a gallery of some of these problems in more detail.</p>
+    <p class="mt-5">
+      {locale === "en"
+        ? "Following is a gallery of some of these problems in more detail."
+        : "Na spodnjih fotografijah se nekaj teh posebnosti vidi od blizu."}
+    </p>
 
-    <h3 class="mt-5 text-2xl"> Gallery: Problems with the original panel</h3>
+    <h3 class="mt-5 text-2xl">{locale === "en" ? "Gallery: Problems with the original panel" : "Stara omarica pod drobnogledom"}</h3>
 
     <div class="mt-6">
       <BentoWrapper>
 
-        <BentoCard classes="lg:col-span-2" title="A renegade three-phase breaker..." imgSrc={threePhaseBreakerImg} imgAlt="The three-phase main breaker in the original panel.">
+        <BentoCard
+          classes="lg:col-span-2"
+          title={locale === "en" ? "A renegade three-phase breaker..." : "Od kod trifazni odklopnik …"}
+          imgSrc={threePhaseBreakerImg}
+          imgAlt={locale === "en"
+            ? "The three-phase main breaker in the original panel."
+            : "Trifazni glavni odklopnik v stari omarici."}
+        >
           <p>
-            The panel mysteriously used a three phase breaker—note the 400 V rating and three-terminal switching diagram.
-            I say mysteriously, because <span class="italic">I have only 1-phase supply!</span>
+            {locale === "en"
+              ? (<>The panel mysteriously used a three phase breaker—note the 400 V rating and three-terminal switching diagram. I say mysteriously, because <span class="italic">I have only 1-phase supply!</span></>)
+              : (<>V omarici je bil iz meni neznanega razloga trifazni odklopnik. Poglejte oznako 400 V in shemo s tremi poli. Zakaj se mi to zdi čudno? Ker imamo v stanovanju <span class="italic">eno samo fazo!</span></>)}
           </p>
 
           <details class="mt-1">
             <summary class="cursor-pointer">
-              Details
+              {locale === "en" ? "Details" : "Več o odklopniku"}
             </summary>
             <p>
-              What's going on here? Did I originally have 3-phase power? (This is not unusual in Slovenia like it would be in the USA, even in residential settings.) Who knows...
+              {locale === "en"
+                ? "What's going on here? Did I originally have 3-phase power? (This is not unusual in Slovenia like it would be in the USA, even in residential settings.) Who knows..."
+                : "Smo imeli nekoč trifazni priključek? Pri nas to tudi v stanovanjih ni nič nenavadnega, v ZDA pa bi bilo. Kdo bi vedel …"}
             </p>
 
-            <p class="mt-2">A consequence: the main breaker was rated for 10 amperes (note the C10 marking)—this makes sense with 3-phase input, where the 10 A rating applies to each phase separately. But with my 1-phase input connected to a single terminal only (see the faintly visible thick black wire entering the third-from-left breakers from the top), the end result is a 10 A main breaker, which is <span class="italic">smaller(!)</span> than some of the 16 A breakers used for individual circuits, meaning the main breaker would trip <span class="italic">before</span> any individual circuit breaker, cutting power to the whole apartment if a single circuit overloads.</p>
+            <p class="mt-2">
+              {locale === "en"
+                ? (<>A consequence: the main breaker was rated for 10 amperes (note the C10 marking)—this makes sense with 3-phase input, where the 10 A rating applies to each phase separately. But with my 1-phase input connected to a single terminal only (see the faintly visible thick black wire entering the third-from-left breakers from the top), the end result is a 10 A main breaker, which is <span class="italic">smaller(!)</span> than some of the 16 A breakers used for individual circuits, meaning the main breaker would trip <span class="italic">before</span> any individual circuit breaker, cutting power to the whole apartment if a single circuit overloads.</>)
+                : (<>Na glavnem odklopniku piše C10, torej je njegov nazivni tok 10 A. Pri trifaznem priključku bi bilo to razumljivo, saj bi imeli po 10 A na vsaki fazi. Pri nas pa je bil enofazni dovod priključen le na eno sponko. Zgoraj se komaj vidi debela črna žica, ki vstopa v tretji pol z leve. Tako je imelo vse stanovanje skupaj na voljo 10 A, torej <span class="italic">manj</span> kot nekateri posamezni tokokrogi s 16-amperskimi odklopniki! Ob preobremenitvi enega takega tokokroga bi lahko glavni odklopnik izklopil <span class="italic">prej</span> kot odklopnik tega tokokroga in brez elektrike bi ostalo celo stanovanje.</>)}
+            </p>
           </details>
         </BentoCard>
 
-        <BentoCard classes="lg:col-span-2" title="...made to work with jumper wires..." imgSrc={threePhaseJumpersImg} imgAlt="Close-up image of the jumper cables used to connect the three-phase main breaker's terminals.">
+        <BentoCard
+          classes="lg:col-span-2"
+          title={locale === "en" ? "...made to work with jumper wires..." : "… in čemu ti mostički?"}
+          imgSrc={threePhaseJumpersImg}
+          imgAlt={locale === "en"
+            ? "Close-up image of the jumper cables used to connect the three-phase main breaker's terminals."
+            : "Od blizu se vidita mostička, ki povezujeta sponke trifaznega glavnega odklopnika."}
+        >
           <p>
-            To distribute the single-phase supply (black wire entering the breaker on the top left) among the three-phase breaker's terminals, the original installer connected the terminals together with jumper wires (the two short brown wires in the top terminals), making for the funny-looking contraption shown above.
+            {locale === "en"
+              ? "To distribute the single-phase supply (black wire entering the breaker on the top left) among the three-phase breaker's terminals, the original installer connected the terminals together with jumper wires (the two short brown wires in the top terminals), making for the funny-looking contraption shown above."
+              : "Da bi napetost z enofaznega dovoda (črna žica zgoraj levo) pripeljal na vse tri pole odklopnika, je nekdo sponke povezal z mostičkoma. To sta tisti kratki rjavi žici na zgornjih sponkah. Tako je nastala tale nenavadna umetnina."}
+          </p>
 
-          <p class="italic mt-2">By the way, look at that brittle insulation and exposed copper!</p>
+          <p class="italic mt-2">
+            {locale === "en"
+              ? "By the way, look at that brittle insulation and exposed copper!"
+              : "Mimogrede, ste opazili, kako krhka je izolacija in koliko golega bakra gleda iz nje?"}
           </p>
         </BentoCard>
 
-        <BentoCard classes="sm:hidden lg:block lg:col-span-2" title="...because of needless use of a three-phase rail" imgSrc={threePhaseBusbarImg} imgAlt="The removed three-phase rail originally used to distribute power across the breakers of my one-phase panel.">
+        <BentoCard
+          classes="sm:hidden lg:block lg:col-span-2"
+          title={locale === "en" ? "...because of needless use of a three-phase rail" : "Vse zaradi trifazne zbiralke"}
+          imgSrc={threePhaseBusbarImg}
+          imgAlt={locale === "en"
+            ? "The removed three-phase rail originally used to distribute power across the breakers of my one-phase panel."
+            : "Odstranjena trifazna zbiralka, ki je napajala odklopnike v naši enofazni omarici."}
+        >
           <p>
-            The panel used a <span class="italic">three-phase</span> supply rail (the piece I am holding in my left hand, with the copper teeth sticking out), even though a one-phase rail would have worked fine for my one-phase supply.
+            {locale === "en"
+              ? (<>The panel used a <span class="italic">three-phase</span> supply rail (the piece I am holding in my left hand, with the copper teeth sticking out), even though a one-phase rail would have worked fine for my one-phase supply.</>)
+              : (<>Tisto, kar držim v levi roki in iz česar štrlijo bakreni zobci, je <span class="italic">trifazna</span> glavničasta zbiralka. Za naš enofazni priključek bi povsem zadoščala enofazna.</>)}
           </p>
 
           <details class="mt-1">
             <summary class="cursor-pointer">
-              Details
+              {locale === "en" ? "Details" : "Več o zbiralki"}
             </summary>
             <p>
-              A three-phase rail like this has three electrically isolated pieces of copper (every third tooth is electrically connected), meant to keep three phases separate. A one-phase rail would have done just fine for my one-phase supply (and been about three times cheaper, <span class="italic">and</span> absolved the need for the hack with the jumper wires, since all the breakers would have been connected by the single piece of copper anyway).
+              {locale === "en"
+                ? (<>A three-phase rail like this has three electrically isolated pieces of copper (every third tooth is electrically connected), meant to keep three phases separate. A one-phase rail would have done just fine for my one-phase supply (and been about three times cheaper, <span class="italic">and</span> absolved the need for the hack with the jumper wires, since all the breakers would have been connected by the single piece of copper anyway).</>)
+                : (<>V trifazni zbiralki so tri med seboj izolirane bakrene letve, po ena za vsako fazo. Na isto letev je vezan vsak tretji zobec. Za naš priključek bi zadoščala enofazna zbiralka, ki bi stala približno tretjino toliko. <span class="italic">Pa še</span> improvizirati z mostički ne bi bilo treba, saj bi vse odklopnike tako ali tako povezovala ena sama bakrena letev.</>)}
             </p>
-            <p class="mt-2">Evidence points to my having a three-phase supply at one point, and that whoever did the conversion didn't bother to switch to appropriate one-phase material... or perhaps the original installer just had spare three-phase parts lying around he needed to get rid of? It's a mystery to me!</p>
+            <p class="mt-2">
+              {locale === "en"
+                ? "Evidence points to my having a three-phase supply at one point, and that whoever did the conversion didn't bother to switch to appropriate one-phase material... or perhaps the original installer just had spare three-phase parts lying around he needed to get rid of? It's a mystery to me!"
+                : "Vse kaže, da smo nekoč imeli trifazni priključek in se tistemu, ki ga je predelal v enofaznega, ni ljubilo zamenjati še opreme v omarici. Ali pa se je prvemu električarju doma valjalo nekaj trifaznih delov in je samo čakal, da se jih znebi? Še danes mi ni jasno!"}
+            </p>
           </details>
         </BentoCard>
       </BentoWrapper>
 
       <div class="mt-5">
         <BentoWrapper>
-          <BentoCard classes="lg:col-span-3" title="Busbars?" imgSrc={originalImg} imgAlt="The original panel, conspicuously missing busbars.">
-            The original panel featured a conspicuous lack of either neutral or ground busbars...
+          <BentoCard
+            classes="lg:col-span-3"
+            title={locale === "en" ? "Busbars?" : "Kje sta zbiralki?"}
+            imgSrc={originalImg}
+            imgAlt={locale === "en"
+              ? "The original panel, conspicuously missing busbars."
+              : "V stari omarici manjkata nevtralna in zaščitna zbiralka."}
+          >
+            {locale === "en"
+              ? "The original panel featured a conspicuous lack of either neutral or ground busbars..."
+              : "V stari omarici bi zaman iskali zbiralki za nevtralne in zaščitne vodnike …"}
           </BentoCard>
-          <BentoCard classes="lg:col-span-3 h-fit" title="Who needs busbars?" imgSrc={busbarBadImg} imgAlt="The large connectors used to tie the neutral and ground wires together in place of busbars.">
-            ...and just stuffed all the neutral and ground wires into large shared connectors. The remains of the disassembled neutral "busbar" are shown here.
+          <BentoCard
+            classes="lg:col-span-3 h-fit"
+            title={locale === "en" ? "Who needs busbars?" : "Kdo pa potrebuje zbiralke?"}
+            imgSrc={busbarBadImg}
+            imgAlt={locale === "en"
+              ? "The large connectors used to tie the neutral and ground wires together in place of busbars."
+              : "Veliki spojni sponki, v katerih so bili namesto na zbiralkah združeni nevtralni oziroma zaščitni vodniki."}
+          >
+            {locale === "en"
+              ? "...and just stuffed all the neutral and ground wires into large shared connectors. The remains of the disassembled neutral \"busbar\" are shown here."
+              : "… saj je nekdo vse nevtralne vodnike stlačil v eno veliko sponko, zaščitne pa v drugo. Na fotografiji je tisto, kar je po razstavljanju ostalo od nevtralne »zbiralke«."}
           </BentoCard>
         </BentoWrapper>
       </div>
@@ -171,187 +301,332 @@ const wires = [
 
   </div>
 
-  <h2 class="mt-16 text-4xl text-left">Planning...</h2>
+  <h2 class="mt-16 text-4xl text-left">{locale === "en" ? "Planning..." : "Načrtovanje"}</h2>
 
   <div class="mt-8">
     <SimpleImagePanel
       reverse={true}
       img={labelsImg}
-      imgAlt="Labels placed on the original wires with electrical tape."
-      imgCaption="I used labels placed on the original wires (the numbers on the white electrical tape) to keep track of which wire was which when it came to disassembling the old panel."
+      imgAlt={locale === "en"
+        ? "Labels placed on the original wires with electrical tape."
+        : "Stari vodniki z oznakami na izolirnem traku."}
+      imgCaption={locale === "en"
+        ? "I used labels placed on the original wires (the numbers on the white electrical tape) to keep track of which wire was which when it came to disassembling the old panel."
+        : "Da sem med razstavljanjem stare omarice vedel, katera žica je katera, sem jih oštevilčil. Številke se vidijo na belem izolirnem traku."}
       imgClasses="h-96 w-full max-w-md mx-auto"
       captionClasses="max-w-sm"
     >
-      <span class="font-bold">Summary:</span> The end result of the planning phase was a list of the final destination of every wire in every cable that entered the panel.
-      The list looked something like this:
-
+      {locale === "en"
+        ? (<><span class="font-bold">Summary:</span> The end result of the planning phase was a list of the final destination of every wire in every cable that entered the panel. The list looked something like this:</>)
+        : (<><span class="font-bold">Kam gre katera žica?</span> Na koncu načrtovanja sem imel za vsak kabel, ki je prišel v omarico, zapisano, kam bom priključil vsako od njegovih žil. Takole je bil videti del seznama.</>)}
       <table class="my-5 relative min-w-full divide-y divide-gray-300">
         <thead>
           <tr>
-            <th scope="col" class="whitespace-nowrap px-2 py-1 text-left text-sm font-semibold text-gray-900">Wire</th>
-            <th scope="col" class="whitespace-nowrap px-2 py-1 text-left text-sm font-semibold text-gray-900">Destination</th>
+            <th scope="col" class="whitespace-nowrap px-2 py-1 text-left text-sm font-semibold text-gray-900">{locale === "en" ? "Wire" : "Vodnik"}</th>
+            <th scope="col" class="whitespace-nowrap px-2 py-1 text-left text-sm font-semibold text-gray-900">{locale === "en" ? "Destination" : "Priključek"}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-200 bg-white">
           {wires.map((wire) => (
           <tr>
             <td class="whitespace-nowrap px-2 py-1 text-sm font-medium text-gray-900">{wire.wire}</td>
-            <td class="whitespace-nowrap px-2 py-1 text-sm font-medium text-gray-00">{wire.destination}</td>
+            <td class="whitespace-nowrap px-2 py-1 text-sm font-medium text-gray-900">{wire.destination}</td>
           </tr>
           ))}
           <tr>
-            <td class="whitespace-nowrap px-2 py-1 text-sm font-medium text-gray-600">...and so on...</td>
-            <td class="whitespace-nowrap px-2 py-1 text-sm font-medium text-gray-600">...for all 11 cables...</td>
+            <td class="px-2 py-1 text-sm font-medium text-gray-600">{locale === "en" ? "...and so on..." : "… in tako naprej …"}</td>
+            <td class="px-2 py-1 text-sm font-medium text-gray-600">{locale === "en" ? "...for all 11 cables..." : "… za vseh 11 kablov."}</td>
           </tr>
         </tbody>
       </table>
 
-      <p>The goal here was ensure everything went smoothly once I began the rewire (i.e. you don't want to discover halfway through rewiring your panel, with the power cut and the freezer thawing, that you forgot to plan out were an extra cable should go).</p>
+      <p>
+        {locale === "en"
+          ? "The goal here was ensure everything went smoothly once I began the rewire (i.e. you don't want to discover halfway through rewiring your panel, with the power cut and the freezer thawing, that you forgot to plan out were an extra cable should go)."
+          : "Hotel sem, da bi šlo pri prevezavi vse čim bolj gladko. Res ne bi rad sredi dela, ko je elektrika izklopljena in se zamrzovalnik že taja, ugotovil, da mi je ostal en kabel, za katerega se mi niti sanja ne, kam z njim."}
+      </p>
     </SimpleImagePanel>
 
     <div class="mt-5 max-w-2xl">
-      <h3 class="text-2xl">Planning: Details</h3>
+      <h3 class="text-2xl">{locale === "en" ? "Planning: Details" : "Kako sem pripravil načrt"}</h3>
       <p class="mt-3">
-        I first mapped out all wires entering the panel to see which circuits they corresponded to, then gave each cable and its constituent wires a label, which I used to keep track of which cable/wire would go where when rewiring.
+        {locale === "en"
+          ? "I first mapped out all wires entering the panel to see which circuits they corresponded to, then gave each cable and its constituent wires a label, which I used to keep track of which cable/wire would go where when rewiring."
+          : "Najprej sem za vsak vodnik, ki je prišel v omarico, ugotovil, kateremu tokokrogu pripada. Nato sem označil vsak kabel in vsako žilo v njem, da sem pri prevezavi vedel, kam s katero."}
       </p>
 
-      <p class="mt-2">I then re-planned circuits to:</p>
+      <p class="mt-2">
+        {locale === "en"
+          ? "I then re-planned circuits to:"
+          : "Pri novi razporeditvi tokokrogov sem imel v mislih štiri stvari."}
+      </p>
 
       <ul class="my-5 ml-5 list-disc">
-        <li>eliminate a few shared neutrals</li>
-        <li>balance loads on breakers (e.g. previously the fridge and electric oven were on the same circuit breaker, while a separate circuit elsewhere consisted of only a single rarely-used outlet)</li>
-        <li>ensure lights where on different breakers than outlets (standard practice so that if a breaker flips from an overloaded outlet the lights in the room stay on to let you figure out what's going on)</li>
-        <li>and (within reason) make breakers near each other in the panel correspond to circuits near each other in the apartment.</li>
+        <li>
+          {locale === "en"
+            ? "eliminate a few shared neutrals"
+            : "Odpraviti sem želel nekaj primerov, ko si je več tokokrogov delilo isti nevtralni vodnik."}
+        </li>
+        <li>
+          {locale === "en"
+            ? "balance loads on breakers (e.g. previously the fridge and electric oven were on the same circuit breaker, while a separate circuit elsewhere consisted of only a single rarely-used outlet)"
+            : "Obremenitve sem želel enakomerneje razporediti med odklopnike. Prej sta bila recimo hladilnik in električna pečica na istem odklopniku, drugje pa je imela ena sama redko uporabljena vtičnica svojega."}
+        </li>
+        <li>
+          {locale === "en"
+            ? "ensure lights where on different breakers than outlets (standard practice so that if a breaker flips from an overloaded outlet the lights in the room stay on to let you figure out what's going on)"
+            : "Luči in vtičnice sem želel vezati na ločene odklopnike. Tako ob preobremenitvi vtičnice v sobi še vedno gori luč in lahko v miru pogledaš, kaj se je zgodilo."}
+        </li>
+        <li>
+          {locale === "en"
+            ? "and (within reason) make breakers near each other in the panel correspond to circuits near each other in the apartment."
+            : "Kolikor je šlo, sem hotel odklopnike za sosednje prostore razporediti skupaj tudi v omarici."}
+        </li>
       </ul>
 
-      The planning went well; there was no confusion come go-time about which wire went where.
+      <p>
+        {locale === "en"
+          ? "The planning went well; there was no confusion come go-time about which wire went where."
+          : "Načrtovanje se je obrestovalo. Ko je šlo zares, sem za vsako žico vedel, kam spada."}
+      </p>
 
       <details class="my-5 bg-gray-50 border border-gray-300 px-4 py-2 rounded-lg">
         <summary class="cursor-pointer">
-          <span class="font-semibold">Details:</span>
-          I'm a hopeless nerd, so the planning was done programmatically.
-          Click to expand if you're curious.
+          {locale === "en"
+            ? (<><span class="font-semibold">Details:</span> I'm a hopeless nerd, so the planning was done programmatically. Click to expand if you're curious.</>)
+            : (<><span class="font-semibold">Kako sem si pomagal s programom?</span> Ker sem nepoboljšljiv računalniški zanesenjak, sem si še za to napisal program. Če vas zanima, kliknite za podrobnosti.</>)}
         </summary>
 
-        <p class="mt-4">I first mapped wires to the circuits they should supply, then mapped circuits to the breakers that should control them.
-          Note the step of indirection here: I'm first thinking in terms of wires and circuits (when designing circuits in the planning stage), then in terms of circuits and breakers (during the actual boots-on-the-ground work of connecting wires to breakers).</p>
-
         <p class="mt-4">
-          I kept the wires-to-circuits mappings and circuits-to-breakers mappings in separate <a href="https://en.wikipedia.org/wiki/YAML" class="text-blue-500 hover:text-blue-600 hover:underline">YAML</a> dictionaries and used a Python program to handle the mapping between them programmatically.
+          {locale === "en"
+            ? "I first mapped wires to the circuits they should supply, then mapped circuits to the breakers that should control them. Note the step of indirection here: I'm first thinking in terms of wires and circuits (when designing circuits in the planning stage), then in terms of circuits and breakers (during the actual boots-on-the-ground work of connecting wires to breakers)."
+            : "Najprej sem vsakemu vodniku določil tokokrog, ki naj bi ga napajal, nato pa vsakemu tokokrogu pripadajoči odklopnik. Zakaj ta vmesni korak? Pri načrtovanju me je zanimalo, katere žice sodijo v isti tokokrog. Ko sem stal pred omarico, pa sem moral vedeti, na kateri odklopnik naj ta tokokrog priključim."}
         </p>
 
-        <p class="mt-5">The wires-to-circuits mapping looks like this...</p>
-        <Code class="my-5 rounded-lg p-4" code={wires2circuits} lang="yaml" />
-        <p>...the circuits-to-breakers looks like this...</p>
-        <Code class="my-5 rounded-lg p-4" code={circuits2breakers} lang="yaml" />
-        The glue between the two files is a just a simple Python script that loads the YAML data into two dictionaries, iterates over the wires and prints the breaker or busbar the wire should connect to.
-        Note that the values in the wires-to-circuits dictionary match the keys in the circuits-to-breakers dictionary, which, given a wire in the wires-to-circuits dictionary, allows constant-time lookup of the corresponding breaker. Of course the O(1) lookup time is completely irrelevant in practice for a ~20-entry dataset :)
+        <p class="mt-4">
+          {locale === "en"
+            ? (<>I kept the wires-to-circuits mappings and circuits-to-breakers mappings in separate <a href="https://en.wikipedia.org/wiki/YAML" class="text-blue-500 hover:text-blue-600 hover:underline">YAML</a> dictionaries and used a Python program to handle the mapping between them programmatically.</>)
+            : (<>Povezave med vodniki in tokokrogi ter med tokokrogi in odklopniki sem zapisal v dva ločena slovarja v zapisu <a href="https://en.wikipedia.org/wiki/YAML" class="text-blue-500 hover:text-blue-600 hover:underline">YAML</a>. Za povezavo med njima je poskrbel program v Pythonu.</>)}
+        </p>
+
+        <p class="mt-5">
+          {locale === "en"
+            ? "The wires-to-circuits mapping looks like this..."
+            : "Takole sem vodnike povezal s tokokrogi …"}
+        </p>
+        <Code class="my-5 rounded-lg p-4" code={wireExample} lang="yaml" />
+        <p>{locale === "en" ? "...the circuits-to-breakers looks like this..." : "… takole pa tokokroge z odklopniki."}</p>
+        <Code class="my-5 rounded-lg p-4" code={breakerExample} lang="yaml" />
+        <p>
+          {locale === "en"
+            ? "The glue between the two files is a just a simple Python script that loads the YAML data into two dictionaries, iterates over the wires and prints the breaker or busbar the wire should connect to. Note that the values in the wires-to-circuits dictionary match the keys in the circuits-to-breakers dictionary, which, given a wire in the wires-to-circuits dictionary, allows constant-time lookup of the corresponding breaker. Of course the O(1) lookup time is completely irrelevant in practice for a ~20-entry dataset :)"
+            : "Oba seznama poveže kratka skripta v Pythonu. Podatke iz datotek YAML prebere v dva slovarja, gre po vrsti skozi vse vodnike in za vsakega izpiše, na kateri odklopnik ali zbiralko sodi. Imena tokokrogov so v prvem slovarju vrednosti, v drugem pa ključi. Tako lahko za poljuben vodnik poiščem pripadajoči odklopnik v konstantnem času. Seveda je pri kakih dvajsetih vnosih povsem vseeno, ali je čas iskanja O(1) ali ne. :)"}
+        </p>
       </details>
 
-      <p>With planning done I cut power and begin work (thankfully we have an extra fuse in series between the meter and our panel's main breaker, so I didn't have to work live).</p>
+      <p>
+        {locale === "en"
+          ? "With planning done I cut power and begin work (thankfully we have an extra fuse in series between the meter and our panel's main breaker, so I didn't have to work live)."
+          : "Ko je bil načrt pripravljen, sem izklopil elektriko in se lotil dela. Na srečo imamo med števcem in glavnim odklopnikom v omarici zaporedno vezano še eno varovalko, tako da mi ni bilo treba delati pod napetostjo."}
+      </p>
 
     </div>
 
   </div>
 
-  <h2 class="mt-16 text-4xl text-left">The Rewire</h2>
+  <h2 class="mt-16 text-4xl text-left">{locale === "en" ? "The Rewire" : "Prevezava"}</h2>
 
   <div class="mt-8">
     <SimpleImagePanel
       reverse={true}
       img={screwdriverImg}
-      imgAlt="Removing the old live busbar with an insulated screwdriver"
-      imgCaption="Beginning disassembly by removing the old live busbar."
+      imgAlt={locale === "en"
+        ? "Removing the old live busbar with an insulated screwdriver"
+        : "Z izoliranim izvijačem odstranjujem staro fazno zbiralko."}
+      imgCaption={locale === "en"
+        ? "Beginning disassembly by removing the old live busbar."
+        : "Razstavljanje sem začel pri stari fazni zbiralki."}
       imgClasses="h-80 w-full max-w-md mx-auto"
       captionClasses="max-w-sm"
     >
-      <span class="font-bold">Summary:</span>
-      The rewire was uneventful (which is good—I don't want surprises when replacing a panel!).
-      The work involved:
-
+      {locale === "en"
+        ? (<><span class="font-bold">Summary:</span> The rewire was uneventful (which is good—I don't want surprises when replacing a panel!). The work involved:</>)
+        : (<><span class="font-bold">Na kratko.</span> Prevezava je minila brez posebnosti. Še dobro, pri menjavi omarice si res ne želim presenečenj! Delo je šlo takole.</>)}
       <ul class="my-2 ml-5 list-disc">
-        <li>disconnecting all the old wiring and removed the panel frame</li>
-        <li>installing the new panel in the existing wall cavity and routing cables into the new panel</li>
-        <li>installing ground, neutral, and hot busbars</li>
-        <li>installing the RCCB (the RCCB also serves as the main breaker) and circuit breakers</li>
-        <li>connecting cables/wires one by one to their destinations on the breakers and neutral/ground busbars</li>
-        <li>finishing with standard de-energized continuity testing and energized voltage testing before fully energizing the circuits.</li>
+        <li>
+          {locale === "en"
+            ? "disconnecting all the old wiring and removed the panel frame"
+            : "Odklopil sem vse stare vodnike in odstranil okvir omarice."}
+        </li>
+        <li>
+          {locale === "en"
+            ? "installing the new panel in the existing wall cavity and routing cables into the new panel"
+            : "V obstoječo odprtino v steni sem namestil novo omarico in vanjo speljal kable."}
+        </li>
+        <li>
+          {locale === "en"
+            ? "installing ground, neutral, and hot busbars"
+            : "Namestil sem zaščitno, nevtralno in fazno zbiralko."}
+        </li>
+        <li>
+          {locale === "en"
+            ? "installing the RCCB (the RCCB also serves as the main breaker) and circuit breakers"
+            : "Vgradil sem stikalo FID, ki pri nas služi tudi kot glavno stikalo, in inštalacijske odklopnike."}
+        </li>
+        <li>
+          {locale === "en"
+            ? "connecting cables/wires one by one to their destinations on the breakers and neutral/ground busbars"
+            : "Vodnike sem enega za drugim priključil na ustrezne odklopnike ter na zbiralki za nevtralne in zaščitne vodnike."}
+        </li>
+        <li>
+          {locale === "en"
+            ? "finishing with standard de-energized continuity testing and energized voltage testing before fully energizing the circuits."
+            : "Pri izklopljenem napajanju sem preveril neprekinjenost povezav, po vklopu pa še izmeril napetosti, preden sem vključil vse tokokroge."}
+        </li>
       </ul>
     </SimpleImagePanel>
   </div>
 
   <p class="mt-3">
-    Routing all wires though a relatively cramped layout made the process slow, but everything went to plan, and all circuits functioned as expected under load. Below is a gallery of the process.
+    {locale === "en"
+      ? "Routing all wires though a relatively cramped layout made the process slow, but everything went to plan, and all circuits functioned as expected under load. Below is a gallery of the process."
+      : "Ker je bilo v omarici malo prostora, sem kar nekaj časa porabil za to, da sem vse žice spravil na svoja mesta. Sicer je šlo vse po načrtu in tudi pod obremenitvijo so vsi tokokrogi delovali, kot sem pričakoval. Spodaj je še nekaj fotografij poteka dela."}
   </p>
 
-  <h3 class="mt-5 text-2xl"> Gallery: The rewiring process</h3>
+  <h3 class="mt-5 text-2xl">{locale === "en" ? "Gallery: The rewiring process" : "Prevezava v slikah"}</h3>
 
   <div class="mt-6">
     <BentoWrapper>
 
-      <BentoCard classes="lg:col-span-2" title="Power disconnected" imgSrc={supplyDisconnectedImg} imgAlt="The supply line disconnected and capped off before beginning work.">
+      <BentoCard
+        classes="lg:col-span-2"
+        title={locale === "en" ? "Power disconnected" : "Dovod je odklopljen"}
+        imgSrc={supplyDisconnectedImg}
+        imgAlt={locale === "en"
+          ? "The supply line disconnected and capped off before beginning work."
+          : "Pred začetkom dela sem odklopil dovodni vodnik in mu zaščitil konec."}
+      >
         <p>
-          I first temporarily disconnected and capped off the main supply (black line).
-          The gray and brown lines are dead.
+          {locale === "en"
+            ? "I first temporarily disconnected and capped off the main supply (black line). The gray and brown lines are dead."
+            : "Najprej sem začasno odklopil glavni dovod (črna žica) in zaščitil konec vodnika. Siva in rjava žila nista pod napetostjo."}
         </p>
       </BentoCard>
 
-      <BentoCard classes="lg:col-span-2" title="Old frame coming out" imgSrc={frameOutImg} imgAlt="The old panel frame removed.">
+      <BentoCard
+        classes="lg:col-span-2"
+        title={locale === "en" ? "Old frame coming out" : "Stari okvir gre ven"}
+        imgSrc={frameOutImg}
+        imgAlt={locale === "en" ? "The old panel frame removed." : "Odstranjen okvir stare omarice."}
+      >
         <p>
-          The old frame coming out after disconnecting the original wiring.
+          {locale === "en"
+            ? "The old frame coming out after disconnecting the original wiring."
+            : "Ko sem odklopil staro napeljavo, sem lahko odstranil še okvir omarice."}
         </p>
       </BentoCard>
 
-      <BentoCard classes="lg:col-span-2" title="Cleaning up insulation" imgSrc={cableStrippingImg} imgAlt="Stripping outer insulation from cables with a utility knife.">
+      <BentoCard
+        classes="lg:col-span-2"
+        title={locale === "en" ? "Cleaning up insulation" : "Odstranjevanje odvečnega plašča"}
+        imgSrc={cableStrippingImg}
+        imgAlt={locale === "en"
+          ? "Stripping outer insulation from cables with a utility knife."
+          : "Z nožem z odlomnim rezilom odstranjujem zunanji plašč kablov."}
+      >
         <p>
-          Some of the inbound cables still had the outer insulative sheath on. This would protrude into the new panel if left on, so I stripped it with a utility knife.
+          {locale === "en"
+            ? "Some of the inbound cables still had the outer insulative sheath on. This would protrude into the new panel if left on, so I stripped it with a utility knife."
+            : "Nekateri kabli so imeli ob vstopu v omarico še zunanji plašč. Ker bi ta štrlel v novo omarico, sem ga skrajšal z nožem na odlomna rezila."}
         </p>
       </BentoCard>
 
-      <BentoCard classes="lg:col-span-2" title="The new panel" imgSrc={newPanelInImg} imgAlt="The new panel installed with cables routed in.">
+      <BentoCard
+        classes="lg:col-span-2"
+        title={locale === "en" ? "The new panel" : "Nova omarica"}
+        imgSrc={newPanelInImg}
+        imgAlt={locale === "en" ? "The new panel installed with cables routed in." : "Nova omarica z napeljanimi kabli."}
+      >
         <p>
-          A dry fit of the new panel enclosure with cables routed in but (clearly!) not yet organized.
-          I reused the existing wall cavity.
+          {locale === "en"
+            ? "A dry fit of the new panel enclosure with cables routed in but (clearly!) not yet organized. I reused the existing wall cavity."
+            : "Za poskus sem v obstoječo odprtino v zidu vstavil ohišje nove omarice. Kabli so že speljani vanjo, urejeni pa, kot se lepo vidi, še zdaleč niso!"}
         </p>
       </BentoCard>
 
-      <BentoCard classes="lg:col-span-2" title="Breakers and busbar installed" imgSrc={breakersInImg} imgAlt="Breakers and busbar installed in the new panel">
+      <BentoCard
+        classes="lg:col-span-2"
+        title={locale === "en" ? "Breakers and busbar installed" : "Odklopniki in zbiralke so na mestu"}
+        imgSrc={breakersInImg}
+        imgAlt={locale === "en"
+          ? "Breakers and busbar installed in the new panel"
+          : "Vgrajeni odklopniki in zbiralke v novi omarici."}
+      >
         <p>
-          The breakers and busbars after installation.
-          I reused the previous breakers, which were modern thermal/bimetallic MCBs in good condition.
+          {locale === "en"
+            ? "The breakers and busbars after installation. I reused the previous breakers, which were modern thermal/bimetallic MCBs in good condition."
+            : "Takole so videti nameščeni odklopniki in zbiralke. Stare inštalacijske odklopnike sem uporabil še enkrat, saj so bili sodobni, z bimetalnim sprožnikom, in še dobro ohranjeni."}
         </p>
       </BentoCard>
 
-      <BentoCard classes="lg:col-span-2" title='Complete "rough-in"' imgSrc={roughInImg} imgAlt="The panel after completing the rewiring but before patching surrounding plaster and cleaning up.">
+      <BentoCard
+        classes="lg:col-span-2"
+        title={locale === "en" ? "Complete \"rough-in\"" : "Vse je povezano"}
+        imgSrc={roughInImg}
+        imgAlt={locale === "en"
+          ? "The panel after completing the rewiring but before patching surrounding plaster and cleaning up."
+          : "Omarica po prevezavi, še preden sem popravil omet in pospravil."}
+      >
         <p>
-          The completed panel with wires routed and circuits connected. Next: testing the electrical connections, then leveling the panel and plastering in the gaps between the panel and surrounding walls.
+          {locale === "en"
+            ? "The completed panel with wires routed and circuits connected. Next: testing the electrical connections, then leveling the panel and plastering in the gaps between the panel and surrounding walls."
+            : "Vsi vodniki so na mestu in tokokrogi so priključeni. Zdaj moram preveriti povezave, poravnati omarico in z ometom zapolniti reže ob njej."}
         </p>
       </BentoCard>
 
-      <BentoCard classes="lg:col-span-2" title="Clean-up" imgSrc={cleanUpImg} imgAlt="Sweeping up scrap wire, insulation, and other debris.">
+      <BentoCard
+        classes="lg:col-span-2"
+        title={locale === "en" ? "Clean-up" : "Pospravljanje"}
+        imgSrc={cleanUpImg}
+        imgAlt={locale === "en"
+          ? "Sweeping up scrap wire, insulation, and other debris."
+          : "Pometanje odrezkov žic, koščkov izolacije in drugih ostankov."}
+      >
         <p>
-          The stereotype, at least as I know if from the USA, is that electricians do not clean up after themselves. As mentioned earlier, I can hardly claim to be an electrician, so clean-up is appropriate.
+          {locale === "en"
+            ? "The stereotype, at least as I know if from the USA, is that electricians do not clean up after themselves. As mentioned earlier, I can hardly claim to be an electrician, so clean-up is appropriate."
+            : "Vsaj v ZDA so električarji na glasu, da za seboj ne pospravijo. Kot sem omenil že na začetku, bi se sam težko imel za električarja, zato se spodobi, da primem za metlo."}
         </p>
       </BentoCard>
 
-      <BentoCard classes="lg:col-span-2" title="Finishing touches" imgSrc={paintbrushImg} imgAlt="Patching gaps">
+      <BentoCard
+        classes="lg:col-span-2"
+        title={locale === "en" ? "Finishing touches" : "Še zadnji popravki"}
+        imgSrc={paintbrushImg}
+        imgAlt={locale === "en" ? "Patching gaps" : "Zapolnjevanje rež ob omarici."}
+      >
         <p>
-          After verifying electrical connections and ensuring all circuits worked as expected, I leveled the panel and filled the gaps between the panel and surrounding walls.
+          {locale === "en"
+            ? "After verifying electrical connections and ensuring all circuits worked as expected, I leveled the panel and filled the gaps between the panel and surrounding walls."
+            : "Ko sem preveril povezave in se prepričal, da vsi tokokrogi delujejo, kot morajo, sem omarico poravnal in zapolnil reže med njo in steno."}
         </p>
       </BentoCard>
 
-      <BentoCard classes="lg:col-span-2" title="All done!" imgSrc={completeImg} imgAlt="The complete panel after attaching the cover and completing aesthetic finishing touches.">
+      <BentoCard
+        classes="lg:col-span-2"
+        title={locale === "en" ? "All done!" : "Pa je!"}
+        imgSrc={completeImg}
+        imgAlt={locale === "en"
+          ? "The complete panel after attaching the cover and completing aesthetic finishing touches."
+          : "Dokončana omarica z nameščenim pokrovom in popravljenim ometom."}
+      >
         <p>
-          The completed panel.
+          {locale === "en" ? "The completed panel." : "Takole je videti nova omarica."}
         </p>
       </BentoCard>
 
     </BentoWrapper>
 
-
   </div>
-
-
-
 
 </BaseLayout>

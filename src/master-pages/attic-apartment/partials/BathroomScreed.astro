@@ -17,49 +17,106 @@ import bathroomScreedAnzeImage from '@/assets/img/attic-apartment/25-bathroom-sc
 import bathroomScreedScreed2Image from '@/assets/img/attic-apartment/25-bathroom-screed/4-screed-2.jpg'
 import bathroomScreedCompleteImage from '@/assets/img/attic-apartment/25-bathroom-screed/5-complete.jpg'
 
+const locale = Astro.currentLocale;
 ---
 
 <section class="mt-20">
-  <h2 id="bathroom-rough" class="anchor text-3xl">Bathroom: floor screed and masonry</h2>
+  <h2 id="bathroom-rough" class="anchor text-3xl">{locale === "en" ? "Bathroom: floor screed and masonry" : "Kopalnica: estrih in zidarska dela"}</h2>
   <div class="mt-5">
-    <p class="mt-2">We began work on the bathroom by pouring a cementitious screed floor and walling off the hidden toilet plumbing with aerated concrete blocks.</p>
-    <p class="mt-2">Full disclosure: this work was done earlier in the job, before finishing and painting the west wall, but I'm including it here in the larger context of bathroom work.</p>
+    <p class="mt-2">
+      {locale === "en"
+        ? "We began work on the bathroom by pouring a cementitious screed floor and walling off the hidden toilet plumbing with aerated concrete blocks."
+        : "V kopalnici smo najprej položili cementni estrih in s porobetonskimi zidaki obzidali podometni splakovalnik z napeljavo vred."}
+    </p>
+    <p class="mt-2">
+      {locale === "en"
+        ? "Full disclosure: this work was done earlier in the job, before finishing and painting the west wall, but I'm including it here in the larger context of bathroom work."
+        : "Če sem čisto natančen, smo to naredili že prej, še preden smo do konca obdelali in prebelili zahodno steno. Opis sem prihranil za ta del, da so vsa dela v kopalnici zbrana na enem mestu."}
+    </p>
   </div>
 </section>
 
 <section class="mt-8">
-  <h3 class="anchor text-2xl">Pouring the bathroom screed floor</h3>
+  <h3 class="anchor text-2xl">{locale === "en" ? "Pouring the bathroom screed floor" : "Izdelava estriha v kopalnici"}</h3>
   <p class="mt-5">
-    We poured roughly 50 mm of cementitious screed (like concrete, but with smaller aggregate and structurally weaker) for the bathroom floor on top of a layer of XPS. The XPS and screed together provide the height necessary for running plumbing in the floor with adequate fall/slope in the drain lines.
+    {locale === "en"
+      ? "We poured roughly 50 mm of cementitious screed (like concrete, but with smaller aggregate and structurally weaker) for the bathroom floor on top of a layer of XPS. The XPS and screed together provide the height necessary for running plumbing in the floor with adequate fall/slope in the drain lines."
+      : "Na plošče iz ekstrudiranega polistirena (XPS) smo položili približno 50 mm cementnega estriha. Ta je podoben betonu, le da je manj trden in vsebuje drobnejši agregat. Z obema slojema skupaj smo tla dvignili ravno toliko, da je bilo pod njimi dovolj prostora za cevi in za potreben padec odtokov."}
   </p>
-  
+
   <Bento3Bottom
     className="mt-10"
-    image1={[bathroomScreedFloorDrainImage, "The plumbing in the bathroom floor, which will be covered by screed."]}
-    image2={[bathroomScreedXpsImage, "We first placed 50 mm XPS over the floor (we use a bottom layer of XPS instead of screed all the way down because it lessens the dead load on the ceiling below, and because it is cheaper and easier to install). The black tape around the perimeter of the bathroom is a foam-like material that serves as an isolation joint for the screed."]}
-    image3={[bathroomScreedScreed1Image, "The first of the cementitious screed being laid on top of the XPS. We first establish level around the perimeter, then fill in towards the center."]}
+    image1={[bathroomScreedFloorDrainImage,
+      locale === "en"
+        ? "The plumbing in the bathroom floor, which will be covered by screed."
+        : "Cevi v kopalniških tleh, ki jih bo prekril estrih."
+    ]}
+    image2={[bathroomScreedXpsImage,
+      locale === "en"
+        ? "We first placed 50 mm XPS over the floor (we use a bottom layer of XPS instead of screed all the way down because it lessens the dead load on the ceiling below, and because it is cheaper and easier to install). The black tape around the perimeter of the bathroom is a foam-like material that serves as an isolation joint for the screed."
+        : "Najprej smo po tleh položili 50 mm debele plošče XPS. Če bi vso višino zapolnili z estrihom, bi po nepotrebnem obtežili strop spodnjega nadstropja. Plošče so tudi cenejše in se lažje polagajo. Črni penasti trak ob robu ločuje estrih od sten."
+    ]}
+    image3={[bathroomScreedScreed1Image,
+      locale === "en"
+        ? "The first of the cementitious screed being laid on top of the XPS. We first establish level around the perimeter, then fill in towards the center."
+        : "Prve zaplate cementnega estriha na ploščah XPS. Najprej smo določili višino ob stenah, potem pa zapolnili še sredino."
+    ]}
   />
 
   <Bento3Bottom
     className="mt-20 max-w-4xl mx-auto"
-    image1={[bathroomScreedAnzeImage, "My cousin Anže, who was a crucial help during a few critical phases of the project, including the first phase of bathroom work. Here he is leveling out the screed."]}
-    image2={[bathroomScreedScreed2Image, "Nearing completion, only the final corner remains..."]}
-    image3={[bathroomScreedCompleteImage, "All done! The completed screed floor. We will later pour self-leveling compound over the screed and then tile the floor."]}
+    image1={[bathroomScreedAnzeImage,
+      locale === "en"
+        ? "My cousin Anže, who was a crucial help during a few critical phases of the project, including the first phase of bathroom work. Here he is leveling out the screed."
+        : "Bratranec Anže mi je v nekaj ključnih fazah gradnje priskočil na pomoč, med drugim na začetku del v kopalnici. Tu ravna estrih."
+    ]}
+    image2={[bathroomScreedScreed2Image,
+      locale === "en"
+        ? "Nearing completion, only the final corner remains..."
+        : "Samo še zadnji kot …"
+    ]}
+    image3={[bathroomScreedCompleteImage,
+      locale === "en"
+        ? "All done! The completed screed floor. We will later pour self-leveling compound over the screed and then tile the floor."
+        : "Končano! Pozneje bomo po estrihu razlili še samorazlivno izravnalno maso in položili ploščice."
+    ]}
   />
 
 </section>
 
 <section class="mt-20">
-  <h3 class="anchor text-2xl">Closing off the toilet frame</h3>
-  <p class="mt-5">We installed a hanging Geberit toilet, which has the flush tank and plumbing hidden in the wall. Here I'm using aerated concrete blocks to wall off the structural steel frame on which the toilet.</p>
+  <h3 class="anchor text-2xl">{locale === "en" ? "Closing off the toilet frame" : "Obzidava podometnega splakovalnika"}</h3>
+  <p class="mt-5">
+    {locale === "en"
+      ? "We installed a hanging Geberit toilet, which has the flush tank and plumbing hidden in the wall. Here I'm using aerated concrete blocks to wall off the structural steel frame on which the toilet."
+      : "Odločili smo se za visečo straniščno školjko s podometnim splakovalnikom Geberit. Kotliček in cevi so skriti v steni. Tu s porobetonskimi zidaki obzidujem jekleni okvir, na katerem bo visela školjka."}
+  </p>
   <Bento5
     className="mt-10"
-    image1={[bathroomGeberitSiporexEliMortarImage, "We walled off the toilet frame with aerated concrete blocks."]}
-    image2={[bathroomGeberitSiporexDrainBricksImage, "Fitting the blocks over the protruding plumbing and mounting brackets."]}
-    image3={[bathroomGeberitSiporexTapTapImage, "The aerated concrete blocks are attached with a mortar-like adhesive. Here I'm tapping down on the block to ensure a good mortar bond."]}
-    image4={[bathroomGeberitSiporexFinishingImage, "Finishing off the edges around the walled-off frame."]}
-    image5={[bathroomGeberitSiporexDoneImage, "All done! The wall is now ready for a finish coat and painting (see earlier sections)."]}
+    image1={[bathroomGeberitSiporexEliMortarImage,
+      locale === "en"
+        ? "We walled off the toilet frame with aerated concrete blocks."
+        : "Nosilni okvir smo obzidali s porobetonskimi zidaki."
+    ]}
+    image2={[bathroomGeberitSiporexDrainBricksImage,
+      locale === "en"
+        ? "Fitting the blocks over the protruding plumbing and mounting brackets."
+        : "Zidake prilagajam cevem in nosilcem, ki štrlijo iz stene."
+    ]}
+    image3={[bathroomGeberitSiporexTapTapImage,
+      locale === "en"
+        ? "The aerated concrete blocks are attached with a mortar-like adhesive. Here I'm tapping down on the block to ensure a good mortar bond."
+        : "Porobetonske zidake lepim z lepilno malto. Z rahlimi udarci poskrbim, da zidak dobro sede vanjo."
+    ]}
+    image4={[bathroomGeberitSiporexFinishingImage,
+      locale === "en"
+        ? "Finishing off the edges around the walled-off frame."
+        : "Obdelujem še robove okoli obzidanega okvirja."
+    ]}
+    image5={[bathroomGeberitSiporexDoneImage,
+      locale === "en"
+        ? "All done! The wall is now ready for a finish coat and painting (see earlier sections)."
+        : "Tako, stena je pripravljena za zaključni sloj in beljenje, ki sem ju opisal že zgoraj."
+    ]}
   />
 </section>
-
-

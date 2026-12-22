@@ -20,36 +20,84 @@ import thresholdsCompleteBedImage from '@/assets/img/attic-apartment/47-threshol
 import thresholdsCompleteEntry1Image from '@/assets/img/attic-apartment/47-thresholds/08-complete-entry-1.jpg'
 import thresholdsCompleteEntry2Image from '@/assets/img/attic-apartment/47-thresholds/08-complete-entry-2.jpg'
 
+const locale = Astro.currentLocale;
 ---
 
 <section class="mt-20">
-  <h2 id="thresholds" class="anchor text-3xl">Finish carpentry: thresholds</h2>
+  <h2 id="thresholds" class="anchor text-3xl">{locale === "en" ? "Finish carpentry: thresholds" : "Zaključna mizarska dela: pragovi"}</h2>
   <div class="mt-5">
-    <p>We built thresholds to cover the flooring transitions at the bathroom door, main entry door, and the transition between the main living space and sleeping nook (I intentionally left a small gap as insurance against possible floorboard expansion in the future, and the threshold covers this gap).
-    The thresholds are made from the same spruce lumber as the tongue and groove wall finish, and are made from two pieces joined together on edge—I didn't have any flat stock wide enough to make the thresholds in one piece, and made do with what I had instead of buying new lumber.</p>
+    <p>
+      {locale === "en"
+        ? "We built thresholds to cover the flooring transitions at the bathroom door, main entry door, and the transition between the main living space and sleeping nook (I intentionally left a small gap as insurance against possible floorboard expansion in the future, and the threshold covers this gap). The thresholds are made from the same spruce lumber as the tongue and groove wall finish, and are made from two pieces joined together on edge—I didn't have any flat stock wide enough to make the thresholds in one piece, and made do with what I had instead of buying new lumber."
+        : "S pragovi smo prekrili prehode pri kopalniških in vhodnih vratih ter med bivalnim prostorom in spalnim kotičkom. Tam sem namenoma pustil ozko režo za primer, če bi se deske sčasoma razširile. Pragovi so iz enake smrekovine kot stenski opaž. Ker pri roki nisem imel dovolj širokih desk, sem vsak prag po širini sestavil iz dveh kosov. Tako mi ni bilo treba kupovati novega lesa."}
+    </p>
   </div>
 
   <Bento4
     className="mt-8"
-    image1={[thresholdsBevelSaw2Image, "Shaping the threshold part 1: the end goal was a curved edge to match the profile of the arch of a human foot; I began by cutting a bevel on the table saw to get the rough shape."]}
-    image2={[thresholdsBevelSawImage, "On the way to a curved edge—the temporary beveled edge made on the table saw."]}
-    image3={[thresholdsShapingRoughImage, "I then rounded out the beveled edge with an aggressive sanding disk on the angle grinder..."]}
-    image4={[thresholdsShapingSanderImage, "...and finally smoothed this out with an orbital sander to create a smooth rounded edge."]}
+    image1={[thresholdsBevelSaw2Image,
+      locale === "en"
+        ? "Shaping the threshold part 1: the end goal was a curved edge to match the profile of the arch of a human foot; I began by cutting a bevel on the table saw to get the rough shape."
+        : "Rob praga sem želel zaobliti tako, da bi se lepo prilegal stopalnemu loku. Za grobo obliko sem rob na namizni krožni žagi najprej poševno odrezal."
+    ]}
+    image2={[thresholdsBevelSawImage,
+      locale === "en"
+        ? "On the way to a curved edge—the temporary beveled edge made on the table saw."
+        : "Prvi korak do zaobljenega roba. Za zdaj je rob le poševno odžagan."
+    ]}
+    image3={[thresholdsShapingRoughImage,
+      locale === "en"
+        ? "I then rounded out the beveled edge with an aggressive sanding disk on the angle grinder..."
+        : "Nato sem ga zaoblil s kotnim brusilnikom in grobim brusnim kolutom …"
+    ]}
+    image4={[thresholdsShapingSanderImage,
+      locale === "en"
+        ? "...and finally smoothed this out with an orbital sander to create a smooth rounded edge."
+        : "… in ga nazadnje z vibracijskim brusilnikom zgladil v lepo zaokroženo krivino."
+    ]}
   />
 
   <Bento4
     className="mt-20 max-w-4xl mx-auto"
-    image1={[thresholdsDoorGapImage, "The first piece of the threshold, which would entirely span the gap in the floor, ready for installation."]}
-    image2={[thresholdsDoorReady1Image, "The second piece of the threshold, with ends notched to fit around the door jambs, ready for installation."]}
-    image3={[thresholdsDoorIn1Image, "The second piece of the main entry threshold in place."]}
-    image4={[thresholdsCompleteEntry2Image, "The main entry threshold after filling, sanding, and finishing."]}
+    image1={[thresholdsDoorGapImage,
+      locale === "en"
+        ? "The first piece of the threshold, which would entirely span the gap in the floor, ready for installation."
+        : "Prvi del praga je pripravljen za vgradnjo. Že ta kos bo v celoti prekril režo v podu."
+    ]}
+    image2={[thresholdsDoorReady1Image,
+      locale === "en"
+        ? "The second piece of the threshold, with ends notched to fit around the door jambs, ready for installation."
+        : "Tudi drugi del je pripravljen. Na obeh koncih sem ga izrezal tako, da se prilega podboju."
+    ]}
+    image3={[thresholdsDoorIn1Image,
+      locale === "en"
+        ? "The second piece of the main entry threshold in place."
+        : "Drugi del praga pri vhodnih vratih je na mestu."
+    ]}
+    image4={[thresholdsCompleteEntry2Image,
+      locale === "en"
+        ? "The main entry threshold after filling, sanding, and finishing."
+        : "Vhodni prag po kitanju, brušenju in končni obdelavi."
+    ]}
   />
 
   <Bento3Bottom
     className="mt-20"
-    image1={[thresholdsGapBed1Image, "The expansion gap between the main living space and sleeping nook, which we would cover with a threshold."]}
-    image2={[thresholdsGapBed3Image, "Test-fitting the first part of the threshold for the sleeping nook floor gap."]}
-    image3={[thresholdsCompleteBedImage, "The threshold over the gap between the sleeping nook and living area, made with a analogous procedure as for the main entry threshold."]}
+    image1={[thresholdsGapBed1Image,
+      locale === "en"
+        ? "The expansion gap between the main living space and sleeping nook, which we would cover with a threshold."
+        : "Dilatacijska reža med bivalnim prostorom in spalnim kotičkom, ki jo bomo prekrili s pragom."
+    ]}
+    image2={[thresholdsGapBed3Image,
+      locale === "en"
+        ? "Test-fitting the first part of the threshold for the sleeping nook floor gap."
+        : "Pomerjam prvi del praga ob prehodu v spalni kotiček."
+    ]}
+    image3={[thresholdsCompleteBedImage,
+      locale === "en"
+        ? "The threshold over the gap between the sleeping nook and living area, made with a analogous procedure as for the main entry threshold."
+        : "Prag med spalnim kotičkom in bivalnim prostorom sem izdelal enako kot tistega pri vhodnih vratih."
+    ]}
   />
 
 </section>

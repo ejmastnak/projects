@@ -58,148 +58,340 @@ import ceilingOpazFinalStripBevelImage from '@/assets/img/attic-apartment/21-cei
 import ceilingOpazCompleteImage from '@/assets/img/attic-apartment/21-ceiling-opaz/08-complete.jpg'
 import ceilingOpazSawImage from '@/assets/img/attic-apartment/21-ceiling-opaz/saw-2.jpg'
 
+const locale = Astro.currentLocale;
 ---
 
 <section class="mt-20">
-  <h2 id="walls" class="anchor text-3xl">Framing and interior toungue-and-groove finish</h2>
+  <h2 id="walls" class="anchor text-3xl">
+    {locale === "en"
+      ? "Framing and interior tongue-and-groove finish"
+      : "Predelne stene in leseni opaž"}
+  </h2>
   <div class="mt-5">
-    <p>The partition wall (between the finished living space and the rest of the unfinished attic) is framed using standard stud framing techniques, with three nuances:</p>
+    <p>
+      {locale === "en"
+        ? "The partition wall (between the finished living space and the rest of the unfinished attic) is framed using standard stud framing techniques, with three nuances:"
+        : "Med stanovanjem in preostalim, neurejenim delom podstrešja smo postavili klasično leseno predelno steno. Pri izvedbi velja omeniti tri stvari."}
+    </p>
     <ul class="mt-2 ml-5 list-disc">
-      <li>We used 50 mm x 80 mm studs—the closest commonly available dimension in Slovenia to the USA's ubiquitous 2 x 4.</li>
-      <li>The studs are placed 625 mm on center (about 24 inches) to match the standard width of sheet goods in the EU.</li>
-      <li>We built the walls in place (rather than building on the floor and tilting them up into place, as is common in commercial platform frame construction) for two reasons: (1) building in place made it easer to precisely match the slopped roof; and (2) "we" is a one-man crew of myself, who would struggle to lift a full wall into place on my own.</li>
+      <li>
+        {locale === "en"
+          ? "We used 50 mm x 80 mm studs—the closest commonly available dimension in Slovenia to the USA's ubiquitous 2 x 4."
+          : "Za pokončnike smo uporabili les preseka 50 × 80 mm. Med merami, ki jih pri nas dobiš na vsakem koraku, je ta še najbližja ameriškemu »dva krat štiri«."}
+      </li>
+      <li>
+        {locale === "en"
+          ? "The studs are placed 625 mm on center (about 24 inches) to match the standard width of sheet goods in the EU."
+          : "Med osmi pokončnikov smo pustili 625 mm, približno 24 palcev. Tako se razmik ujema s standardno širino plošč v Evropi."}
+      </li>
+      <li>
+        {locale === "en"
+          ? "We built the walls in place (rather than building on the floor and tilting them up into place, as is common in commercial platform frame construction) for two reasons: (1) building in place made it easer to precisely match the slopped roof; and (2) \"we\" is a one-man crew of myself, who would struggle to lift a full wall into place on my own."
+          : "Steno smo sestavljali kar pokonci. Pri montažni gradnji jo pogosto najprej sestavijo na tleh in nato dvignejo. Sam sem se odločil drugače iz dveh razlogov. Tako sem lažje sledil naklonu strehe, poleg tega pa se je za tistim »smo« pri tem opravilu skrival en sam človek, jaz. Celo steno bi sam težko dvignil."}
+      </li>
     </ul>
   </div>
 
   <Bento4
     className="mt-10"
-    image1={[framingLaserLayoutImage, "Using a laser level to lay out the position of the top and bottom plates."]}
-    image2={[framingBottomPlateImage, "Installing the top and bottom plates (the bottom plate is notched to allow conduit to come up into the wall)."]}
-    image3={[framingLevelImage, "Verifying the studs are level."]}
-    image4={[framingStudsImage, "The studs installed."]}
+    image1={[framingLaserLayoutImage,
+      locale === "en"
+        ? "Using a laser level to lay out the position of the top and bottom plates."
+        : "Z laserskim nivelirjem sem označil položaj spodnje in zgornje lege."
+    ]}
+    image2={[framingBottomPlateImage,
+      locale === "en"
+        ? "Installing the top and bottom plates (the bottom plate is notched to allow conduit to come up into the wall)."
+        : "Pritrjevanje zgornje in spodnje lege. V spodnjo sem izrezal utore za cevi, ki iz tal vodijo v steno."
+    ]}
+    image3={[framingLevelImage,
+      locale === "en"
+        ? "Verifying the studs are level."
+        : "Preverjam, ali so pokončniki navpični."
+    ]}
+    image4={[framingStudsImage,
+      locale === "en"
+        ? "The studs installed."
+        : "Vsi pokončniki so na mestu."
+    ]}
   />
 
   <SectionP>
-    After framing, we would then sheath and insulate the main partition wall. We framed and sheathed the bathroom similarly, again with stud-frame construction and OSB, but did that later in the job, before beginning work on the bathroom. 
+    {locale === "en"
+      ? "After framing, we would then sheath and insulate the main partition wall. We framed and sheathed the bathroom similarly, again with stud-frame construction and OSB, but did that later in the job, before beginning work on the bathroom."
+      : "Leseno ogrodje glavne predelne stene smo nato obložili s ploščami in izolirali. Na enak način smo iz pokončnikov in plošč OSB izdelali tudi stene kopalnice, a šele pozneje, tik preden smo se lotili del v njej."}
   </SectionP>
-  
+
   <Bento1
     className="hidden md:block mt-10 max-w-3xl mx-auto max-h-[500px]"
-    image1={[framingStudsImage, "A second look at the framed partition wall."]}
+    image1={[framingStudsImage,
+      locale === "en"
+        ? "A second look at the framed partition wall."
+        : "Še en pogled na ogrodje predelne stene."
+    ]}
   />
 
 </section>
 
 <section class="mt-20">
-  <h3 class="anchor text-2xl">Sheathing the partition wall</h3>
+  <h3 class="anchor text-2xl">{locale === "en" ? "Sheathing the partition wall" : "Oblaganje predelne stene s ploščami OSB"}</h3>
   <p class="mt-5">
-    We sheathed partition wall on one side with 12 mm tongue-and-groove OSB. The sheathing has a number of benefits: it helps tie the wall together structurally (even if not strictly necessary in a nonbearing wall), it is a convenient nailing and mounting surface, and it makes it easier to install electrical outlets.
+    {locale === "en"
+      ? "We sheathed partition wall on one side with 12 mm tongue-and-groove OSB. The sheathing has a number of benefits: it helps tie the wall together structurally (even if not strictly necessary in a nonbearing wall), it is a convenient nailing and mounting surface, and it makes it easier to install electrical outlets."
+      : "Na eni strani smo predelno steno obložili z 12 mm debelimi ploščami OSB na pero in utor. Plošče povežejo in utrdijo ogrodje, čeprav pri nenosilni steni to niti ni nujno. Predvsem pa imaš potem po vsej steni podlago, na katero lahko kaj pribiješ ali priviješ, pa tudi vtičnice je lažje vgraditi."}
   </p>
 
   <Bento3Left
     className="mt-10"
-    image1={[sheathingFirstPieceImage, "The first piece of sheathing going up on the main partition wall."]}
-    image2={[sheathingInProgressImage, "Sheathing of the main partition wall halfway complete."]}
-    image3={[sheathingMartinDrillingImage, "Martin fastening the OSB to the studs—we worked together on the sheathing—I did the cutting and he did the fastening."]}
+    image1={[sheathingFirstPieceImage,
+      locale === "en"
+        ? "The first piece of sheathing going up on the main partition wall."
+        : "Prva plošča na glavni predelni steni."
+    ]}
+    image2={[sheathingInProgressImage,
+      locale === "en"
+        ? "Sheathing of the main partition wall halfway complete."
+        : "Polovica stene je že obložena."
+    ]}
+    image3={[sheathingMartinDrillingImage,
+      locale === "en"
+        ? "Martin fastening the OSB to the studs—we worked together on the sheathing—I did the cutting and he did the fastening."
+        : "Martin privija ploščo OSB na pokončnike. Delo sva si razdelila. Jaz sem plošče rezal, on jih je pritrjeval."
+    ]}
   />
 
-  <SectionP>We fastened the sheathing to the studs with screws.Nails fired from a pneumatic nailgun are more conventional and faster, but I didn't own a framing nailer at the time of this job, only an 18-gauge brad nailer, which is insufficient for attaching sheathing (but came in very handy for attaching the tounge-and-groove wall finish).</SectionP>
+  <SectionP>
+    {locale === "en"
+      ? "We fastened the sheathing to the studs with screws.Nails fired from a pneumatic nailgun are more conventional and faster, but I didn't own a framing nailer at the time of this job, only an 18-gauge brad nailer, which is insufficient for attaching sheathing (but came in very handy for attaching the tounge-and-groove wall finish)."
+      : "Plošče sva na pokončnike privila. Običajno se jih pribije s pnevmatskim žebljalnikom, kar gre tudi hitreje. Takrat sem imel le žebljalnik za tanke žebljičke debeline 18 GA. Za plošče je prešibek, za pritrjevanje opaža pa mi je pozneje prišel še kako prav."}
+  </SectionP>
 
   <Bento3Bottom
     className="mt-20"
-    image1={[sheathingJigsawImage, "Using a jigsaw to cut a hole for electrical outlets."]}
-    image2={[sheathingJigsawHoleImage, "A hole cut in the OSB sheathing for an electrical box that will hold outlets and switches."]}
-    image3={[sheathingCompleteImage, "The completed sheathing of the main partition wall."]}
+    image1={[sheathingJigsawImage,
+      locale === "en"
+        ? "Using a jigsaw to cut a hole for electrical outlets."
+        : "Z vbodno žago izrezujem odprtino za vtičnice."
+    ]}
+    image2={[sheathingJigsawHoleImage,
+      locale === "en"
+        ? "A hole cut in the OSB sheathing for an electrical box that will hold outlets and switches."
+        : "Odprtina v plošči OSB za dozo z vtičnicami in stikali."
+    ]}
+    image3={[sheathingCompleteImage,
+      locale === "en"
+        ? "The completed sheathing of the main partition wall."
+        : "Glavna predelna stena je v celoti obložena s ploščami."
+    ]}
   />
 
 </section>
 
 
 <section class="mt-20">
-  <h3 class="anchor text-2xl">Insulating the main partition wall</h3>
+  <h3 class="anchor text-2xl">{locale === "en" ? "Insulating the main partition wall" : "Izolacija glavne predelne stene"}</h3>
   <div class="mt-5">
-    <p>We insulated the main partition wall between the finished living space and the rest of the unfinished attic with glass wool placed between the wall studs.</p>
+    <p>
+      {locale === "en"
+        ? "We insulated the main partition wall between the finished living space and the rest of the unfinished attic with glass wool placed between the wall studs."
+        : "Steno med stanovanjem in preostalim podstrešjem smo izolirali tako, da smo med pokončnike vstavili stekleno volno."}
+    </p>
   </div>
-  
+
   <Bento5
     className="mt-8 max-w-4xl mx-auto"
-    image1={[wallInsulationCuttingImage, "Using a straightedge to cut the glass wool to width."]}
-    image2={[wallInsulationLevelImage, "Using a straightedge to cut the glass wool to width."]}
-    image3={[wallInsulationRollImage, "A batt of glass wool, rolled out and ready for installation."]}
-    image4={[wallInsulationPanelImage, "Installing insulation around the conduit near the future electrical panel."]}
-    image5={[wallInsulationCompleteImage, "All done! The insulation installed in the main partition wall, which is now ready for the tongue and groove wall finish, installed next."]}
+    image1={[wallInsulationCuttingImage,
+      locale === "en"
+        ? "Using a straightedge to cut the glass wool to width."
+        : "Ob ravni letvi režem stekleno volno na pravo širino."
+    ]}
+    image2={[wallInsulationLevelImage,
+      locale === "en"
+        ? "Using a straightedge to cut the glass wool to width."
+        : "Rezanje steklene volne ob ravni letvi."
+    ]}
+    image3={[wallInsulationRollImage,
+      locale === "en"
+        ? "A batt of glass wool, rolled out and ready for installation."
+        : "Razvit kos steklene volne, pripravljen za vgradnjo."
+    ]}
+    image4={[wallInsulationPanelImage,
+      locale === "en"
+        ? "Installing insulation around the conduit near the future electrical panel."
+        : "Polaganje izolacije okoli cevi na mestu, kjer bo razdelilna omarica."
+    ]}
+    image5={[wallInsulationCompleteImage,
+      locale === "en"
+        ? "All done! The insulation installed in the main partition wall, which is now ready for the tongue and groove wall finish, installed next."
+        : "Pa je! Stena je izolirana, zdaj lahko pritrdimo še opaž."
+    ]}
   />
 
 </section>
 
 <section class="mt-20">
-  <h3 class="anchor text-2xl">Tounge and groove wall finish</h3>
+  <h3 class="anchor text-2xl">{locale === "en" ? "Tongue and groove wall finish" : "Leseni stenski opaž"}</h3>
   <div class="mt-5">
-    <p>We finished the interior walls with 12 mm spruce tongue and grove boards. We're lucky to have a supplier just a few kilometers from us! The boards were installed with 18 gauge brad nails fired from a pneumatic brad nailer and finished with linseed oil.</p>
+    <p>
+      {locale === "en"
+        ? "We finished the interior walls with 12 mm spruce tongue and grove boards. We're lucky to have a supplier just a few kilometers from us! The boards were installed with 18 gauge brad nails fired from a pneumatic brad nailer and finished with linseed oil."
+        : "Notranje stene smo obložili z 12 mm debelim smrekovim opažem na pero in utor. Imamo srečo, da ga dobimo le nekaj kilometrov od doma! Deske smo s pnevmatskim žebljalnikom pritrdili s tankimi žebljički debeline 18 GA in jih premazali z lanenim oljem."}
+    </p>
   </div>
 
   <Bento3Right
     className="mt-10"
-    image1={[opazMiterSawLaserImage, "The miter saw proved invaluable for making the angled cuts needed to match the slope of the roof. (I didn't own a miter saw before, and bought one specifically for this job.)"]}
-    image2={[opazExteriorPerspectiveImage, "We used the same tongue and groove sheathing for the exterior of the main partition wall."]}
-    image3={[opazPortraitDozaImage, "The first boards going up on the main partition wall. The natural wood grain makes for a warm, cozy interior."]}
+    image1={[opazMiterSawLaserImage,
+      locale === "en"
+        ? "The miter saw proved invaluable for making the angled cuts needed to match the slope of the roof. (I didn't own a miter saw before, and bought one specifically for this job.)"
+        : "Pri rezanju desk pod naklonom strehe je bila potezna zajeralna žaga vredna zlata. Prej je nisem imel, kupil sem jo prav za to delo."
+    ]}
+    image2={[opazExteriorPerspectiveImage,
+      locale === "en"
+        ? "We used the same tongue and groove sheathing for the exterior of the main partition wall."
+        : "Tudi na drugi strani glavne predelne stene smo uporabili enak opaž."
+    ]}
+    image3={[opazPortraitDozaImage,
+      locale === "en"
+        ? "The first boards going up on the main partition wall. The natural wood grain makes for a warm, cozy interior."
+        : "Prve deske na glavni predelni steni. Že sama risba lesa daje prostoru občutek topline in domačnosti."
+    ]}
   />
 
   <Bento3Bottom
     className="mt-20 max-w-4xl mx-auto"
-    image1={[opazExteriorLaserImage, "We used a laser level to ensure the boards were aligned on either side of the doorway."]}
-    image2={[opazConduitBeamImage, "It took some scribing and jigsaw heroics to match the tongue and groove boards to the contours of the main structural beams."]}
-    image3={[opazPortraitCompleteImage, "The completed tongue and groove finish on the interior wall."]}
+    image1={[opazExteriorLaserImage,
+      locale === "en"
+        ? "We used a laser level to ensure the boards were aligned on either side of the doorway."
+        : "Z laserskim nivelirjem smo poskrbeli, da so deske na obeh straneh vratne odprtine na isti višini."
+    ]}
+    image2={[opazConduitBeamImage,
+      locale === "en"
+        ? "It took some scribing and jigsaw heroics to match the tongue and groove boards to the contours of the main structural beams."
+        : "Da se je opaž lepo prilegal neravnim robovom nosilnih tramov, je bilo treba njihove obrise natančno prenesti na deske in se kar potruditi z vbodno žago."
+    ]}
+    image3={[opazPortraitCompleteImage,
+      locale === "en"
+        ? "The completed tongue and groove finish on the interior wall."
+        : "Dokončan opaž na notranji strani stene."
+    ]}
   />
 
 
 </section>
 
 <section class="mt-20">
-  <h3 class="anchor text-2xl">Aside: refinishing timber beams</h3>
+  <h3 class="anchor text-2xl">{locale === "en" ? "Aside: refinishing timber beams" : "Mimogrede še o obnovi tramov"}</h3>
   <div class="mt-5">
-    <p>The roof is built with heavy timber framing, and we chose to leave the heavy timber beams exposed as an intentional design detail. We made the beams presentable by first sanding down the rough-sawn surface with a flap disk attached to an angle grinder, then finishing the beams with linseed oil.</p>
+    <p>
+      {locale === "en"
+        ? "The roof is built with heavy timber framing, and we chose to leave the heavy timber beams exposed as an intentional design detail. We made the beams presentable by first sanding down the rough-sawn surface with a flap disk attached to an angle grinder, then finishing the beams with linseed oil."
+        : "Streha sloni na mogočnih lesenih tramovih. Ker so nam bili všeč, smo se odločili, da jih pustimo vidne. Da bi jih bilo lepo pogledati, smo grobo žagano površino najprej obrusili s kotnim brusilnikom in lamelnim brusnim kolutom, nato pa les premazali z lanenim oljem."}
+    </p>
   </div>
 
   <Bento4
     className="mt-10"
-    image1={[sandingBeamsInProgressImage, "Sanding the beams in progress—the sanded surface is on the left, and the original rough-sawn surface on the right."]}
-    image2={[sandingBeamsInProgressLadderImage, "Most of the sanding was done on a ladder, so as to reach the beams."]}
-    image3={[sandingBeamsMartinOilingImage, "Here is Martin finishing the beams with linseed oil—he took care of almost all oil-based finishing on the job-both the beams and the later tongue and groove wall finish."]}
-    image4={[sandingBeamsGrinderSandingDustImage, "We addressed this relatively heavy-duty job using an angle grinder and flap disks, which are far more aggressive than a orbital sander. You can see all the flap disks we burned through on the job."]}
+    image1={[sandingBeamsInProgressImage,
+      locale === "en"
+        ? "Sanding the beams in progress—the sanded surface is on the left, and the original rough-sawn surface on the right."
+        : "Na levi je tram že obrušen, na desni se še vidi groba površina po žaganju."
+    ]}
+    image2={[sandingBeamsInProgressLadderImage,
+      locale === "en"
+        ? "Most of the sanding was done on a ladder, so as to reach the beams."
+        : "Da smo sploh dosegli tramove, smo večino časa brusili z lestve."
+    ]}
+    image3={[sandingBeamsMartinOilingImage,
+      locale === "en"
+        ? "Here is Martin finishing the beams with linseed oil—he took care of almost all oil-based finishing on the job-both the beams and the later tongue and groove wall finish."
+        : "Martin maže tramove z lanenim oljem. Skoraj vse oljenje pri tem projektu je prevzel on, najprej tramove in pozneje še stenski opaž."
+    ]}
+    image4={[sandingBeamsGrinderSandingDustImage,
+      locale === "en"
+        ? "We addressed this relatively heavy-duty job using an angle grinder and flap disks, which are far more aggressive than a orbital sander. You can see all the flap disks we burned through on the job."
+        : "Za tako grobo brušenje smo uporabili kotni brusilnik z lamelnimi koluti, ki les odvzemajo precej hitreje kot vibracijski brusilnik. Na fotografiji se vidi, koliko kolutov smo pri tem porabili."
+    ]}
   />
 
 </section>
 
 
 <section class="mt-20">
-  <h3 class="anchor text-2xl">Tongue and groove ceiling finish</h3>
+  <h3 class="anchor text-2xl">{locale === "en" ? "Tongue and groove ceiling finish" : "Stropni opaž"}</h3>
   <div class="mt-5">
-    <p>The original ceiling in the attic came with a nice tongue and groove finish. We removed this and set it aside at the very start of the project so as to insulate the ceiling.
-    With the ceiling insulated, it's now time to reinstall the ceiling finish.</p>
+    <p>
+      {locale === "en"
+        ? "The original ceiling in the attic came with a nice tongue and groove finish. We removed this and set it aside at the very start of the project so as to insulate the ceiling. With the ceiling insulated, it's now time to reinstall the ceiling finish."
+        : "Na stropu je bil že prej lep lesen opaž. Na začetku del smo ga previdno sneli in spravili, da smo lahko izolirali streho. Zdaj je izolacija na mestu in čas je, da opaž vrnemo na strop."}
+    </p>
   </div>
 
   <Bento4
     className="mt-10 max-w-4xl mx-auto"
-    image1={[ceilingOpazMaterialsImage, "The original tongue and groove ceiling boards, ready for reinstallation."]}
-    image2={[ceilingOpazSawImage, "Cutting the boards to length on the miter saw."]}
-    image3={[ceilingOpazMartinNailgunImage, "Martin helped throughout the ceiling finish process. Here he is attaching the first few boards with an 18 gauge pneumatic brad nailer."]}
-    image4={[ceilingOpazNailgunImage, "Nailing a starter course in place..."]}
+    image1={[ceilingOpazMaterialsImage,
+      locale === "en"
+        ? "The original tongue and groove ceiling boards, ready for reinstallation."
+        : "Deske prvotnega stropnega opaža čakajo, da jih spet pritrdimo."
+    ]}
+    image2={[ceilingOpazSawImage,
+      locale === "en"
+        ? "Cutting the boards to length on the miter saw."
+        : "Z zajeralno žago krajšamo deske na pravo dolžino."
+    ]}
+    image3={[ceilingOpazMartinNailgunImage,
+      locale === "en"
+        ? "Martin helped throughout the ceiling finish process. Here he is attaching the first few boards with an 18 gauge pneumatic brad nailer."
+        : "Martin mi je pomagal pri vsem stropu. Tu s pnevmatskim žebljalnikom za žebljičke debeline 18 GA pritrjuje prve deske."
+    ]}
+    image4={[ceilingOpazNailgunImage,
+      locale === "en"
+        ? "Nailing a starter course in place..."
+        : "Pribijanje prve vrste …"
+    ]}
   />
 
   <Bento4
     className="mt-20"
-    image1={[ceilingOpazHammerJigImage, "We used a jig made from a piece of tongue and groove OSB to fit the boards tightly. (Hitting the boards directly with a hammer would cause them to split, but the OSB jig fits over the boards and distributes force sufficiently safely.)"]}
-    image2={[ceilingOpazFinalStripBevelImage, "The first and final pieces need to be beveled to match the slope of the ceiling."]}
-    image3={[ceilingOpazCeilingNailgunImage, "Martin wiping down the ceiling before installing the tongue and groove boards."]}
-    image4={[ceilingOpazBottomCompleteImage, "The first bottom sector almost complete!"]}
+    image1={[ceilingOpazHammerJigImage,
+      locale === "en"
+        ? "We used a jig made from a piece of tongue and groove OSB to fit the boards tightly. (Hitting the boards directly with a hammer would cause them to split, but the OSB jig fits over the boards and distributes force sufficiently safely.)"
+        : "Da bi se deske tesno prilegale druga drugi, sva si iz odrezka plošče OSB na pero in utor izdelala pripomoček za zbijanje. Če bi s kladivom udarjala naravnost po robu deske, bi ta počila. Odrezek pa se natakne na rob in silo udarca porazdeli po večji površini."
+    ]}
+    image2={[ceilingOpazFinalStripBevelImage,
+      locale === "en"
+        ? "The first and final pieces need to be beveled to match the slope of the ceiling."
+        : "Prvo in zadnjo desko je treba po dolžini poševno odrezati, da se rob prilega naklonu stropa."
+    ]}
+    image3={[ceilingOpazCeilingNailgunImage,
+      locale === "en"
+        ? "Martin wiping down the ceiling before installing the tongue and groove boards."
+        : "Martin pred pritrjevanjem opaža briše strop."
+    ]}
+    image4={[ceilingOpazBottomCompleteImage,
+      locale === "en"
+        ? "The first bottom sector almost complete!"
+        : "Prvi spodnji del je skoraj končan!"
+    ]}
   />
 
   <Bento3Top
     className="mt-20 max-w-4xl mx-auto"
-    image1={[ceilingOpazOshaLadderImage, "Our not-quite-OSHA-approved setup for reaching the start of the top sector. (I didn't lean the ladder higher up the ceiling at a more comfortable angle because it would risk puncturing the vapor barrier, which has only soft insulation underneath. Although I'm not sure why we didn't use a self-supporting A-frame ladder; perhaps we were playing around intentionally.)"]}
-    image2={[ceilingOpazSector2InProgressImage, "Here we've brought out the more sensible A-frame ladder."]}
-    image3={[ceilingOpazSector1CompleteImage, "Almost done! Martin is sweeping away sawdust and residual construction waste before wrapping up for the day."]}
+    image1={[ceilingOpazOshaLadderImage,
+      locale === "en"
+        ? "Our not-quite-OSHA-approved setup for reaching the start of the top sector. (I didn't lean the ladder higher up the ceiling at a more comfortable angle because it would risk puncturing the vapor barrier, which has only soft insulation underneath. Although I'm not sure why we didn't use a self-supporting A-frame ladder; perhaps we were playing around intentionally.)"
+        : "Takole sva dosegla začetek zgornjega dela stropa. Inšpektor za varstvo pri delu nad tem najbrž ne bi bil navdušen. Lestve nisem naslonil višje pod udobnejšim kotom, ker bi lahko preluknjal parno zaporo, za katero je le mehka izolacija. Zakaj nisva kar takoj vzela dvokrake lestve, pa še sam ne vem. Morda sva se samo malo afnala."
+    ]}
+    image2={[ceilingOpazSector2InProgressImage,
+      locale === "en"
+        ? "Here we've brought out the more sensible A-frame ladder."
+        : "Tu sva le privlekla na dan precej bolj smiselno dvokrako lestev."
+    ]}
+    image3={[ceilingOpazSector1CompleteImage,
+      locale === "en"
+        ? "Almost done! Martin is sweeping away sawdust and residual construction waste before wrapping up for the day."
+        : "Skoraj sva pri koncu! Preden za danes končava, Martin pometa žagovino in druge ostanke od dela."
+    ]}
   />
 
 </section>

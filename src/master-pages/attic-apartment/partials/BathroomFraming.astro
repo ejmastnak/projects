@@ -38,38 +38,91 @@ import bathroomWaterproofingCl51Image from '@/assets/img/attic-apartment/29-bath
 import bathroomWaterproofingTapeBrushImage from '@/assets/img/attic-apartment/29-bathroom-waterproofing/06-tape-brush.jpg'
 import bathroomWaterproofingCompleteImage from '@/assets/img/attic-apartment/29-bathroom-waterproofing/07-complete.jpg'
 
+const locale = Astro.currentLocale;
 ---
 
 <section class="mt-20">
-  <h2 id="bathroom-framing" class="anchor text-3xl">Bathroom: framing, waterproofing, and drywall</h2>
+  <h2 id="bathroom-framing" class="anchor text-3xl">
+    {locale === "en"
+      ? "Bathroom: framing, waterproofing, and drywall"
+      : "Kopalnica: stene, obloge in hidroizolacija"}
+  </h2>
   <div class="mt-5">
-    <p>The next phase of bathroom work involved:</p>
+    <p>
+      {locale === "en"
+        ? "The next phase of bathroom work involved:"
+        : "V naslednji fazi smo v kopalnici opravili še tri dela."}
+    </p>
     <ul class="my-3 ml-5 list-disc">
-      <li>framing and sheathing the walls</li>
-      <li>installing drywall and cementboard on the interior wall surfaces</li>
-      <li>waterproofing the walls and floor</li>
+      <li>
+        {locale === "en"
+          ? "framing and sheathing the walls"
+          : "Postavili smo leseno ogrodje sten in ga z zunanje strani obložili s ploščami."}
+      </li>
+      <li>
+        {locale === "en"
+          ? "installing drywall and cementboard on the interior wall surfaces"
+          : "Z notranje strani smo pritrdili mavčne in cementne plošče."}
+      </li>
+      <li>{locale === "en" ? "waterproofing the walls and floor" : "Stene in tla smo zaščitili pred vodo."}</li>
     </ul>
-    <p>We would then continue by building the bathub enclosure and tiling the bathroom.</p>
+    <p>
+      {locale === "en"
+        ? "We would then continue by building the bathub enclosure and tiling the bathroom."
+        : "Potem smo se lahko lotili obzidave kadi in polaganja ploščic."}
+    </p>
   </div>
 </section>
 
 <section class="mt-8">
 
-  <h3 class="anchor text-2xl">Framing and sheathing the bathroom walls</h3>
-  <p class="mt-5">The bathroom is framed with standard stud-wall construction and sheathed with 12 mm tongue and groove OSB on the exterior and a combination of drywall and cementboard on the interior.</p>
+  <h3 class="anchor text-2xl">
+    {locale === "en"
+      ? "Framing and sheathing the bathroom walls"
+      : "Postavitev in oblaganje kopalniških sten"}
+  </h3>
+  <p class="mt-5">
+    {locale === "en"
+      ? "The bathroom is framed with standard stud-wall construction and sheathed with 12 mm tongue and groove OSB on the exterior and a combination of drywall and cementboard on the interior."
+      : "Stene kopalnice imajo klasično leseno ogrodje iz pokončnikov. Na zunanji strani smo ga obložili z 12 mm debelimi ploščami OSB na pero in utor, na notranji pa z mavčnimi in cementnimi ploščami."}
+  </p>
 
   <Bento3Bottom
     className="mt-8"
-    image1={[bathroomFramingFramedImage, "The framed bathroom walls. The conduit running up the studs will supply the bathroom lights, ventilation fan, and outlets."]}
-    image2={[bathroomFramingHolesCompassImage, "We drilled holes in the OSB sheathing to fit over plumbing lines."]}
-    image3={[bathroomFramingOsbImage, 'I attached a temporary "handle" to the back of the final piece of sheathing to allow me to maneuver it into place.']}
+    image1={[bathroomFramingFramedImage,
+      locale === "en"
+        ? "The framed bathroom walls. The conduit running up the studs will supply the bathroom lights, ventilation fan, and outlets."
+        : "Ogrodje kopalniških sten. Po ceveh ob pokončnikih bomo napeljali kable za luči, ventilator in vtičnice."
+    ]}
+    image2={[bathroomFramingHolesCompassImage,
+      locale === "en"
+        ? "We drilled holes in the OSB sheathing to fit over plumbing lines."
+        : "V plošče OSB smo izvrtali odprtine za vodovodne cevi."
+    ]}
+    image3={[bathroomFramingOsbImage,
+      locale === "en"
+        ? "I attached a temporary \"handle\" to the back of the final piece of sheathing to allow me to maneuver it into place."
+        : "Na hrbtno stran zadnje plošče sem za silo pritrdil »ročaj«, da sem jo lažje spravil na mesto."
+    ]}
   />
 
   <Bento3Bottom
     className="mt-20 max-w-4xl mx-auto"
-    image1={[bathroomFramingMartinDrillingImage, "Martin helped throughout sheathing of the bathroom walls. Here he is attaching the final board."]}
-    image2={[bathroomFramingSheathedInteriorImage, "All done! The bathroom sheathing completed."]}
-    image3={[bathroomFramingHappyMartinImage, "Martin, happy with a job well done!"]}
+    image1={[bathroomFramingMartinDrillingImage,
+      locale === "en"
+        ? "Martin helped throughout sheathing of the bathroom walls. Here he is attaching the final board."
+        : "Martin mi je pomagal pri oblaganju vseh kopalniških sten. Tu pritrjuje zadnjo ploščo."
+    ]}
+    image2={[bathroomFramingSheathedInteriorImage,
+      locale === "en"
+        ? "All done! The bathroom sheathing completed."
+        : "Pa je! Zunanja obloga kopalniških sten je končana."
+    ]}
+    image3={[bathroomFramingHappyMartinImage,
+      locale === "en"
+        ? "Martin, happy with a job well done!"
+        : "Martin, zadovoljen z opravljenim delom!"
+    ]}
   />
 
 
@@ -82,55 +135,127 @@ import bathroomWaterproofingCompleteImage from '@/assets/img/attic-apartment/29-
 
 
 <section class="mt-20">
-  <h3 class="anchor text-2xl">Bathroom drywall and cement board</h3>
+  <h3 class="anchor text-2xl">{locale === "en" ? "Bathroom drywall and cement board" : "Mavčne in cementne plošče v kopalnici"}</h3>
   <div class="mt-5">
-    <p>The bathroom interior is finished with a combination of cement board and water-resistant drywall ("Glasroc X" and "Aquaroc", respectively, both manufactured by Saint Gobain). We used cementboard in the heavily water-exposed areas (e.g. around the bath and sink) and drywall in the ceiling and on the less-exposed walls.</p>
+    <p>
+      {locale === "en"
+        ? "The bathroom interior is finished with a combination of cement board and water-resistant drywall (\"Glasroc X\" and \"Aquaroc\", respectively, both manufactured by Saint Gobain). We used cementboard in the heavily water-exposed areas (e.g. around the bath and sink) and drywall in the ceiling and on the less-exposed walls."
+        : "V kopalnici smo uporabili vlagoodporne mavčne in cementne plošče Glasroc X in Aquaroc proizvajalca Saint-Gobain. Okoli kadi in umivalnika, kjer po stenah pogosto škropi voda, smo namestili cementne plošče. Na strop in manj izpostavljene stene smo pritrdili mavčne."}
+    </p>
   </div>
 
   <Bento5
     className="mt-10"
-    image1={[bathroomDrywallSlatsLevelImage, "Using a straight edge to ensure the slats for the drywall are planar."]}
-    image2={[bathroomDrywallSlatsImage, "These wooden slats will provide a fastening surface for the drywall boards."]}
-    image3={[bathroomDrywallEliAnzeImage, "Anže attaching the ceiling drywall while I hold the board in place."]}
-    image4={[bathroomDrywallEliBackImage, "Holding up the first board of ceiling drywall with my back while my cousin Anže, who once again came to rescue, attaches the board below."]}
-    image5={[bathroomDrywallDrywallInstalledImage, "Completed ceiling drywall installation."]}
+    image1={[bathroomDrywallSlatsLevelImage,
+      locale === "en"
+        ? "Using a straight edge to ensure the slats for the drywall are planar."
+        : "Z ravno letvijo preverjam, ali so vse letve za pritrditev mavčnih plošč v isti ravnini."
+    ]}
+    image2={[bathroomDrywallSlatsImage,
+      locale === "en"
+        ? "These wooden slats will provide a fastening surface for the drywall boards."
+        : "Na te lesene letve bomo privili mavčne plošče."
+    ]}
+    image3={[bathroomDrywallEliAnzeImage,
+      locale === "en"
+        ? "Anže attaching the ceiling drywall while I hold the board in place."
+        : "Anže privija mavčno ploščo na strop, jaz jo medtem držim."
+    ]}
+    image4={[bathroomDrywallEliBackImage,
+      locale === "en"
+        ? "Holding up the first board of ceiling drywall with my back while my cousin Anže, who once again came to rescue, attaches the board below."
+        : "Prvo stropno ploščo podpiram kar s hrbtom, bratranec Anže, ki mi je spet priskočil na pomoč, pa pritrjuje spodnjo."
+    ]}
+    image5={[bathroomDrywallDrywallInstalledImage,
+      locale === "en"
+        ? "Completed ceiling drywall installation."
+        : "Strop je obložen z mavčnimi ploščami."
+    ]}
   />
 
   <Bento4
     className="mt-20 max-w-4xl mx-auto"
-    image1={[bathroomDrywallCementboardHoleImage, "Marking and drilling holes in the cement board to fit over plumbing lines. True to its name, the cement board is difficult to work and will immediatly dull a conventional drywall hole saw. I instead drilled out the circumference of large holes with a masonry bit, then punched out the hole."]}
-    image2={[bathroomDrywallCementboardInProgressImage, "Installing the first pieces of cement board (we used cement board in the water-exposed areas near the bathtub and sink)."]}
-    image3={[bathroomDrywallCompleteImage, "The completed drywall/cement board installation."]}
-    image4={[bathroomDrywallCompleteFinishedImage, "The completed interior surfaces after taping and finishing. We finished the drywall with standard gypsum-based drywall compound and finished the cement board with a lime-cement render. The ceiling and some of the walls will later be painted, and some tiled."]}
+    image1={[bathroomDrywallCementboardHoleImage,
+      locale === "en"
+        ? "Marking and drilling holes in the cement board to fit over plumbing lines. True to its name, the cement board is difficult to work and will immediatly dull a conventional drywall hole saw. I instead drilled out the circumference of large holes with a masonry bit, then punched out the hole."
+        : "Označevanje in vrtanje odprtin za cevi v cementni plošči. Kot pove že ime, je v njej cement in navadna kronska žaga za mavčne plošče v hipu otopi. Pri večjih odprtinah sem zato s svedrom za beton po obodu izvrtal niz luknjic in nato izbil sredino."
+    ]}
+    image2={[bathroomDrywallCementboardInProgressImage,
+      locale === "en"
+        ? "Installing the first pieces of cement board (we used cement board in the water-exposed areas near the bathtub and sink)."
+        : "Pritrjevanje prvih cementnih plošč. Uporabili smo jih ob kadi in umivalniku, kjer so stene najbolj izpostavljene vodi."
+    ]}
+    image3={[bathroomDrywallCompleteImage,
+      locale === "en"
+        ? "The completed drywall/cement board installation."
+        : "Vse mavčne in cementne plošče so na mestu."
+    ]}
+    image4={[bathroomDrywallCompleteFinishedImage,
+      locale === "en"
+        ? "The completed interior surfaces after taping and finishing. We finished the drywall with standard gypsum-based drywall compound and finished the cement board with a lime-cement render. The ceiling and some of the walls will later be painted, and some tiled."
+        : "Notranjost kopalnice po bandažiranju stikov in obdelavi površin. Na mavčnih ploščah smo uporabili običajno mavčno fugirno maso, na cementnih pa apneno-cementni omet. Strop in del sten bomo prepleskali, drugod bomo položili ploščice."
+    ]}
   />
 </section>
 
 <section class="mt-20">
-  <h3 class="anchor text-2xl">Interlude: walling off the bathroom utility area</h3>
+  <h3 class="anchor text-2xl">{locale === "en" ? "Interlude: walling off the bathroom utility area" : "Še zidec pred napeljavami"}</h3>
   <div class="mt-5">
-    <p>We walled off the plumbing area in the far corner of the bathroom with a hip-height "pony wall" built from aerated concrete block. The wall also holds the hot and cold water lines for the future bathtub. The walled-off area will later be covered and serve as a shelf.</p>
+    <p>
+      {locale === "en"
+        ? "We walled off the plumbing area in the far corner of the bathroom with a hip-height \"pony wall\" built from aerated concrete block. The wall also holds the hot and cold water lines for the future bathtub. The walled-off area will later be covered and serve as a shelf."
+        : "Napeljava v skrajnem kotu kopalnice je skrita za do bokov visokim zidcem iz porobetona. Vanj smo vgradili tudi dovoda tople in hladne vode za kad. Prostor za zidcem bomo pozneje prekrili s polico."}
+    </p>
   </div>
 
   <Bento1
     className="mt-10 max-w-3xl mx-auto max-h-[500px]"
-    image1={[bathroomPonyWallCompleteImage, 'The completed "pony wall" that holds the hot and cold water lines for the bathtub and walls of the plumbing in the back.']}
+    image1={[bathroomPonyWallCompleteImage,
+      locale === "en"
+        ? "The completed \"pony wall\" that holds the hot and cold water lines for the bathtub and walls of the plumbing in the back."
+        : "Končan zidec z dovodoma tople in hladne vode za kad. Za njim so skrite preostale cevi."
+    ]}
   />
 
 </section>
 
 <section class="mt-20">
-  <h3 class="anchor text-2xl">Waterproofing the bathroom</h3>
+  <h3 class="anchor text-2xl">{locale === "en" ? "Waterproofing the bathroom" : "Hidroizolacija kopalnice"}</h3>
   <div class="mt-5">
-    <p>We waterproofed the bathroom with an acrylic, brushed-on waterproofing compound manufactured by Ceresit. The surfaces are first impregnated with a primer (CT17), then finished with two brushed-on layers of waterproofing compound (CL51), applied in perpendicular directions.</p>
+    <p>
+      {locale === "en"
+        ? "We waterproofed the bathroom with an acrylic, brushed-on waterproofing compound manufactured by Ceresit. The surfaces are first impregnated with a primer (CT17), then finished with two brushed-on layers of waterproofing compound (CL51), applied in perpendicular directions."
+        : "Za hidroizolacijo smo uporabili akrilni premaz Ceresit. Površine smo najprej premazali s temeljnim premazom CT 17, nato pa s čopičem križno nanesli dva sloja hidroizolacijskega premaza CL 51."}
+    </p>
   </div>
 
   <Bento5
     className="mt-10"
-    image1={[bathroomWaterproofingPrimerPortraitImage, "We first applied a coat of primer to all waterproofed surfaces to ensure a better bond of the waterproofing compound."]}
-    image2={[bathroomWaterproofingTapeImage, "An elastic waterproofing tape is applied over all corners; the waterproofing compound is then applied over the tape."]}
-    image3={[bathroomWaterproofingCl51Image, "CL51, a brushed-on acrylic waterproofing compound."]}
-    image4={[bathroomWaterproofingTapeBrushImage, "Beginning the waterproofing. The waterproofing compound is applied by brush in two layers. The second layer is applied, with brush strokes perpendicular to the first layer, a few hours after the first layer."]}
-    image5={[bathroomWaterproofingCompleteImage, "The waterproofed bathroom. We covered the entire floor and the walls around the wet areas by the bathroom and sink."]}
+    image1={[bathroomWaterproofingPrimerPortraitImage,
+      locale === "en"
+        ? "We first applied a coat of primer to all waterproofed surfaces to ensure a better bond of the waterproofing compound."
+        : "Na vse površine, ki smo jih nameravali zaščititi pred vodo, smo najprej nanesli temeljni premaz, da bi se hidroizolacija bolje oprijela podlage."
+    ]}
+    image2={[bathroomWaterproofingTapeImage,
+      locale === "en"
+        ? "An elastic waterproofing tape is applied over all corners; the waterproofing compound is then applied over the tape."
+        : "V vse vogale smo položili elastični tesnilni trak in čezenj nanesli hidroizolacijski premaz."
+    ]}
+    image3={[bathroomWaterproofingCl51Image,
+      locale === "en"
+        ? "CL51, a brushed-on acrylic waterproofing compound."
+        : "CL 51 je akrilni hidroizolacijski premaz, ki ga nanašamo s čopičem."
+    ]}
+    image4={[bathroomWaterproofingTapeBrushImage,
+      locale === "en"
+        ? "Beginning the waterproofing. The waterproofing compound is applied by brush in two layers. The second layer is applied, with brush strokes perpendicular to the first layer, a few hours after the first layer."
+        : "Začetek nanašanja hidroizolacije. Po prvem nanosu smo počakali nekaj ur, nato pa drugi sloj nanesli s potezami čopiča pravokotno na prve."
+    ]}
+    image5={[bathroomWaterproofingCompleteImage,
+      locale === "en"
+        ? "The waterproofed bathroom. We covered the entire floor and the walls around the wet areas by the bathroom and sink."
+        : "Končana hidroizolacija. Zaščitili smo celotna tla in stene ob kadi in umivalniku."
+    ]}
   />
 
 </section>

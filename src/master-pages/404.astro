@@ -1,0 +1,15 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import I18nLink from "@/components/I18nLink.astro";
+
+const locale = Astro.currentLocale;
+const title = locale === "en" ? "Page not found" : "Strani ni mogoče najti";
+---
+
+<BaseLayout title={`404 | ${title}`} description={title}>
+  <h1 class="text-5xl">404</h1>
+  <p class="mt-6">{title}.</p>
+  <I18nLink routeGroupName="index" class="mt-3 block text-blue-600 hover:underline">
+    {locale === "en" ? "Back to home" : "Na prvo stran"}
+  </I18nLink>
+</BaseLayout>

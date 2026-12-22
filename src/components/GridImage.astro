@@ -37,6 +37,7 @@ const layouts = {
 
 const layout = (breakpoint in layouts) ? layouts[breakpoint] : layouts[DEFAULT_BREAKPOINT];
 
+const locale = Astro.currentLocale;
 ---
 
 <!-- Mobile: simple image + caption below -->
@@ -63,8 +64,9 @@ const layout = (breakpoint in layouts) ? layouts[breakpoint] : layouts[DEFAULT_B
     type="button"
     id={`grid-image-dialog-${id}`}
     class="absolute opacity-100 transition-opacity group-hover:opacity-100 can-hover:opacity-0 can-hover:group-hover:opacity-100 size-8 p-1 grid place-items-center rounded-full bg-white hover:bg-gray-100 border border-gray-200 hover:border-gray-400 bottom-3 left-3 z-10"
+    aria-label={locale === "en" ? "Enlarge image" : "Povečaj fotografijo"}
     data-grid-image-fullscreen-button
-    data-image-metadata={JSON.stringify(src)}
+    data-image-metadata={JSON.stringify({ src: src.src, alt })}
   >
     <ArrowsPointingOut class="w-full h-full text-gray-600 shrink-0" />
   </button>
@@ -72,7 +74,7 @@ const layout = (breakpoint in layouts) ? layouts[breakpoint] : layouts[DEFAULT_B
   <button
     type="button"
     id={`grid-image-caption-button-${id}`}
-    aria-label="Toggle image information"
+    aria-label={locale === "en" ? "Toggle image information" : "Prikaži ali skrij opis fotografije"}
     aria-expanded="false"
     aria-controls={`grid-image-overlay-${id}`}
     class="absolute opacity-100 transition-opacity group-hover:opacity-100 can-hover:opacity-0 can-hover:group-hover:opacity-100 size-8 grid place-items-center rounded-full bg-white hover:bg-gray-100 border border-gray-200 hover:border-gray-400 bottom-3 right-3 z-10"

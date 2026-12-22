@@ -1,0 +1,76 @@
+---
+import { getAlternates, routeToGroupName } from '@/lib/routes.js';
+import { LOCALE_NAMES } from "@/i18n/config"
+
+import GlobeAlt from 'astro-heroicons/outline/GlobeAlt.astro';
+import ChevronDown from 'astro-heroicons/outline/ChevronDown.astro';
+
+const versions = getAlternates(routeToGroupName(Astro.url.pathname));
+const options = Object.entries(LOCALE_NAMES).filter(([locale]) => versions[locale]);
+const currentLocale = Astro.currentLocale;
+---
+
+{options.length > 1 && (
+  <div class="shrink-0">
+    <noscript>
+      <ul id="locale-switcher-fallback" class="flex gap-x-2">
+        {options.map(([locale, name]) => (
+          <li>
+            <a lang={locale} aria-label={name} href={versions[locale]} class={`text-blue-500 hover:underline ${(locale === currentLocale) ? "font-semibold" : ""}`}>{locale}</a>
+          </li>
+        ))}
+      </ul>
+    </noscript>
+    <div id="locale-switcher-js" class="js-only">
+      <el-dropdown class="inline-block">
+        <button class="inline-flex items-center justify-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+          <span class="inline-flex items-center gap-x-1">
+            <GlobeAlt class="-ml-0.5 size-5 text-gray-600" />
+            <span class="text-sm font-semibold text-gray-700 w-4">{currentLocale}</span>
+          </span>
+          <span class="sr-only">{currentLocale === "en" ? "Change language" : "Izberi jezik"}</span>
+          <ChevronDown class="size-5 translate-y-px" aria-hidden="true" />
+        </button>
+        <el-menu anchor="bottom end" popover class="m-0 w-40 origin-top-right rounded-md bg-white p-0 shadow-lg outline outline-1 outline-black/5 transition [--anchor-gap:theme(spacing.2)] [transition-behavior:allow-discrete] data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in">
+          <div class="py-1">
+            <ul class="flex flex-col divide-y divide-gray-200" id="locale-switcher-list">
+              {options.map(([locale, name]) => (
+                <li>
+                  <a
+                    id={`locale-switcher-button-${locale}`}
+                    class={`flex w-full justify-between hover:underline px-4 py-4 ${locale === currentLocale ? 'bg-gray-50 font-semibold' : ""}`}
+                    href={versions[locale]}
+                    lang={locale}
+                    hreflang={locale}
+                    aria-current={locale === currentLocale ? "page" : undefined}
+                  >
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </el-menu>
+      </el-dropdown>
+    </div>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>("#locale-switcher-list a").forEach(link => {
+    // The apartment uses the same section IDs in both languages.
+    const syncLocation = () => {
+      link.search = location.search;
+      link.hash = location.hash;
+    };
+    syncLocation();
+    window.addEventListener("hashchange", syncLocation);
+    link.addEventListener("click", () => {
+      try {
+        localStorage.setItem("user-locale", link.lang);
+      } catch {
+        // The link still works without storage.
+      }
+    });
+  });
+</script>

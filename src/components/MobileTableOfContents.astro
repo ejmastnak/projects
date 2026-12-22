@@ -21,6 +21,7 @@ const normalized = headings.map((h) => ({
   ...h,
   depth: h.depth - minDepth,
 }));
+const locale = Astro.currentLocale;
 ---
 
 <script>
@@ -88,7 +89,7 @@ window.addEventListener("beforeunload", () => observer.disconnect());
     id="mobile-toc-toggle"
     type="button"
   >
-    On this page
+    {locale === "en" ? "On this page" : "Kazalo"}
     <ChevronRightIcon id="toc-icon-closed" class="size-5 text-gray-700 shrink-0 transition-transform duration-150" />
     <ChevronDownIcon id="toc-icon-open" class="size-5 text-gray-700 shrink-0 hidden transition-transform duration-150" />
   </button>

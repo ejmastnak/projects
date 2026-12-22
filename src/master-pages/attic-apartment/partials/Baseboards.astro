@@ -16,35 +16,88 @@ import baseboardsWeightsImage from '@/assets/img/attic-apartment/43-baseboards/0
 import baseboardsCompleteBathroomImage from '@/assets/img/attic-apartment/43-baseboards/10-complete-bathroom.jpg'
 import baseboardsCompleteCornerImage from '@/assets/img/attic-apartment/43-baseboards/10-complete-corner.jpg'
 
+const locale = Astro.currentLocale;
 ---
 
 <section class="mt-20">
-  <h2 id="baseboards" class="anchor text-3xl">Finish carpentry: floor skirting/baseboards</h2>
+  <h2 id="baseboards" class="anchor text-3xl">
+    {locale === "en"
+      ? "Finish carpentry: floor skirting/baseboards"
+      : "Zaključna mizarska dela: talne letve"}
+  </h2>
   <div class="mt-5">
-    <p>We finished the perimeter of the floor with simple skirting made from the same locally-sourced spruce stock as the tongue and groove boards used for the wall finish. The boards are already planed and sanded, and we just ripped them to width and milled the simple profile ourselves with a hand router.</p>
+    <p>
+      {locale === "en"
+        ? "We finished the perimeter of the floor with simple skirting made from the same locally-sourced spruce stock as the tongue and groove boards used for the wall finish. The boards are already planed and sanded, and we just ripped them to width and milled the simple profile ourselves with a hand router."
+        : "Stik med podom in stenami smo zaključili s preprostimi talnimi letvami. Izdelali smo jih iz enakih smrekovih desk iz bližnje okolice kot stenski opaž. Deske so bile že poskobljane in obrušene, zato smo jih le vzdolžno razžagali na pravo širino in z ročnim rezkarjem oblikovali rob."}
+    </p>
   </div>
 
   <Bento3Bottom
     className="mt-8"
-    image1={[baseboardsRdImage, "R&D: testing out various board thicknesses and profiles to find the one we liked best."]}
-    image2={[baseboardsMilledBoardsImage, "We settled for a simple coved profile and 12 mm boards."]}
-    image3={[baseboardsRippingImage, "Ripping the boards to width on the table saw. We used the same stock as for the tongue and groove wall finish."]}
+    image1={[baseboardsRdImage,
+      locale === "en"
+        ? "R&D: testing out various board thicknesses and profiles to find the one we liked best."
+        : "Raziskave in razvoj v domači delavnici. Preizkušali smo različne debeline desk in oblike robov, da bi našli kombinacijo, ki nam je najbolj všeč."
+    ]}
+    image2={[baseboardsMilledBoardsImage,
+      locale === "en"
+        ? "We settled for a simple coved profile and 12 mm boards."
+        : "Na koncu smo izbrali 12 mm debele deske in preprost konkaven profil."
+    ]}
+    image3={[baseboardsRippingImage,
+      locale === "en"
+        ? "Ripping the boards to width on the table saw. We used the same stock as for the tongue and groove wall finish."
+        : "Na namizni krožni žagi režem deske na pravo širino. To so enake deske kot za stenski opaž."
+    ]}
   />
 
   <Bento3Top
     className="mt-20 max-w-4xl mx-auto"
-    image1={[baseboardsRouterImage, "We milled the profile with a coved bit and a hand router."]}
-    image2={[baseboardsCopeImage, "A coped end used to make an interior corner."]}
-    image3={[baseboardsCopeDryFitImage, "Test-fitting the coped joint."]}
+    image1={[baseboardsRouterImage,
+      locale === "en"
+        ? "We milled the profile with a coved bit and a hand router."
+        : "Profil smo vrezkali z ročnim rezkarjem in polkrožnim rezilom."
+    ]}
+    image2={[baseboardsCopeImage,
+      locale === "en"
+        ? "A coped end used to make an interior corner."
+        : "Za stik v notranjem vogalu sem konec ene letve izrezal po profilu druge."
+    ]}
+    image3={[baseboardsCopeDryFitImage,
+      locale === "en"
+        ? "Test-fitting the coped joint."
+        : "Preverjam, kako se letvi prilegata v vogalu."
+    ]}
   />
 
   <Bento5
     className="mt-20"
-    image1={[baseboardsNailgunImage, "Attaching the baseboards to the wall using an 18 gauge brad nailer."]}
-    image2={[baseboardsAdhesiveImage, "We attached the boards with construction adhesive in the masonry portions of the wall, which would not accept fasteners."]}
-    image3={[baseboardsWeightsImage, "Using weights to hold the baseboards in place while the adhesive cures."]}
-    image4={[baseboardsCompleteBathroomImage, "The completed baseboards—they are simple and unobtrusive."]}
-    image5={[baseboardsCompleteCornerImage, "The completed baseboards in the far corner of the living area."]}
+    image1={[baseboardsNailgunImage,
+      locale === "en"
+        ? "Attaching the baseboards to the wall using an 18 gauge brad nailer."
+        : "S pnevmatskim žebljalnikom za žebljičke debeline 18 GA pritrjujem talne letve na steno."
+    ]}
+    image2={[baseboardsAdhesiveImage,
+      locale === "en"
+        ? "We attached the boards with construction adhesive in the masonry portions of the wall, which would not accept fasteners."
+        : "Na zidanih delih sten žebljički niso prijeli, zato smo letve prilepili z montažnim lepilom."
+    ]}
+    image3={[baseboardsWeightsImage,
+      locale === "en"
+        ? "Using weights to hold the baseboards in place while the adhesive cures."
+        : "Dokler lepilo ne prime, letve ob steno pritiskajo uteži."
+    ]}
+    image4={[baseboardsCompleteBathroomImage,
+      locale === "en"
+        ? "The completed baseboards—they are simple and unobtrusive."
+        : "Končane talne letve. Preproste in nevpadljive."
+    ]}
+    image5={[baseboardsCompleteCornerImage,
+      locale === "en"
+        ? "The completed baseboards in the far corner of the living area."
+        : "Talne letve v skrajnem kotu bivalnega prostora."
+    ]}
   />
 
 </section>

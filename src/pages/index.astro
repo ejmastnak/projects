@@ -1,5 +1,8 @@
 ---
-import Page from '@/master-pages/index.astro';
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import LocaleMenu from "@/components/LocaleMenu.astro";
 ---
 
-<Page />
+<BaseLayout title="EliProjects" description="Choose a language / Izberite jezik" ambiguousRoute="/">
+  <LocaleMenu />
+</BaseLayout>

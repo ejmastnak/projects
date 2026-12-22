@@ -51,86 +51,223 @@ import electricalPanelCompleteImage from '@/assets/img/attic-apartment/19-electr
 import electricalPanelCoverOpenImage from '@/assets/img/attic-apartment/19-electrical-panel/15-cover-open.jpg'
 import electricalPanelCoverClosedImage from '@/assets/img/attic-apartment/19-electrical-panel/16-cover-closed.jpg'
 
+const locale = Astro.currentLocale;
 ---
 
 <section class="mt-20">
-  <h2 id="electrical" class="anchor text-3xl">Electrical part 1: Outlets and switches</h2>
+  <h2 id="electrical" class="anchor text-3xl">
+    {locale === "en"
+      ? "Electrical part 1: Outlets and switches"
+      : "Elektrika, 1. del: vtičnice in stikala"}
+  </h2>
   <div class="mt-5">
-    <p>I had installed conduit and pulled cable to all of the electrical boxes and fixtures earlier in the job, but largely neglected to take pictures. The conduit runs along and is attached to the grid of wooden sleepers in the subfloor substructure. You can see the finished job below.</p>
-    <p class="mt-2">We then installed the outlets and switches and made the necessary connections in intermediate junction boxes. Electrical boxes are installed differently in the Multipor walls and wood-framed walls, and I show examples of both below.</p>
+    <p>
+      {locale === "en"
+        ? "I had installed conduit and pulled cable to all of the electrical boxes and fixtures earlier in the job, but largely neglected to take pictures. The conduit runs along and is attached to the grid of wooden sleepers in the subfloor substructure. You can see the finished job below."
+        : "Inštalacijske cevi sem položil in kable do vseh doz in svetil potegnil že prej. Na fotografiranje sem takrat bolj ali manj pozabil. Cevi sem speljal vzdolž lesenih nosilcev pod slepim podom in jih nanje tudi pritrdil. Spodaj je fotografija končane napeljave."}
+    </p>
+    <p class="mt-2">
+      {locale === "en"
+        ? "We then installed the outlets and switches and made the necessary connections in intermediate junction boxes. Electrical boxes are installed differently in the Multipor walls and wood-framed walls, and I show examples of both below."
+        : "Nato smo vgradili vtičnice in stikala ter v razvodnih dozah povezali vodnike. V steno iz Multiporja se doze vgrajujejo drugače kot v leseno predelno steno. Spodaj sta prikazana oba primera."}
+    </p>
   </div>
 
   <Bento1
     className="mt-10 max-w-3xl mx-auto max-h-[500px]"
-    image1={[electricalFloorConduitImage, "Electrical cable is run in conduit along the grid of wooden sleepers in the subfloor substructure. The large bundle of cables in the foreground will enter the attic subpanel."]}
+    image1={[electricalFloorConduitImage,
+      locale === "en"
+        ? "Electrical cable is run in conduit along the grid of wooden sleepers in the subfloor substructure. The large bundle of cables in the foreground will enter the attic subpanel."
+        : "Kabli so v ceveh, speljanih ob lesenih nosilcih slepega poda. Velik snop v ospredju bo šel v razdelilno omarico v mansardi."
+    ]}
   />
 
-  <h3 class="anchor mt-16 text-2xl text-center">Outlets and switches in a Multipor wall</h3>
-  <Bento5 
-    className="mt-2"
-    image1={[electricalMultiporStuboutsImage, "An electrical box in the Multipor wall to hold future outlets and switches. The box is fixed with gypsum-based plaster into a larger keyed hole cut into the Multipor wall. The Multipor itself is too brittle to reliably hold the box."]}
-    image2={[electricalMultiporOutletsImage, "Switches installed, on to the outlets."]}
-    image3={[electricalMultiporFrameImage, "Making the electrical connections for the switch controlling the ridge light."]}
-    image4={[electricalMultiporFixturesImage, "The outlets and switches click into the gray mounting frame with a (in my opinion) delightful modular clip/tab click-in system made by TEM Čatež, a local Slovenian electrical manufacturer. The system is modular, with an outlet taking up the width of two switches."]}
-    image5={[electricalMultiporCompleteImage, "The completed outlet and switch box, with the cover plate installed."]}
-  />
-
-  <h3 class="anchor mt-16 text-2xl text-center">Junction box in a wood-framed wall</h3>
-  <Bento4
-    className="mt-2 max-w-4xl mx-auto"
-    image1={[electricalJunctionHoleImage, "A hole matching the profile of the junction box is first cut into the wall's surface."]}
-    image2={[electricalJunctionBoxImage, "The box is held in place by mounting clips at the back, which are tensioned with screws at the front of the box to accommodate walls of varying thickness."]}
-    image3={[electricalJunctionStuboutsImage, "Pre-formed holes in the box make it easy to lead in electrical wiring from any direction. Above goes to the panel, down goes into the floor and on to the loads."]}
-    image4={[electricalJunctionCompleteImage, "The wired junction box, which serves as a secondary distribution box from the main panel. The circuits from the main panel split off in this box and travel through the attic living space."]}
-  />
-
-  <h3 class="anchor mt-16 text-2xl text-center">Wiring Ethernet jacks</h3>
+  <h3 class="anchor mt-16 text-2xl text-center">
+    {locale === "en"
+      ? "Outlets and switches in a Multipor wall"
+      : "Vtičnice in stikala v steni iz Multiporja"}
+  </h3>
   <Bento5
     className="mt-2"
-    image1={[electricalEthernetScrewdriverImage, "We also ran Ethernet cables to the apartment."]}
-    image2={[electricalEthernetScrewdriverCloseImage, "The Ethernet jacks have terminals for each of the eight conductors in standard Ethernet cable. Here I'm using a fine screwdriver to insert the conductors into their terminals."]}
-    image3={[electricalEthernetOutletsPortraitImage, "The Ethernet jacks wired up and ready for installation."]}
-    image4={[electricalEthernetFixturesImage, "The Ethernet jacks use the same modular click-in system as the outlets and switches, so outlets and Ethernet jacks can live in the same electrical box."]}
-    image5={[electricalEthernetCompleteImage, "All done! Wiring complete and cover plate on."]}
+    image1={[electricalMultiporStuboutsImage,
+      locale === "en"
+        ? "An electrical box in the Multipor wall to hold future outlets and switches. The box is fixed with gypsum-based plaster into a larger keyed hole cut into the Multipor wall. The Multipor itself is too brittle to reliably hold the box."
+        : "Doza za vtičnice in stikala. Sam Multipor je preveč krhek, da bi doza v njem zanesljivo držala, zato sem izrezal nekoliko večjo odprtino, jo v globini razširil in dozo vanjo pritrdil z mavcem."
+    ]}
+    image2={[electricalMultiporOutletsImage,
+      locale === "en"
+        ? "Switches installed, on to the outlets."
+        : "Stikala so na mestu, zdaj pa še vtičnice."
+    ]}
+    image3={[electricalMultiporFrameImage,
+      locale === "en"
+        ? "Making the electrical connections for the switch controlling the ridge light."
+        : "Priklapljam stikalo za luči pod slemenom."
+    ]}
+    image4={[electricalMultiporFixturesImage,
+      locale === "en"
+        ? "The outlets and switches click into the gray mounting frame with a (in my opinion) delightful modular clip/tab click-in system made by TEM Čatež, a local Slovenian electrical manufacturer. The system is modular, with an outlet taking up the width of two switches."
+        : "Stikala in vtičnice se z zaskočkami preprosto vpnejo v siv nosilec. Ta modularni sistem domačega proizvajalca TEM Čatež mi je res všeč. Ena vtičnica zavzame ravno toliko prostora kot dve stikali."
+    ]}
+    image5={[electricalMultiporCompleteImage,
+      locale === "en"
+        ? "The completed outlet and switch box, with the cover plate installed."
+        : "Vtičnice in stikala z nameščenim okrasnim okvirjem."
+    ]}
+  />
+
+  <h3 class="anchor mt-16 text-2xl text-center">{locale === "en" ? "Junction box in a wood-framed wall" : "Razvodna doza v leseni predelni steni"}</h3>
+  <Bento4
+    className="mt-2 max-w-4xl mx-auto"
+    image1={[electricalJunctionHoleImage,
+      locale === "en"
+        ? "A hole matching the profile of the junction box is first cut into the wall's surface."
+        : "V stensko oblogo sem najprej izrezal odprtino po obrisu doze."
+    ]}
+    image2={[electricalJunctionBoxImage,
+      locale === "en"
+        ? "The box is held in place by mounting clips at the back, which are tensioned with screws at the front of the box to accommodate walls of varying thickness."
+        : "Dozo z zadnje strani držijo pritrdilne tačke. Privijemo jih s sprednje strani in tako prilagodimo debelini stene."
+    ]}
+    image3={[electricalJunctionStuboutsImage,
+      locale === "en"
+        ? "Pre-formed holes in the box make it easy to lead in electrical wiring from any direction. Above goes to the panel, down goes into the floor and on to the loads."
+        : "Skozi pripravljene odprtine lahko kable pripeljemo s katere koli strani. Zgornji vodijo do omarice, spodnji pa v tla in naprej do porabnikov."
+    ]}
+    image4={[electricalJunctionCompleteImage,
+      locale === "en"
+        ? "The wired junction box, which serves as a secondary distribution box from the main panel. The circuits from the main panel split off in this box and travel through the attic living space."
+        : "Povezana razvodna doza. Tu se tokokrogi iz razdelilne omarice razvejijo po stanovanju."
+    ]}
+  />
+
+  <h3 class="anchor mt-16 text-2xl text-center">{locale === "en" ? "Wiring Ethernet jacks" : "Priklop omrežnih vtičnic"}</h3>
+  <Bento5
+    className="mt-2"
+    image1={[electricalEthernetScrewdriverImage,
+      locale === "en"
+        ? "We also ran Ethernet cables to the apartment."
+        : "V stanovanje smo napeljali tudi omrežne kable."
+    ]}
+    image2={[electricalEthernetScrewdriverCloseImage,
+      locale === "en"
+        ? "The Ethernet jacks have terminals for each of the eight conductors in standard Ethernet cable. Here I'm using a fine screwdriver to insert the conductors into their terminals."
+        : "Omrežna vtičnica ima po en kontakt za vsakega od osmih vodnikov v kablu Ethernet. S tankim izvijačem vstavljam vodnike v kontakte."
+    ]}
+    image3={[electricalEthernetOutletsPortraitImage,
+      locale === "en"
+        ? "The Ethernet jacks wired up and ready for installation."
+        : "Omrežni vtičnici sta povezani in pripravljeni za vgradnjo."
+    ]}
+    image4={[electricalEthernetFixturesImage,
+      locale === "en"
+        ? "The Ethernet jacks use the same modular click-in system as the outlets and switches, so outlets and Ethernet jacks can live in the same electrical box."
+        : "Omrežne vtičnice se vpnejo v isti modularni nosilec kot stikala in električne vtičnice, tako da so lahko vse v isti dozi."
+    ]}
+    image5={[electricalEthernetCompleteImage,
+      locale === "en"
+        ? "All done! Wiring complete and cover plate on."
+        : "Vse je priključeno, tudi okvir je že na mestu!"
+    ]}
   />
 
 </section>
 
 
 <section class="mt-20">
-  <h2 id="electrical-subpanel" class="anchor text-3xl">Electrical part 2: Subpanel</h2>
+  <h2 id="electrical-subpanel" class="anchor text-3xl">{locale === "en" ? "Electrical part 2: Subpanel" : "Elektrika, 2. del: razdelilna omarica"}</h2>
   <div class="mt-5">
-    <p>We installed a dedicated subpanel for the attic. The panel is supplied by three phases (we are fortunate to have three-phase power on the property) and has a dedicated RCD (FID in colloquial Slovene) serving the same residual current protection role as the GFCI outlets used in the USA, along with the usual miniature circuit breakers for overload protection.</p>
+    <p>
+      {locale === "en"
+        ? "We installed a dedicated subpanel for the attic. The panel is supplied by three phases (we are fortunate to have three-phase power on the property) and has a dedicated RCD (FID in colloquial Slovene) serving the same residual current protection role as the GFCI outlets used in the USA, along with the usual miniature circuit breakers for overload protection."
+        : "Mansarda je dobila svojo razdelilno omarico. Na srečo imamo pri hiši trifazni priključek, zato smo v omarico pripeljali vse tri faze. Poleg običajnih inštalacijskih odklopnikov za zaščito pred preobremenitvijo smo vanjo vgradili še svoje zaščitno stikalo na diferenčni tok, po domače FID. Podobno vlogo imajo v ZDA vtičnice z zaščito GFCI."}
+    </p>
   </div>
 
   <Bento3Left
     className="mt-8 max-w-4xl mx-auto"
-    image1={[electricalPanelPreparationImage, "The two pieces of horizontal blocking in the stud wall will hold the electrical panel. Cable enters from below—you can see the collection of conduit at the base of the wall."]}
-    image2={[electricalPanelInsulationImage, "Conduit has been routed up to the future panel location and the wall insulated."]}
-    image3={[electricalPanelOpazInProgressImage, "Installation of the tongue and groove wall finish in progress."]}
+    image1={[electricalPanelPreparationImage,
+      locale === "en"
+        ? "The two pieces of horizontal blocking in the stud wall will hold the electrical panel. Cable enters from below—you can see the collection of conduit at the base of the wall."
+        : "Omarico bomo pritrdili na prečnika med pokončniki stene. Kabli bodo v omarico prišli od spodaj. Ob vznožju stene se že vidi snop cevi."
+    ]}
+    image2={[electricalPanelInsulationImage,
+      locale === "en"
+        ? "Conduit has been routed up to the future panel location and the wall insulated."
+        : "Cevi smo speljali do mesta, kjer bo omarica, med pokončnike pa vstavili izolacijo."
+    ]}
+    image3={[electricalPanelOpazInProgressImage,
+      locale === "en"
+        ? "Installation of the tongue and groove wall finish in progress."
+        : "Oblaganje stene z lesenim opažem."
+    ]}
   />
 
   <Bento4
     className="mt-20"
-    image1={[electricalPanelOpazCompleteImage, "Tongue and groove wall finish done (at least to the height of the panel)! The panel is now ready to be installed."]}
-    image2={[electricalPanelPanelLevelImage, "Ensuring the panel is level."]}
-    image3={[electricalPanelConduitImage, "The panel's subframe attached to the wall, with conduit routed into the panel."]}
-    image4={[electricalPanelWiresSeparatedImage, "Conduit trimmed to length and outer cable sheathing stripped, exposing the individual conductors."]}
+    image1={[electricalPanelOpazCompleteImage,
+      locale === "en"
+        ? "Tongue and groove wall finish done (at least to the height of the panel)! The panel is now ready to be installed."
+        : "Opaž je na steni, vsaj do višine omarice! Zdaj jo lahko pritrdimo."
+    ]}
+    image2={[electricalPanelPanelLevelImage,
+      locale === "en"
+        ? "Ensuring the panel is level."
+        : "Preverjam, ali je omarica vodoravna."
+    ]}
+    image3={[electricalPanelConduitImage,
+      locale === "en"
+        ? "The panel's subframe attached to the wall, with conduit routed into the panel."
+        : "Nosilni okvir omarice je pritrjen na steno, cevi pa so že speljane vanjo."
+    ]}
+    image4={[electricalPanelWiresSeparatedImage,
+      locale === "en"
+        ? "Conduit trimmed to length and outer cable sheathing stripped, exposing the individual conductors."
+        : "Cevi sem skrajšal na pravo dolžino in s kablov odstranil zunanji plašč, da sem prišel do posameznih vodnikov."
+    ]}
   />
 
   <Bento3Bottom
     className="mt-20 max-w-4xl mx-auto"
-    image1={[electricalPanelServiceLoopsImage, "I added service loops to each conductor, which give you some extra wire in case of future modifications or rerouting."]}
-    image2={[electricalPanelGroundsImage, "The ground conductors (yellow and green) routed to the ground busbar (top right). I'll then connect the neutrals (blue conductors) to the neutral busbar (top left), and finally install the circuit breakers and wire up the live conductors (brown)."]}
-    image3={[electricalPanelLoopFidImage, "A hook at the end of the conductors (foreground) makes for a better electrical connection in the terminals. The device in the background with the 2/4/6/N terminals is the RCD, which also serves as the main shutoff switch for the attic's electrical supply."]}
+    image1={[electricalPanelServiceLoopsImage,
+      locale === "en"
+        ? "I added service loops to each conductor, which give you some extra wire in case of future modifications or rerouting."
+        : "Pri vsakem vodniku sem pustil zanko, da bo ob morebitnih predelavah ali prestavljanju priključkov na voljo nekaj dodatne dolžine."
+    ]}
+    image2={[electricalPanelGroundsImage,
+      locale === "en"
+        ? "The ground conductors (yellow and green) routed to the ground busbar (top right). I'll then connect the neutrals (blue conductors) to the neutral busbar (top left), and finally install the circuit breakers and wire up the live conductors (brown)."
+        : "Rumeno-zelene zaščitne vodnike sem speljal na zbiralko PE zgoraj desno. Sledijo modri nevtralni vodniki na zbiralko N zgoraj levo, nato še montaža odklopnikov in priklop rjavih faznih vodnikov."
+    ]}
+    image3={[electricalPanelLoopFidImage,
+      locale === "en"
+        ? "A hook at the end of the conductors (foreground) makes for a better electrical connection in the terminals. The device in the background with the 2/4/6/N terminals is the RCD, which also serves as the main shutoff switch for the attic's electrical supply."
+        : "Konce vodnikov v ospredju sem ukrivil v kaveljčke za boljši stik v sponkah. V ozadju je stikalo FID s sponkami 2, 4, 6 in N. Z njim lahko izklopimo tudi elektriko v vsej mansardi."
+    ]}
   />
 
   <Bento4
     className="mt-20"
-    image1={[electricalPanelBreakersRailWithNotchImage, "A copper rail (bottom, with projecting copper teeth) connects the supply (from the RCD, the larger device at the left) to the individual miniature circuit breakers (the smaller devices towards the right). Although barely visible from the picture, there are in fact three separate, electrically insulated rails, one for each phase of the three-phase supply. The teeth in the rails connect to terminals in the bottoms of the breakers. The missing tooth at the fourth-from-left position is intentional, so as to avoid the neutral (N) terminal in the RCD."]}
-    image2={[electricalPanelCompleteImage, "Wiring complete! The blue conductors at left are neutral, the green/yellow conductors are grounds, and the brown conductors coming out of the circuit breakers are live. The two breakers at right are unused extras for future use."]}
-    image3={[electricalPanelCoverOpenImage, "The completed panel with the cover on."]}
-    image4={[electricalPanelCoverClosedImage, "All done!"]}
+    image1={[electricalPanelBreakersRailWithNotchImage,
+      locale === "en"
+        ? "A copper rail (bottom, with projecting copper teeth) connects the supply (from the RCD, the larger device at the left) to the individual miniature circuit breakers (the smaller devices towards the right). Although barely visible from the picture, there are in fact three separate, electrically insulated rails, one for each phase of the three-phase supply. The teeth in the rails connect to terminals in the bottoms of the breakers. The missing tooth at the fourth-from-left position is intentional, so as to avoid the neutral (N) terminal in the RCD."
+        : "Spodaj se vidijo bakreni zobci glavničaste zbiralke, ki povezuje stikalo FID na levi z manjšimi odklopniki na desni. Na fotografiji se komaj opazi, da so v njej pravzaprav tri med seboj izolirane bakrene letve, po ena za vsako fazo. Zobci segajo v spodnje sponke odklopnikov. Četrti zobec z leve manjka namenoma, saj je tam na stikalu FID sponka za nevtralni vodnik (N)."
+    ]}
+    image2={[electricalPanelCompleteImage,
+      locale === "en"
+        ? "Wiring complete! The blue conductors at left are neutral, the green/yellow conductors are grounds, and the brown conductors coming out of the circuit breakers are live. The two breakers at right are unused extras for future use."
+        : "Omarica je povezana! Modri vodniki na levi so nevtralni, rumeno-zeleni zaščitni, rjavi iz odklopnikov pa fazni. Zadnja dva odklopnika na desni sta za rezervo."
+    ]}
+    image3={[electricalPanelCoverOpenImage,
+      locale === "en"
+        ? "The completed panel with the cover on."
+        : "Omarica z nameščenim pokrovom."
+    ]}
+    image4={[electricalPanelCoverClosedImage,
+      locale === "en"
+        ? "All done!"
+        : "Pa smo končali!"
+    ]}
   />
 
 </section>

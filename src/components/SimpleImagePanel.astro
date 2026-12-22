@@ -1,17 +1,16 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 
 interface Props {
   reverse: boolean,
-  img: string,
-  imgAlt: string,
-  imgCaption: string,
+  img: ImageMetadata,
+  imgAlt?: string,
+  imgCaption?: string,
   imgClasses?: string,
   captionClasses?: string,
 }
 const { reverse, img, imgAlt, imgCaption, imgClasses = "", captionClasses = "" } = Astro.props as Props;
-
-const visible = true
 ---
 
 <div
@@ -20,14 +19,14 @@ const visible = true
   <div class="mb-4 md:mb-0 shrink-0">
     <Image
       src={img}
-      alt={imgAlt}
+      alt={imgAlt ?? imgCaption ?? ""}
       loading="eager"
       class={`mx-auto my-auto object-cover rounded-md ${imgClasses ?? ''}`}
       width="700"
     />
     {!!imgCaption && <p class={`text-base text-gray-700 text-center mx-auto max-w-sm ${captionClasses ?? ''}`}>{imgCaption}</p>}
   </div>
-  <div>
+  <div class="min-w-0">
     <slot />
   </div>
 </div>
