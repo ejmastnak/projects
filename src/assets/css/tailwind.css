@@ -7,9 +7,6 @@
   --toc-height: calc(var(--header-height) + 2.0rem);
   --toc-max-height: calc(100vh - var(--toc-height));
   --mobile-toc-height: 3.5rem;
-
-  --anchor-offset: calc(var(--header-height) + var(--mobile-toc-height) + 0.5rem);
-
 }
 
 @layer components {
