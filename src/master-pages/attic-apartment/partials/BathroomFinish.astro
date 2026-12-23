@@ -1,0 +1,246 @@
+---
+import Bento3Bottom from '@/components/Bento3Bottom.astro'
+import Bento4 from '@/components/Bento4.astro'
+import Bento5 from '@/components/Bento5.astro'
+import Bento2 from '@/components/Bento2.astro'
+
+// Bathroom lights
+import bathroomLightsBoxLevelImage from '@/assets/img/attic-apartment/31-bathroom-lights/box-level.jpg'
+import bathroomLightsBoxWiredImage from '@/assets/img/attic-apartment/31-bathroom-lights/box-wired.jpg'
+import bathroomLightsCompleteImage from '@/assets/img/attic-apartment/31-bathroom-lights/complete.jpg'
+
+// Bathroom fan
+import bathroomFanStuboutsImage from '@/assets/img/attic-apartment/31-bathroom-fan/01-stubouts.jpg'
+import bathroomFanFrameImage from '@/assets/img/attic-apartment/31-bathroom-fan/02-frame.jpg'
+import bathroomFanWiredImage from '@/assets/img/attic-apartment/31-bathroom-fan/03-wired.jpg'
+import bathroomFanCompleteImage from '@/assets/img/attic-apartment/31-bathroom-fan/04-complete.jpg'
+
+// Bathroom finish plumbing
+import bathroomFaucetMaterialsImage from '@/assets/img/attic-apartment/38-bathtub-faucet/01-materials.jpg'
+import bathroomFaucetWrenchImage from '@/assets/img/attic-apartment/38-bathtub-faucet/02-wrench.jpg'
+import bathroomFaucetFittingsAttachedImage from '@/assets/img/attic-apartment/38-bathtub-faucet/03-fittings-attached.jpg'
+import bathroomFaucetCompleteImage from '@/assets/img/attic-apartment/38-bathtub-faucet/04-complete.jpg'
+
+// Bathroom cabinet
+import bathroomCabinetDisassembledImage from '@/assets/img/attic-apartment/32-bathroom-cabinets/01-disassembled.jpg'
+import bathroomCabinetBackHangersImage from '@/assets/img/attic-apartment/32-bathroom-cabinets/02-back-hangers.jpg'
+import bathroomCabinetAdhesiveImage from '@/assets/img/attic-apartment/32-bathroom-cabinets/03-adhesive.jpg'
+import bathroomCabinetMirrorAttachedImage from '@/assets/img/attic-apartment/32-bathroom-cabinets/04-mirror-attached.jpg'
+import bathroomCabinetInstalledImage from '@/assets/img/attic-apartment/32-bathroom-cabinets/05-installed.jpg'
+
+// Bathroom Sink
+import bathroomSinkMaskingTapePortraitImage from '@/assets/img/attic-apartment/39-bathroom-sink/01-masking-tape-portrait.jpg'
+import bathroomSinkDryFitImage from '@/assets/img/attic-apartment/39-bathroom-sink/02-dry-fit.jpg'
+
+// Bathroom shelf
+import bathroomShelfDryFitImage from '@/assets/img/attic-apartment/40-bathroom-top-board/01-dry-fit.jpg'
+import bathroomShelfWaterproofingImage from '@/assets/img/attic-apartment/40-bathroom-top-board/02-waterproofing.jpg'
+import bathroomShelfCompleteImage from '@/assets/img/attic-apartment/40-bathroom-top-board/03-complete.jpg'
+import bathroomShelfInstalledImage from '@/assets/img/attic-apartment/40-bathroom-top-board/04-installed.jpg'
+
+const locale = Astro.currentLocale;
+---
+
+<section class="mt-20">
+  <h2 id="bathroom-finish" class="anchor text-3xl">{locale === "en" ? "Finishing up the bathroom" : "Zaključna dela v kopalnici"}</h2>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? "This section covers the miscelleneous work that went into finishing the bathroom, including:"
+        : "Do konca je ostalo še nekaj različnih opravil."}
+    </p>
+    <ul class="mt-3 ml-5 list-disc">
+      <li>{locale === "en" ? "Lights and a ventilation fan" : "Namestitev luči in ventilatorja"}</li>
+      <li>{locale === "en" ? "Bathroom cabinets" : "Montaža kopalniških omaric"}</li>
+      <li>
+        {locale === "en"
+          ? "\"Finish plumbing\": sink, bathtub faucet, showerhead, etc."
+          : "Fina montaža vodovodne opreme, od umivalnika in armature za kad do pršne ročke"}
+      </li>
+      <li>{locale === "en" ? "Shelving off the utility/plumbing area" : "Izdelava police nad napeljavami"}</li>
+    </ul>
+
+    <p class="mt-5">
+      {locale === "en"
+        ? "Fun aside: the entire set of bathtub fixtures (faucets and fittings for both the tub and sink) were a fun 40€ purchase off the Slovene equivalent of Craigslist or Facebook Marketplace. They are high-quality brass fixtures and would have cost many hundreds of euros if bought new (real brass bathroom fixtures are expensive!)."
+        : "Mimogrede, celoten komplet armatur in priključkov za kad in umivalnik sem na spletnem oglasniku dobil za vsega 40 evrov. To je bil prav posrečen nakup. Armature so iz kakovostne medenine in za nove bi moral odšteti več sto evrov. Prava medenina ni poceni!"}
+    </p>
+
+
+    <p class="mt-2">
+      {locale === "en"
+        ? "Full disclosure: some of this work was performed earlier in the job, before tiling the bathroom, but I'm including it here in the larger context of finish work."
+        : "Nekaj od tega smo v resnici opravili že pred polaganjem ploščic. Tu sem vse zbral na enem mestu, ker spada med zaključna dela."}
+    </p>
+  </div>
+</section>
+
+<section class="mt-10">
+  <h3 class="anchor text-2xl">{locale === "en" ? "Bathroom lights and ventilation fan" : "Kopalniške luči in ventilator"}</h3>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? "We reused the bathroom lights from an old apartment!"
+        : "Tudi kopalniškim lučem iz starega stanovanja smo našli novo mesto!"}
+    </p>
+  </div>
+
+  <Bento3Bottom
+    className="mt-8"
+    image1={[bathroomLightsBoxLevelImage,
+      locale === "en"
+        ? "Checking the light box for level."
+        : "Preverjam, ali je ohišje svetilke vodoravno."
+    ]}
+    image2={[bathroomLightsBoxWiredImage,
+      locale === "en"
+        ? "The wired up light box."
+        : "Ohišje s priključenimi vodniki."
+    ]}
+    image3={[bathroomLightsCompleteImage,
+      locale === "en"
+        ? "The completed bathroom lights."
+        : "Nameščene kopalniške luči."
+    ]}
+  />
+
+  <Bento4
+    inverted
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[bathroomFanStuboutsImage,
+      locale === "en"
+        ? "Supply conductors and ducting for the ventilation fan. The four holes in the wall are wall anchors for the ventilation's mounting frame."
+        : "Napajalni vodniki in prezračevalna cev za ventilator. V štirih luknjah v steni so vložki za pritrditev nosilnega okvirja."
+    ]}
+    image2={[bathroomFanFrameImage,
+      locale === "en"
+        ? "The fan's mounting frame attached, with wiring routed in."
+        : "Okvir ventilatorja je pritrjen, vodniki pa so že speljani skozenj."
+    ]}
+    image3={[bathroomFanWiredImage,
+      locale === "en"
+        ? "The wired-up bathroom fan."
+        : "Priključen kopalniški ventilator."
+    ]}
+    image4={[bathroomFanCompleteImage,
+      locale === "en"
+        ? "The completed bathroom ventilation fan."
+        : "Ventilator po končani montaži."
+    ]}
+  />
+
+</section>
+
+
+<section class="mt-20">
+  <h3 class="anchor text-2xl">{locale === "en" ? "Bathroom cabinets" : "Kopalniške omarice"}</h3>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? "I went for the easy route and purchased a stock bathroom cabinets instead of building the bathroom cabinets myself. However, the stock cabinet needed a bit of modification to fit under the sloped bathroom ceiling."
+        : "Pri omaricah sem si olajšal delo in kupil že izdelane. Povsem brez predelav pa vseeno ni šlo, saj je bilo treba omarico prilagoditi poševnemu stropu."}
+    </p>
+  </div>
+
+  <Bento5
+    className="mt-10"
+    image1={[bathroomCabinetDisassembledImage,
+      locale === "en"
+        ? "I separated the mirror from the shelf, because otherwise the assembly was too wide to install under the sloped bathroom ceiling."
+        : "Ogledalo sem ločil od police, saj je bil komplet v enem kosu preširok za prostor pod poševnino."
+    ]}
+    image2={[bathroomCabinetBackHangersImage,
+      locale === "en"
+        ? "This OSB board will hold the mirror. The clips at the four corners will slip onto mounting brackets on the wall."
+        : "Na to ploščo OSB bom pritrdil ogledalo. Z okovjem na vseh štirih vogalih jo bom obesil na stenske nosilce."
+    ]}
+    image3={[bathroomCabinetInstalledImage,
+      locale === "en"
+        ? "The installed mirror and cabinet. A cap piece holding an LED strip light will later go over the top of the mirror."
+        : "Ogledalo in omarica sta na mestu. Nad ogledalo bom pozneje namestil še zaključno letev s svetlobnim trakom LED."
+    ]}
+    image4={[bathroomCabinetAdhesiveImage,
+      locale === "en"
+        ? "Attaching the mirror to the OSB mounting board with construction adhesive."
+        : "Z montažnim lepilom pritrjujem ogledalo na ploščo OSB."
+    ]}
+    image5={[bathroomCabinetMirrorAttachedImage,
+      locale === "en"
+        ? "The mirror attached to the mounting board."
+        : "Ogledalo na nosilni plošči."
+    ]}
+  />
+
+</section>
+
+<section class="mt-20">
+
+  <h3 class="anchor mt-16 text-2xl text-center">{locale === "en" ? "Bathtub faucet" : "Armatura za kad"}</h3>
+
+  <Bento4
+    className="mt-2 max-w-4xl mx-auto"
+    image1={[bathroomFaucetMaterialsImage,
+      locale === "en"
+        ? "The various materials for installing the bathtub faucet (fittings, escutcheons, sealing thread, the old temporary plugs)."
+        : "Vse, kar se je nabralo pri montaži armature za kad. Priključki, rozete, tesnilna nit in začasni čepi, ki sem jih odstranil."
+    ]}
+    image2={[bathroomFaucetWrenchImage,
+      locale === "en"
+        ? "Tightening on the female-to-male fittings for the bathtub faucet."
+        : "Privijam podaljška z notranjim in zunanjim navojem za priklop armature."
+    ]}
+    image3={[bathroomFaucetFittingsAttachedImage,
+      locale === "en"
+        ? "The installed fittings. The fittings intentionally project out of the wall so the water from the faucet will comfortably reach over the lip of the bathtub."
+        : "Priključka namenoma segata iz stene, da bo curek vode segel dovolj daleč čez rob kadi."
+    ]}
+    image4={[bathroomFaucetCompleteImage,
+      locale === "en"
+        ? "Installing the bathtub faucet."
+        : "Montaža armature za kad."
+    ]}
+  />
+
+  <!-- Sink -->
+  <h3 class="anchor !mt-16 text-2xl text-center">{locale === "en" ? "Sink" : "Umivalnik"}</h3>
+  <Bento2
+    className="mt-2"
+    image1={[bathroomSinkMaskingTapePortraitImage,
+      locale === "en"
+        ? "Test-fitting the sink before installing. The masking tape protects the area around the sink from the silicone sealant used to attach the sink to the base cabinet."
+        : "Pred montažo sem umivalnik pomeril. Z zaščitnim trakom sem oblepil okolico, da je ne bi popackal s silikonom, s katerim sem umivalnik pritrdil na spodnjo omarico."
+    ]}
+    image2={[bathroomSinkDryFitImage,
+      locale === "en"
+        ? "The installed sink."
+        : "Nameščen umivalnik."
+    ]}
+  />
+
+  <!-- Shelf -->
+  <h3 class="anchor !mt-16 text-2xl text-center">{locale === "en" ? "Shelf over the utility area" : "Polica nad napeljavami"}</h3>
+  <Bento4
+    className="mt-2 max-w-4xl mx-auto"
+    image1={[bathroomShelfDryFitImage,
+      locale === "en"
+        ? "Test-fitting a piece of water-resistant drywall to cover the utility area (there are two columns near the far corner to support the board at all edges)."
+        : "Pomerjam vlagoodporno mavčno ploščo, s katero bom prekril napeljave. V zadnjem kotu sta še dva stebrička, tako da plošča po vseh robovih sloni na opori."
+    ]}
+    image2={[bathroomShelfWaterproofingImage,
+      locale === "en"
+        ? "Waterproofing the shelf board."
+        : "Nanašanje hidroizolacije na polico."
+    ]}
+    image3={[bathroomShelfCompleteImage,
+      locale === "en"
+        ? "Waterproofing complete."
+        : "Hidroizolacija je končana."
+    ]}
+    image4={[bathroomShelfInstalledImage,
+      locale === "en"
+        ? "The installed shelf over the utility area. I'll tile it at some point..."
+        : "Polica nad napeljavami je na mestu. Enkrat jo bom pa še obložil s ploščicami …"
+    ]}
+  />
+
+</section>

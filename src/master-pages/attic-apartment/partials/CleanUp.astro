@@ -1,0 +1,75 @@
+---
+import Bento1 from '@/components/Bento1.astro'
+import Bento5 from '@/components/Bento5.astro'
+import SectionP from '@/components/SectionP.astro'
+import { Image } from 'astro:assets';
+
+// Prep
+import beforeImage from '@/assets/img/attic-apartment/01-cleanup/before.jpg'
+import prepBarrierImage from '@/assets/img/attic-apartment/01-cleanup/barrier.jpg'
+import prepCleanedImage from '@/assets/img/attic-apartment/01-cleanup/cleaned.jpg'
+import prepCleaned2Image from '@/assets/img/attic-apartment/01-cleanup/cleaned-2.jpg'
+import prepOpazImage from '@/assets/img/attic-apartment/01-cleanup/opaz.jpg'
+import prepPlanksImage from '@/assets/img/attic-apartment/01-cleanup/planks.jpg'
+import prepStarmixImage from '@/assets/img/attic-apartment/01-cleanup/starmix.jpg'
+
+const locale = Astro.currentLocale;
+---
+
+<section class="mt-20">
+  <h2 id="clean-up" class="anchor text-3xl">{locale === "en" ? "Clean-up and prep" : "Čiščenje in priprava"}</h2>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? "The job began by emptying the attic the residual junk that tends to accumulated in attics. Next we removed the existing tongue and groove finish ceiling and stored it for future use, then removed the underlying foam sheet material (a makeshift weather barrier?) to expose the rafters."
+        : "Najprej smo s podstrešja znosili vso tisto šaro, ki se prej ali slej nabere na vsakem podstrešju. S stropa smo sneli leseni opaž in ga spravili za pozneje. Pod njim je bila še penasta folija (morda zasilna zaščita pred zamakanjem?). Ko smo odstranili še to, smo prišli do špirovcev."}
+    </p>
+  </div>
+
+  <section class="mt-10">
+    <Bento5
+      className="max-w-4xl mx-auto"
+      image1={[prepOpazImage,
+        locale === "en"
+          ? "The initial state of the project after emptying the attic: a concrete slab floor, and a tongue and groove finish ceiling over uninsulated rafters."
+          : "Tako je bilo videti podstrešje, ko smo ga izpraznili. Pod nogami betonska plošča, nad glavo pa lesen opaž, pribit na neizolirane špirovce."
+      ]}
+      image2={[prepBarrierImage,
+        locale === "en"
+          ? "The finish ceiling removed, showing the foam-like sheet material placed between the finisih ceiling and rafters (perhaps this was a makeshift air or moisture barrier?)."
+          : "Ko smo sneli opaž, se je pokazala penasta folija med opažem in špirovci. Morda naj bi zadrževala prepih ali vlago?"
+      ]}
+      image3={[beforeImage,
+        locale === "en"
+          ? "The attic when beginning the project."
+          : "Podstrešje pred začetkom del."
+      ]}
+      image4={[prepPlanksImage,
+        locale === "en"
+          ? "The bare, uninsulated rafters, with the exterior board sheathing visible above the rafters."
+          : "Goli špirovci brez izolacije. Nad njimi se vidijo deske, s katerimi je podeskana streha."
+      ]}
+      image5={[prepStarmixImage,
+        locale === "en"
+          ? "The Starmix shop vac used to clean the floor."
+          : "Industrijski sesalnik Starmix, s katerim smo posesali tla."
+      ]}
+    />
+  </section>
+
+  <SectionP>
+    {locale === "en"
+      ? "After exposing the rafters, we cleaned the area between the rafters of spiderwebs, residual construction waste from the roofing process, and all manner of other dirt, and finally cleaned the concrete floor slab with a shopvac."
+      : "Med špirovci smo ometli pajčevine ter pobrali ostanke od prekrivanja strehe in vso drugo nesnago. Na koncu smo z industrijskim sesalnikom posesali še betonsko ploščo."}
+  </SectionP>
+
+  <Bento1
+    className="mt-8"
+    image1={[prepCleaned2Image,
+      locale === "en"
+        ? "The cleaned floor after removing the original finish ceiling. The tripod will later hold a laser level used to level the new floor."
+        : "Očiščena tla po odstranitvi stropnega opaža. Na stojalo bomo pozneje postavili laserski nivelir, s katerim bomo izravnali novi pod."
+    ]}
+  />
+
+</section>

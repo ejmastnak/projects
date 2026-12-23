@@ -63,3 +63,5 @@
     font-display: swap;
   }
 }
+
+.no-js .js-only { display: none; }

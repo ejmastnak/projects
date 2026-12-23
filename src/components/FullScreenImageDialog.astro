@@ -1,5 +1,6 @@
 ---
 import XMark from 'astro-heroicons/outline/XMark.astro';
+const locale = Astro.currentLocale;
 ---
 
 <el-dialog>
@@ -10,7 +11,7 @@ import XMark from 'astro-heroicons/outline/XMark.astro';
         <img class="w-full max-h-[90vh] object-cover" src={null} alt="" />
         <button id="full-screen-image-dialog-close" command="close" commandfor="full-screen-image-dialog" type="button" class="absolute bottom-4 left-4 bg-gray-50 rounded-full flex items-center pl-1 pr-3 py-1.5 bg-white hover:bg-gray-100 border border-gray-600 hover:border-gray-800">
           <XMark class="size-8 text-gray-600 shrink-0" />
-          <span class="ml-0.5 -translate-y-px">Close</span>
+          <span class="ml-0.5 -translate-y-px">{locale === "en" ? "Close" : "Zapri"}</span>
         </button>
       </div>
     </el-dialog-panel>

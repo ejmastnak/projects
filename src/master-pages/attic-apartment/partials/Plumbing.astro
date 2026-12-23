@@ -1,0 +1,59 @@
+---
+import Bento5 from '@/components/Bento5.astro'
+
+// Plumbing rough-in
+import roughInAluplastCoilsImage from '@/assets/img/attic-apartment/05-plumbing-rough-in/aluplast-coils.jpg'
+import roughInCompleteImage from '@/assets/img/attic-apartment/05-plumbing-rough-in/complete.jpg'
+import roughInGeberitImage from '@/assets/img/attic-apartment/05-plumbing-rough-in/geberit.jpg'
+import roughInKitchenSinkImage from '@/assets/img/attic-apartment/05-plumbing-rough-in/kitchen-sink.jpg'
+import roughInSewerImage from '@/assets/img/attic-apartment/05-plumbing-rough-in/sewer.jpg'
+import roughInWestWallImage from '@/assets/img/attic-apartment/05-plumbing-rough-in/west-wall.jpg'
+
+const locale = Astro.currentLocale;
+---
+
+<section class="mt-20">
+  <h2 id="plumbing" class="anchor text-3xl">{locale === "en" ? "Plumbing rough-in (subcontracted)" : "Vodovod, odtoki in ogrevanje"}</h2>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? (<>Plumbing and heating was the only portion of the job we subcontracted—I had neither the experience nor tools required for the job. We installed supply lines for cold and hot water, drain/waste pipes for a future bathroom, and supply and return lines for central heating with radiators. The water supply and heating lines are made of a material called <span class="italic">Aluplast</span>, which is similar to the PEX tubing used in the USA, but with an additional thin aluminum layer around the polyethylene for added mechanical strength. The drain lines are polypropylene (similar to the PVC DWV lines used in the USA).</>)
+        : (<>Edino, kar smo prepustili mojstrom, je bila napeljava vodovoda in centralnega ogrevanja. Sam nisem imel ne izkušenj ne ustreznega orodja. Za kopalnico smo napeljali toplo in hladno vodo ter odtoke, za radiatorje pa dovodne in povratne cevi centralnega ogrevanja. Za vodo in ogrevanje smo uporabili večplastne cevi <span class="italic">Aluplast</span>. Podobne so cevem PEX, ki jih uporabljajo v ZDA, le da imajo za večjo trdnost poleg polietilena še tanko plast aluminija. Za odtoke smo uporabili polipropilenske cevi, podobne tistim iz PVC, ki jih uporabljajo v ZDA.</>)}
+    </p>
+    <p class="mt-2">
+      {locale === "en"
+        ? "We ran the supply and drain lines up through the concrete floor slab from the downstairs bathroom (the attic bathroom was intentionally placed over the existing downstairs bathroom to simplify plumbing runs). Heating lines had already been conveniently run to the attic, so we simply hooked into the existing lines."
+        : "Vodo in odtoke smo skozi betonsko ploščo napeljali iz spodnje kopalnice. Prav zato, da bi bile napeljave čim krajše, smo kopalnico v mansardi načrtovali tik nad spodnjo. Cevi za ogrevanje so bile na srečo že speljane na podstrešje, tako da smo se samo priključili nanje."}
+    </p>
+  </div>
+
+  <Bento5
+    className="mt-10"
+    image1={[roughInAluplastCoilsImage,
+      locale === "en"
+        ? "Supply lines (made of Aluplast, similar to the PEX used in the USA) come in large coils, conveniently coming in both a red and blue color to indicate hot and cold lines."
+        : "Cevi Aluplast, podobne ameriškim PEX, dobavljajo v velikih kolutih. Priročno je, da so za toplo vodo rdeče, za hladno pa modre."
+    ]}
+    image2={[roughInSewerImage,
+      locale === "en"
+        ? "We ran the main drain and supply lines from the downstairs bathroom through the floor slab."
+        : "Glavni odtok in dovodne cevi smo iz spodnje kopalnice napeljali skozi ploščo."
+    ]}
+    image3={[roughInCompleteImage,
+      locale === "en"
+        ? "The far corner will hold the bathroom—you can make out the drain lines on the floor for the future bath and sink. (The tubing in the foreground is electrical conduit, unrelated to the plumbing job.)"
+        : "V skrajnem kotu bo kopalnica. Na tleh se že vidita odtoka za kad in umivalnik. Cevi v ospredju so za elektriko in z vodovodom nimajo nič."
+    ]}
+    image4={[roughInGeberitImage,
+      locale === "en"
+        ? "The drain and supply lines for the toilet and bath. The Geberit piece is the substructure that will hold the suspended toilet."
+        : "Dovodi in odtoki za stranišče in kad. Na kovinski okvir Geberit bomo pritrdili visečo straniščno školjko."
+    ]}
+    image5={[roughInKitchenSinkImage,
+      locale === "en"
+        ? "Drain and supply lines for a future kitchenette."
+        : "Dovoda vode in odtok za bodočo kuhinjsko nišo."
+    ]}
+  />
+
+</section>

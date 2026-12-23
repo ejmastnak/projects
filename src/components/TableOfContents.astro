@@ -18,11 +18,12 @@ const normalized = headings.map((h) => ({
   ...h,
   depth: h.depth - minDepth,
 }));
+const locale = Astro.currentLocale;
 ---
 
 <nav class={`shrink-0 overflow-y-auto py-2 px-4 border border-gray-200 rounded-b shadow-sm ${className ?? ""}`}>
   <p class="text-sm font-semibold mb-3 text-gray-900">
-    On this page
+    {locale === "en" ? "On this page" : "Kazalo"}
   </p>
 
   <ul class="space-y-1 text-sm">

@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { extractLocaleFromRoute, getExplicitRoute } from "@/lib/routes.js";
+import type { routeGroups } from "@/routes.js";
+
+interface Props extends HTMLAttributes<"a"> {
+  routeGroupName: keyof typeof routeGroups;
+}
+
+const { routeGroupName, ...attrs } = Astro.props;
+const href = getExplicitRoute(routeGroupName, Astro.currentLocale);
+---
+
+<a {...attrs} href={href} hreflang={extractLocaleFromRoute(href)}><slot /></a>

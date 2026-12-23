@@ -1,0 +1,19 @@
+---
+import { LOCALES, LOCALE_NAMES } from '@/i18n/config.js';
+import { getExplicitRoute } from '@/lib/routes.js';
+---
+
+<div class="grid place-items-center min-h-[70vh]">
+  <div>
+    <h1 class="text-xl">Choose a language / <span lang="sl">Izberite jezik</span></h1>
+    <ul class="mt-4 flex justify-center gap-8">
+      {LOCALES.map(locale => (
+        <li>
+          <a lang={locale} href={getExplicitRoute("index", locale)} class="text-blue-600 hover:underline">
+            {LOCALE_NAMES[locale]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

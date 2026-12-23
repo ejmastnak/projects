@@ -1,13 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '@/assets/img/logo.svg'
+import I18nLink from '@/components/I18nLink.astro'
+import LocaleSwitcher from '@/components/LocaleSwitcher.astro'
+
+const locale = Astro.currentLocale;
 ---
 
-<nav class="sticky relative top-0 bg-[#fafaf0] border-b z-20 py-5 px-5 h-[var(--header-height)]">
-  <div class="max-w-7xl mx-auto flex items-center">
-    <a href="/" class="mt-1 text-xl font-medium">
-      <Image loading="eager" src={logo} alt="Logo" />
-    </a>
+<nav class="sticky top-0 bg-[#fafaf0] border-b z-20 py-5 px-5 h-[var(--header-height)]">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+    <I18nLink routeGroupName="index" class="mt-1 min-w-0">
+      <Image loading="eager" src={logo} alt={locale === "en" ? "EliProjects home" : "EliProjects, prva stran"} />
+    </I18nLink>
+    <LocaleSwitcher />
   </div>
 </nav>
-

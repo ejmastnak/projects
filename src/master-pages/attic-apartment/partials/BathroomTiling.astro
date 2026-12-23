@@ -1,0 +1,249 @@
+---
+import Bento3Bottom from '@/components/Bento3Bottom.astro'
+import Bento5 from '@/components/Bento5.astro'
+import Bento4 from '@/components/Bento4.astro'
+import Bento3Right from '@/components/Bento3Right.astro'
+
+// Bathroom leveling compound
+import bathroomLevelingCompoundReadyImage from '@/assets/img/attic-apartment/36-bathroom-leveling-compound/01-ready.jpg'
+import bathroomLevelingCompoundMaterialsImage from '@/assets/img/attic-apartment/36-bathroom-leveling-compound/02-materials.jpg'
+import bathroomLevelingCompoundInProgressImage from '@/assets/img/attic-apartment/36-bathroom-leveling-compound/03-in-progress.jpg'
+import bathroomLevelingCompoundPouredImage from '@/assets/img/attic-apartment/36-bathroom-leveling-compound/04-poured.jpg'
+
+// Tiling (floor)
+import tilingFloorZdravkoLayoutImage from '@/assets/img/attic-apartment/37-bathroom-tiling/01-floor/1-zdravko-layout.jpg'
+import tilingFloorDrainHoleImage from '@/assets/img/attic-apartment/37-bathroom-tiling/01-floor/2-drain-hole.jpg'
+import tilingFloorZdravkoSawImage from '@/assets/img/attic-apartment/37-bathroom-tiling/01-floor/3-zdravko-saw.jpg'
+import tilingFloorPhase1CompleteImage from '@/assets/img/attic-apartment/37-bathroom-tiling/01-floor/4-phase-1-complete.jpg'
+import tilingFloorPhase2InProgressImage from '@/assets/img/attic-apartment/37-bathroom-tiling/01-floor/5-phase-2-in-progress.jpg'
+
+// Tiling (bathtub)
+import tilingBathtubTrowelLinesImage from '@/assets/img/attic-apartment/37-bathroom-tiling/02-bathtub-wall/02-trowel-lines.jpg'
+import tilingBathtubBaseboadToiletImage from '@/assets/img/attic-apartment/37-bathroom-tiling/02-bathtub-wall/03-baseboad-toilet.jpg'
+import tilingBathtubMartin3Image from '@/assets/img/attic-apartment/37-bathroom-tiling/02-bathtub-wall/04-martin-3.jpg'
+import tilingBathtubBaseboardCompleteImage from '@/assets/img/attic-apartment/37-bathroom-tiling/02-bathtub-wall/05-baseboard-complete.jpg'
+import tilingBathtubCompleteIshImage from '@/assets/img/attic-apartment/37-bathroom-tiling/02-bathtub-wall/06-complete-ish.jpg'
+
+// Tiling (access hatch)
+import tilingAccessHatchReadyImage from '@/assets/img/attic-apartment/37-bathroom-tiling/03-access-hatch/01-ready.jpg'
+import tilingAccessHatchScrewAnchorsImage from '@/assets/img/attic-apartment/37-bathroom-tiling/03-access-hatch/02-screw-anchors.jpg'
+import tilingAccessHatchSpacerImage from '@/assets/img/attic-apartment/37-bathroom-tiling/03-access-hatch/03-spacer.jpg'
+import tilingAccessHatchClipsAttachedImage from '@/assets/img/attic-apartment/37-bathroom-tiling/03-access-hatch/04-clips-attached.jpg'
+import tilingAccessHatchTileLayoutImage from '@/assets/img/attic-apartment/37-bathroom-tiling/03-access-hatch/05-tile-layout.jpg'
+import tilingAccessHatchMagnetsAttachedImage from '@/assets/img/attic-apartment/37-bathroom-tiling/03-access-hatch/06-magnets-attached.jpg'
+import tilingAccessHatchCompleteImage from '@/assets/img/attic-apartment/37-bathroom-tiling/03-access-hatch/07-complete.jpg'
+import tilingAccessHatchDemo1Image from '@/assets/img/attic-apartment/37-bathroom-tiling/03-access-hatch/08-demo-1.jpg'
+import tilingAccessHatchDemo2Image from '@/assets/img/attic-apartment/37-bathroom-tiling/03-access-hatch/08-demo-2.jpg'
+
+// Tiling (general)
+import tilingCompleteImage from '@/assets/img/attic-apartment/37-bathroom-tiling/complete.jpg'
+import tilingCompleteWithAccessHatchImage from '@/assets/img/attic-apartment/37-bathroom-tiling/complete-with-access-hatch.jpg'
+import tilingGroutedImage from '@/assets/img/attic-apartment/37-bathroom-tiling/grouted.jpg'
+import tilingGroutMaterialsImage from '@/assets/img/attic-apartment/37-bathroom-tiling/grout-materials.jpg'
+
+const locale = Astro.currentLocale;
+---
+<section class="mt-20">
+  <h2 id="bathroom-tiling" class="anchor text-3xl">{locale === "en" ? "Tiling the bathroom" : "Polaganje ploščic v kopalnici"}</h2>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? "We used a matte white 300 mm x 600 mm ceramic tile for the walls and bathtub surfaces and a textured 600 mm x 600 mm non-slip granite tile for the floor—the large format tiles make the installation relatively quick. The dimensions of the bathtub and walls are intentionally designed to align with the modular 300 mm tile grid, minimizing cutting. We first tiled the floors, then the walls and bathtub surfaces, which avoids grout seam around the perimeter of the floor."
+        : "Za stene in obzidavo kadi smo izbrali bele mat keramične ploščice velikosti 30 × 60 cm, za tla pa nedrseče granitne ploščice velikosti 60 × 60 cm s hrapavo površino. S tako velikimi ploščicami gre delo kar hitro od rok. Mere obzidave in sten smo že pri načrtovanju prilagodili večkratnikom 30 cm, da bi bilo rezanja čim manj. Najprej smo obložili tla, šele nato stene in kad. Tako smo se izognili vidni fugi po obodu tal."}
+    </p>
+  </div>
+</section>
+
+<section class="mt-8">
+  <h3 class="anchor text-2xl">{locale === "en" ? "Self-leveling compound (pre-tiling)" : "Izravnava tal pred polaganjem ploščic"}</h3>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? "We poured self-leveling compound over the bathroom floor before tiling. This compouned spreads over the ground and then hardens, forming a smooth, level surface that filles any gaps and irregularities in the screed below."
+        : "Pred polaganjem ploščic smo po kopalniških tleh razlili samorazlivno izravnalno maso. Razleze se po tleh in zapolni vrzeli in vdolbine v estrihu. Ko se strdi, dobimo gladko, ravno površino."}
+    </p>
+  </div>
+
+  <Bento3Bottom
+    className="mt-8"
+    image1={[bathroomLevelingCompoundMaterialsImage,
+      locale === "en"
+        ? "The self-leveling compound is cementitious/mineral-based and bonds nicely to the cementitious screed floor. You mix the material you'll need in buckets, then pour it all at once."
+        : "Masa je na cementni osnovi in se dobro oprime cementnega estriha. V vedrih smo pripravili vso potrebno količino in jo naenkrat razlili po tleh."
+    ]}
+    image2={[bathroomLevelingCompoundInProgressImage,
+      locale === "en"
+        ? "Rolling the compound with a bristly roller to work out air bubbles."
+        : "Z bodičastim valjčkom odstranjujem zračne mehurčke iz sveže mase."
+    ]}
+    image3={[bathroomLevelingCompoundPouredImage,
+      locale === "en"
+        ? "The poured self-leveling compound, which produces a smooth, level, planar surface."
+        : "Po nanosu izravnalne mase so tla gladka in ravna."
+    ]}
+  />
+
+</section>
+
+<section class="mt-20">
+  <h3 class="anchor text-2xl">{locale === "en" ? "Tiling the bathroom" : "Polaganje ploščic"}</h3>
+
+  <p class="mt-5">
+    {locale === "en"
+      ? "This was my first time tiling, and our neighbor Zdravko (whom we love and admire for all sorts of reasons, but those are stories for another time) came to show me the ropes and lent me his family's tile saw for the duration of the job. We did the first part of the floor together, and then Martin and I did the rest of the job ourselves. Having the tile saw made was wonderful, and eliminated all the dust and nuisance otherwise associated with cutting tile."
+      : "Ploščice sem polagal prvič. Osnov me je prišel naučit sosed Zdravko, ki ga imamo radi in ga občudujemo iz cele vrste razlogov, a to so zgodbe za kdaj drugič. Za ves čas mi je posodil tudi njihovo žago za ploščice. Prvi del tal sva položila skupaj, preostalo pa sva z Martinom opravila sama. Žaga je bila pravo razkošje. Pri rezanju ni bilo ne prahu ne običajnih sitnosti."}
+  </p>
+
+  <!-- Floor -->
+  <h3 class="anchor mt-12 text-2xl text-center">{locale === "en" ? "Tiling the floor" : "Talne ploščice"}</h3>
+
+  <Bento5
+    className="mt-2"
+    image1={[tilingFloorDrainHoleImage,
+      locale === "en"
+        ? "The opening for the hole drain, cut with a diamond-tipped cutting disk on the angle grinder. The floor tiles are granite and quite a challenge to cut (the ceramic wall tiles were softer and much easier to cut)."
+        : "Odprtino za talni odtok sem izrezal s kotnim brusilnikom in diamantno rezalno ploščo. Rezanje granitnih talnih ploščic je bil kar zalogaj. Stenske keramične ploščice so bile mehkejše in jih je bilo veliko lažje rezati."
+    ]}
+    image2={[tilingFloorZdravkoSawImage,
+      locale === "en"
+        ? "Zdravko showing me how to cut tiles on the tile saw, which he lent me for the duration of the job. This was a wonderful tool to have—it cuts precisely and eliminates dust by continuously wets the tiles with a jet of water."
+        : "Zdravko mi kaže, kako se reže z žago, ki mi jo je posodil za čas polaganja. Odlična stvar! Reže natančno, curek vode pa ves čas moči ploščico, tako da se pri rezanju ne praši."
+    ]}
+    image4={[tilingFloorPhase2InProgressImage,
+      locale === "en"
+        ? "Completing the second phase of floor tiling—the suspended toilet makes it easy to tile under the toilet, as opposed to cutting tile to fit around a traditional floor-draining toilet. Notice how I am inexperienced and getting thinset everywhere—much more of that to come!"
+        : "Končujem drugi del tal. Pod visečo školjko preprosto položiš celo ploščico, pri stoječi pa bi jo moral obrezati po obliki školjke. Da sem začetnik, se vidi že po tem, kam vse mi je uspelo razmazati lepilo. In to je šele začetek!"
+    ]}
+    image3={[tilingFloorPhase1CompleteImage,
+      locale === "en"
+        ? "The first phase of the floor tiling complete. We did this in two phases—the long narrow geometry of the bathroom floor makes it difficult to do in a single phase without boxing yourself in."
+        : "Prvi del tal je položen. Kopalnica je tako dolga in ozka, da se pri polaganju v enem zamahu kaj hitro zapreš v kot. Zato smo se tal lotili v dveh delih."
+    ]}
+    image5={[tilingFloorZdravkoLayoutImage,
+      locale === "en"
+        ? "Zdravko taking measurements needed to fit the tiles around the floor drain."
+        : "Zdravko meri, kje bo treba izrezati ploščice okoli talnega odtoka."
+    ]}
+  />
+
+  <!-- Bathtub wall-->
+  <h4 class="anchor mt-16 text-2xl text-center">{locale === "en" ? "Tiling the bathtub area" : "Ploščice okoli kadi"}</h4>
+  <Bento4
+  className="mt-2 max-w-4xl mx-auto"
+  image1={[tilingBathtubTrowelLinesImage,
+    locale === "en"
+      ? "Applying tile adhesive to the bathtub walls. A notched trowel is used to create the neat line pattern—this makes for a better bond when the tile is pressed into the adhesive, and makes it easy to spread a consistent thickness adhesive."
+      : "Na obzidavo kadi nanašam lepilo za ploščice. Enakomerne brazde naredim z zobato gladilko. Tako je sloj lepila povsod enako debel, ploščica pa se ob pritisku dobro prime podlage."
+  ]}
+  image2={[tilingBathtubBaseboadToiletImage,
+    locale === "en"
+      ? "Applying skirting/baseboard tile around the perimeter of the bathroom floor, including under the toilet."
+      : "Ob robu tal polagam nizko obrobo iz ploščic, tudi pod straniščno školjko."
+  ]}
+  image3={[tilingBathtubBaseboardCompleteImage,
+    locale === "en"
+      ? "The skirting/baseboard tile complete."
+      : "Talna obroba je končana."
+  ]}
+  image4={[tilingBathtubMartin3Image,
+    locale === "en"
+      ? "Martin did a wonderful job of cleaning up the thinset I spread everywhere with my inexperienced hands. The hole in the wall is for an access hatch for servicing the bathtub plumbing—more on this below."
+      : "Martin je vestno čistil lepilo, ki sem ga kot začetnik razmazal vsepovsod. Odprtino v obzidavi sva pustila za dostop do odtoka kadi. Več o tem malo nižje."
+  ]}
+/>
+
+  <h4 class="anchor mt-16 text-2xl text-center">{locale === "en" ? "Finishing the bathtub and grouting" : "Zaključek obzidave kadi in fugiranje"}</h4>
+  <Bento4
+    className="mt-2"
+    image1={[tilingBathtubCompleteIshImage,
+      locale === "en"
+        ? "The bathtub wall complete."
+        : "Stena ob kadi je obložena."
+    ]}
+    image2={[tilingCompleteImage,
+      locale === "en"
+        ? "The flat area at the top of the bathtub complete. The hole at the base of the tub is for servicing the bathtub drain, and will be covered by a removable blind tile—more on this below."
+        : "Tudi polica za kadjo je obložena. Odprtino pri dnu kadi za dostop do odtoka bom zakril s snemljivo ploščico. Več o tem spodaj."
+    ]}
+    image3={[tilingGroutMaterialsImage,
+      locale === "en"
+        ? "We grouted the tile with a flexible off-white CE-40 grout made by Ceresit."
+        : "Za fugiranje smo uporabili prožno fugirno maso Ceresit CE 40 v sivobelem odtenku."
+    ]}
+    image4={[tilingCompleteWithAccessHatchImage,
+      locale === "en"
+        ? "The completed tiling job. Aside from getting thinset everywhere while tiling, the job came out well enough for a first time laying tile."
+        : "Ploščice so položene in zafugirane. Če odmislimo lepilo, ki mi ga je uspelo razmazati vsepovsod, se je za prvič kar dobro izšlo."
+    ]}
+  />
+
+  <!-- Access hatch -->
+  <h3 class="anchor mt-16 text-2xl">
+    {locale === "en"
+      ? "Bonus: access hatch for bathtub plumbing"
+      : "Za povrh še skrita revizijska odprtina"}
+  </h3>
+  <p class="mt-5 mx-auto">
+    {locale === "en"
+      ? "We left an intentional hole in the wall for an access hatch which we could use to service the bathtub drain in the event of clogs or future maintenance. The hatch will be covered by a \"blind\" tile attached with magnets and removed and replaced with a suction cup—I saw a similar idea once on YouTube and wanted to try it out here."
+      : "V obzidavi smo namenoma pustili odprtino, da lahko pridemo do odtoka kadi, če se zamaši ali bo treba kaj popraviti. Zakril sem jo s ploščico, ki jo na mestu držijo magneti. S priseskom jo lahko snamem in spet namestim. Nekaj podobnega sem nekoč videl na YouTubu in sem hotel še sam poskusiti."}
+  </p>
+
+  <Bento3Right
+    className="mt-8"
+    image1={[tilingAccessHatchReadyImage,
+      locale === "en"
+        ? "The hole in the wall for accessing the bathtub plumbing, which will be covered by a blind tile."
+        : "Odprtina za dostop do napeljave pod kadjo. Zakrila jo bo snemljiva ploščica."
+    ]}
+    image2={[tilingAccessHatchSpacerImage,
+      locale === "en"
+        ? "Using a straightedge with some wooden shims/gauges to judge the appropriate depth at which to attach the brackets so the blind tile will be flush with the rest of the wall."
+        : "Z ravno letvijo in lesenimi podložkami določam, kako globoko naj pritrdim nosilce, da bo snemljiva ploščica poravnana s sosednjimi."
+    ]}
+    image3={[tilingAccessHatchScrewAnchorsImage,
+      locale === "en"
+        ? "These wall anchors are for screws that will hold brackets holding the blind tile."
+        : "V te zidne vložke bom privil nosilce snemljive ploščice."
+    ]}
+  />
+
+  <Bento3Bottom
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[tilingAccessHatchClipsAttachedImage,
+      locale === "en"
+        ? "Magnets on the back of the blind tile will attach to these steel angle brackets on the wall."
+        : "Na jeklena kotnika se bodo prijeli magneti na hrbtni strani ploščice."
+    ]}
+    image2={[tilingAccessHatchTileLayoutImage,
+      locale === "en"
+        ? "Marking the position for the magnets on the back of the blind tile."
+        : "Označujem mesta za magnete na hrbtni strani ploščice."
+    ]}
+    image3={[tilingAccessHatchMagnetsAttachedImage,
+      locale === "en"
+        ? "Attaching the magnets to the back of the tile with a water-resistant construction adhesive."
+        : "Magnete lepim na ploščico z vodoodpornim montažnim lepilom."
+    ]}
+  />
+
+  <Bento3Bottom
+    className="mt-20"
+    image1={[tilingAccessHatchDemo1Image,
+      locale === "en"
+        ? "The blind tile is held in place magnetically..."
+        : "Ploščico držijo na mestu magneti …"
+    ]}
+    image2={[tilingAccessHatchDemo2Image,
+      locale === "en"
+        ? "...and can be removed by suction cup."
+        : "… snamem pa jo s priseskom."
+    ]}
+    image3={[tilingAccessHatchCompleteImage,
+      locale === "en"
+        ? "The end result—aside from the missing grout lines, the access hatch is hardly visible if you aren't looking for it."
+        : "Končni rezultat. Izdajo jo le nezapolnjene fuge. Če ne veš, kje iskati, odprtino komaj opaziš."
+    ]}
+  />
+
+</section>

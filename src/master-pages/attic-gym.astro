@@ -1,0 +1,250 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SimpleImagePanel from '@/components/SimpleImagePanel.astro'
+
+const locale = Astro.currentLocale;
+const title = locale === "en" ? "Attic Gym" : "Telovadnica na podstrešju";
+const description = locale === "en"
+  ? "A gym built in the attic of my Dad's home in the Slovene countryside, designed with an elastic, floor to absorb the impact of weights and plyometric exercises while training."
+  : "Na podstrešju očetove hiše na podeželju sem uredil telovadnico s prožnim podom, ki ublaži udarce ob spuščanju uteži in doskokih.";
+
+import mattingZupancicevaImg from '@/assets/img/tv47-attic-gym/1-matting-zupanciceva.jpg'
+import emptyAtticImg from '@/assets/img/tv47-attic-gym/2-empty-attic.jpg'
+import boardsMaterialsImg from '@/assets/img/tv47-attic-gym/5-boards-materials.jpg'
+import boardsInstalledImg from '@/assets/img/tv47-attic-gym/5-boards-installed.jpg'
+import osbInstallingImg from '@/assets/img/tv47-attic-gym/6-osb-installing.jpg'
+import extensionCornerImg from '@/assets/img/tv47-attic-gym/8-extension-corner.jpg'
+import completeImg from '@/assets/img/tv47-attic-gym/9-complete.jpg'
+import sleepersCadImg from '@/assets/img/tv47-attic-gym/cad-sleepers.png'
+import osbCadImg from '@/assets/img/tv47-attic-gym/cad-osb.png'
+---
+
+<BaseLayout title={title} description={description}>
+  <h1 class="text-4xl sm:text-5xl">{title}</h1>
+
+  <div class="mt-12">
+    <SimpleImagePanel
+      reverse={true}
+      img={completeImg}
+      imgCaption={locale === "en" ? "The completed floor with rubber mats installed." : "Končan pod z gumijastimi ploščami."}
+      imgClasses="h-60 w-full max-w-sm mx-auto md:h-80 md:max-w-md border border-gray-300"
+    >
+      <p class="max-w-xl">
+        {locale === "en"
+          ? (<><strong class="font-bold">Summary:</strong> This page documents building an attic gym at my Dad's home in the countryside in Slovenia. I had two principal goals:</>)
+          : (<><strong class="font-bold">Na kratko.</strong> Na podstrešju očetove hiše na slovenskem podeželju sem si uredil telovadnico. Pri tem sem imel v mislih predvsem dvoje.</>)}
+      </p>
+
+      <ul class="ml-8 mt-3 list-decimal">
+        <li>
+          {locale === "en"
+            ? "To build an elastic, \"bouncy\" floor to absorb the impact of weights and plyometric exercises while training"
+            : "Želel sem si prožen pod, ki bi se pod nogami malo vdal in ublažil udarce pri spuščanju uteži in doskokih pri pliometričnih vajah."}
+        </li>
+        <li>
+          {locale === "en"
+            ? "To take advantage of the exposed structural posts and beams supporting the timber-framed roof for mounting exercise equipment like pull-up bars, cables, etc."
+            : "Odkrite stebre in tramove ostrešja sem želel izkoristiti za pritrditev drogov za zgibe, škripcev z jeklenicami in drugih vadbenih pripomočkov."}
+        </li>
+      </ul>
+
+      <p class="mt-3">
+        {locale === "en"
+          ? "The basic form factor is a 5 m x 5 m square of rubber floor mats placed on a subfloor grid designed for elasticity and impact absorption, with various pull-up bars and climbing accessories mounted to the beams and equipment stored around the perimeter."
+          : "Vadbena površina meri 5 × 5 m. Pod gumijastimi ploščami je lesena mreža, ki daje podu prožnost in blaži udarce. Na tramove sem pritrdil drogove in pripomočke za plezanje, preostalo opremo pa pospravil ob rob."}
+      </p>
+
+    </SimpleImagePanel>
+  </div>
+
+  <h2 class="mt-16 text-4xl text-left">{locale === "en" ? "Preparation..." : "Priprave"}</h2>
+
+  <div class="mt-8">
+    <SimpleImagePanel
+      reverse={true}
+      img={mattingZupancicevaImg}
+      imgCaption={locale === "en"
+        ? "Rubber matting fresh out of the van, stacked outside the basement of my city apartment in Ljubljana, ready to be taken inside for storage."
+        : "Gumijaste plošče sem ravno zložil iz kombija pred vhod v klet našega bloka v Ljubljani. Zdaj jih je treba samo še znositi noter."}
+      imgClasses="h-64 w-full max-w-md mx-auto md:h-80 object-top"
+      captionClasses="max-w-sm"
+    >
+      <p class="max-w-2xl">
+        {locale === "en"
+          ? "Fun story: I needed rubber floor mats and found a gym that was unexpectedly relocating and had to sell their practically new rubber floor on short notice. Negotiated a good price—on the condition that I take all 100 square meters (far more than needed!) and emptied the place precisely on the evening of their move-out day."
+          : "Do gumijastih plošč sem prišel po zanimivem naključju. Ravno ko sem jih iskal, sem naletel na fitnes, ki se je moral nepričakovano preseliti in na hitro prodati skoraj novo talno oblogo. Za dobro ceno smo se dogovorili pod dvema pogojema. Vzeti sem moral vseh 100 kvadratnih metrov (veliko več, kot sem jih potreboval!) in jih odpeljati prav tisti večer, ko so se izselili."}
+      </p>
+
+      <p class="mt-2">
+        {locale === "en"
+          ? "So I rented a van for their move-out day, carried the flooring out of the gym up the basement stairs, loaded up the van, and took the load to the basement at my city apartment for storage. And that's how I ended up with about 1500 kg of SBR tiles stacked outside my building's basement. Turns out there is a good market for used rubber gym mats in Slovenia, and I was fortunately able to sell the excessive for double what I bought it for, so the floor basically paid for itself."
+          : "Za dan selitve sem torej najel kombi, plošče iz kletnega fitnesa znosil po stopnicah, jih naložil in odpeljal domov v Ljubljano, kjer sem jih nameraval shraniti v kleti. In tako se je pred kletjo našega bloka znašla tona in pol plošč iz gume SBR. Izkazalo se je, da gredo rabljene gumijaste plošče za fitnes pri nas kar dobro v promet. Odvečne sem prodal po dvakratni nabavni ceni in pod se je tako rekoč poplačal sam."}
+      </p>
+
+      <p class="mt-2">
+        {locale === "en"
+          ? "Aside: rubber mats are difficult to carry in bulk! SBR rubber is relatively heavy—about 1000 kg per cubic meter, the same density as water—so each 1 m x 1 m x 15 mm tile is 15 kg or so, and floppy. I found the best compromise was to carry two tiles at a time, folded over your head like a hat."
+          : "Mimogrede, nositi po več takih plošč naenkrat je prava umetnost! Gostota gume SBR je približno enaka gostoti vode, okoli 1000 kg/m³. Vsaka plošča meri meter krat meter, debela je 15 mm in tehta kakih 15 kg, za povrh pa se upogiba na vse strani. Na koncu se je še najbolje obneslo, da sem si po dve naenkrat poveznil čez glavo kot klobuk."}
+      </p>
+    </SimpleImagePanel>
+  </div>
+
+  <div class="mt-12">
+    <SimpleImagePanel
+      reverse={false}
+      img={emptyAtticImg}
+      imgAlt={locale === "en" ? "Empty attic" : "Prazno podstrešje."}
+      imgCaption={locale === "en"
+        ? "The (mostly) empty attic space where gym will go."
+        : "Skoraj prazen del podstrešja, kjer bo telovadnica."}
+      imgClasses="h-64 w-full max-w-md mx-auto md:h-96 object-top"
+      captionClasses="max-w-sm"
+    >
+      <p class="max-w-2xl">
+        {locale === "en"
+          ? "The gym is built on our farm in the countryside on a concrete slab in the attic of the old house. We had moved in relatively recently and the attic was still full of clutter—a combination of our unpacked moving boxes, the previous owners' left-behind stuff, and miscellaneous construction waste. I spent evenings in the winter clearing clutter out of the attic and sorting through moving boxes while listening to Wayne Gorbea! That opened up a nice 30 square meters or so of space for the gym."
+          : "Telovadnico sem uredil na betonski plošči na podstrešju stare hiše na naši kmetiji. Preselili smo se šele pred kratkim in podstrešje je bilo še polno šare. Nekaj je bilo naših nerazpakiranih škatel, nekaj stvari so za sabo pustili prejšnji lastniki, vmes pa so bili še najrazličnejši gradbeni odpadki. Pozimi sem tako ob večerih ob glasbi Wayna Gorbee pospravljal podstrešje in brskal po škatlah od selitve. Na koncu sem za telovadnico pridobil okoli 30 kvadratnih metrov."}
+      </p>
+
+      <p class="mt-2">
+        {locale === "en"
+          ? (<>You can see a picture of the (almost) emptied attic space <span class="md:hidden">above.</span> <span class="hidden md:inline">on the left.</span> If you squint you miss the large closet lying on its side on the floor, still waiting to be moved downstairs.</>)
+          : (<>Na fotografiji <span class="md:hidden">zgoraj</span> <span class="hidden md:inline">na levi</span> je podstrešje že skoraj prazno. Če malo priprete oči, lahko spregledate celo veliko omaro, ki na boku leži sredi tal in še čaka, da jo spravimo v spodnje nadstropje.</>)}
+      </p>
+
+    </SimpleImagePanel>
+  </div>
+
+  <h2 class="mt-20 text-4xl text-left">{locale === "en" ? "Subfloor technical details" : "Kako sem sestavil pod"}</h2>
+
+  <div class="mt-12">
+    <SimpleImagePanel
+      reverse={true}
+      img={boardsMaterialsImg}
+      imgCaption={locale === "en"
+        ? "The bottom layer of the sleeper grid (with the soon-to-be-installed second layer of perpendicular slats on top). The assembly was shimmed to level, then covered with OSB panels."
+        : "Spodnja plast letev. Na njih že ležijo deske, ki jih bom čeznje pritrdil prečno. S podložkami sem vse skupaj izravnal in nato prekril s ploščami OSB."}
+      imgClasses="h-64 w-full max-w-md mx-auto md:h-80 object-top"
+      captionClasses="max-w-sm"
+    >
+      <p class="max-w-2xl">
+        {locale === "en"
+          ? "The gym floor is a 5 meter by 5 meter square covered in SBR rubber mats placed on a subfloor of OSB panels on a doubled grid of wooden sleepers."
+          : "Pod telovadnice meri 5 × 5 m. Na dva križno položena sloja lesa sem pritrdil plošče OSB, nanje pa položil plošče iz gume SBR."}
+      </p>
+
+      <p class="mt-2">
+        {locale === "en"
+          ? "The bottom layer of the sleeper grid is recycled from salvaged roofing slats left over from when we re-roofed the barn. The slats are roughly 3 cm x 5 cm in cross section and 3-4 meters in length (i.e. less than the 5 meter length/width of the floor) and had to be spliced to reach 5 meters, as shown in the plans below. The slats were shimmed to level, then covered with a second layer of perpendicular slats, followed by OSB panels. More in the pictures below."
+          : "Za spodnji sloj sem uporabil stare strešne letve, ki so nam ostale po prekrivanju skednja. V prerezu merijo približno 3 × 5 cm, dolge pa so le tri do štiri metre. Da sem prišel do petih metrov, sem jih moral po dolžini spajati, kot se vidi na spodnjem načrtu. S podložkami sem letve spravil v isto ravnino, čeznje prečno položil še deske in nanje pritrdil plošče OSB. Več se vidi na fotografijah v nadaljevanju."}
+      </p>
+    </SimpleImagePanel>
+  </div>
+
+  <p class="mt-10">
+    {locale === "en"
+      ? "Below are the CAD drawings I used to plan the subfloor. I used a 625 mm modular dimension to match the standard 625 mm width of OSB panels in the EU, which also (intentionally!) divides cleanly into the 5 meter length and width of the floor (8 panels are exactly 5 meters wide)."
+      : "Spodaj sta risbi, ki sem ju za načrtovanje poda pripravil v programu CAD. Za osnovno mero sem vzel 625 mm, kolikor je pri nas široka standardna plošča OSB. Tudi to, da se pet metrov v obe smeri lepo izide, ni naključje. Osem plošč druga ob drugi meri natanko pet metrov."}
+  </p>
+
+  <div class="grid sm:grid-cols-2 gap-4">
+    <figure>
+      <Image src={sleepersCadImg} alt={locale === "en" ? "Plans for the grid of sleepers" : "Načrt lesene podkonstrukcije."} width="700" />
+      <figcaption class="text-center text-sm text-gray-700">
+        {locale === "en"
+          ? "Plans for the grid of sleepers, made of two perpendicular layers of slats (dimensions in millimeters). The 625 mm on-center spacing accomodates the future OSB panels."
+          : "Lesena mreža iz dveh križno položenih slojev. Osni razmik 625 mm sem prilagodil širini plošč OSB. Vse mere so v milimetrih."}
+      </figcaption>
+    </figure>
+    <figure>
+      <Image src={osbCadImg} alt={locale === "en"
+        ? "Layout of the OSB panels placed on top of the sleepers"
+        : "Razporeditev plošč OSB na leseni podkonstrukciji."} width="700" />
+      <figcaption class="text-center text-sm text-gray-700">
+        {locale === "en"
+          ? "Layout of the OSB panels placed on top of the sleepers (dimensions in millimeters). I used standard 2500 mm x 625 mm panels. The joints are staggered for improved strength."
+          : "Načrt polaganja plošč OSB na leseno podkonstrukcijo. Uporabil sem standardne plošče velikosti 2.500 × 625 mm in stike med vrstami zamaknil, da je pod trdnejši. Vse mere so v milimetrih."}
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="mt-12">
+    <SimpleImagePanel
+      reverse={false}
+      img={boardsInstalledImg}
+      imgCaption={locale === "en"
+        ? "The top layer of the sleeper grid, made of 1 inch thick spruce. OSB panels go on top."
+        : "Zgornji sloj podkonstrukcije iz dobrih 2,5 cm debelih smrekovih desk. Nanje pridejo plošče OSB."}
+      imgClasses="h-64 w-full max-w-md mx-auto md:h-80 object-top"
+      captionClasses="max-w-sm"
+    >
+      <p class="max-w-2xl">
+        {locale === "en"
+          ? "The second layer of the sleeper grid is made from 1-inch thick spruce planks. Again, this is \"salvaged\" wood: the planks are left over from when we milled wood the previous spring—they were too narrow to be practically useful as siding, but worked well as sleepers to support OSB panels."
+          : "Za drugi sloj sem uporabil palec debele smrekove deske. Tudi tokrat sem les »rešil« iz kupa ostankov. Deske so nam ostale, ko smo prejšnjo pomlad žagali les. Za zunanji opaž so bile preozke, kot podlaga za plošče OSB pa so se odlično obnesle."}
+      </p>
+
+      <p class="mt-2">
+        {locale === "en"
+          ? "The planks are placed 625 mm on-center to accommodate the 625 mm wide OSB panels that go on top. (625 mm is the standard modular dimension for many panel products in the EU, analogous to the 16 inch modular dimension used in the USA.)"
+          : "Deske sem položil na osni razmik 625 mm, da se na njih stikajo enako široke plošče OSB. Pri številnih vrstah plošč v Evropi je 625 mm standardna mera, podobno kot je v ZDA v navadi razmik 16 palcev."}
+      </p>
+
+    </SimpleImagePanel>
+  </div>
+
+  <div class="mt-12">
+    <SimpleImagePanel
+      reverse={true}
+      img={osbInstallingImg}
+      imgCaption={locale === "en"
+        ? "In the process of installing OSB panels over the sleeper grid."
+        : "Polaganje plošč OSB na leseno mrežo."}
+      imgClasses="h-64 w-full max-w-md mx-auto md:h-80 object-top"
+      captionClasses="max-w-sm"
+    >
+      <p class="max-w-2xl">
+        {locale === "en"
+          ? "The top layer of the subfloor is made of OSB panels. I used 625 mm x 2500 mm x 22 mm tongue and groove OSB panels. The panel joints are staggered for better strength, and the tongues and grooves on the panels help tie the individual panels into a unified planar structure."
+          : "Za vrhnji sloj slepega poda sem uporabil 22 mm debele plošče OSB na pero in utor velikosti 625 × 2.500 mm. Za večjo trdnost sem stike med vrstami zamaknil. Pero in utor povežeta posamezne plošče v enotno ravno površino."}
+      </p>
+    </SimpleImagePanel>
+  </div>
+
+  <div class="mt-12">
+    <SimpleImagePanel
+      reverse={false}
+      img={extensionCornerImg}
+      imgCaption={locale === "en"
+        ? "In the process of laying the final layer of rubber mats on top of the OSB subfloor."
+        : "Na slepi pod iz plošč OSB polagam še zadnji sloj, gumijaste plošče."}
+      imgClasses="h-64 w-full max-w-md mx-auto md:h-80 object-top"
+      captionClasses="max-w-sm"
+    >
+      <p class="max-w-2xl">
+        {locale === "en"
+          ? "The final layer is a rubber floor, which provides a shock-absorbent, non-slip surface for training. The floor consists of 1 m x 1 m x 15 mm panels made of SBR rubber granules bound in a polyurethane resin. The mats are placed on top of the OSB. No adhesive was needed—the relatively high coefficient of friction between the mats and subfloor keeps the mats in place."
+          : "Za konec sem položil gumijaste plošče, ki blažijo udarce in med vadbo ne drsijo. Merijo 1 × 1 m, debele so 15 mm in so izdelane iz zrnc gume SBR, povezanih s poliuretansko smolo. Položil sem jih kar na plošče OSB. Lepila nisem potreboval, saj je trenje med gumo in podlago dovolj veliko, da plošče ostanejo na mestu."}
+      </p>
+    </SimpleImagePanel>
+  </div>
+
+  <div class="mt-12">
+    <SimpleImagePanel
+      reverse={true}
+      img={completeImg}
+      imgCaption={locale === "en"
+        ? "A picture of the complete gym floor with the first pieces of equipment already in."
+        : "Pod je končan, v telovadnici pa je že nekaj opreme."}
+      imgClasses="h-64 w-full max-w-md mx-auto md:h-80 object-top"
+      captionClasses="max-w-sm"
+    >
+      <p class="max-w-2xl">
+        {locale === "en"
+          ? (<>And that's all for now! You can see a picture of the complete gym <span class="md:hidden">above</span> <span class="hidden md:inline">on the right.</span> The floor works great — it absorbs impact, has a pleasant slight bounce to it, and is a pleasure to train on. I'm pleased with how the project turned out.</>)
+          : (<>Za zdaj je to vse! <span class="md:hidden">Zgoraj</span> <span class="hidden md:inline">Na desni</span> je še fotografija dokončane telovadnice. Pod se odlično obnese. Lepo blaži udarce, pod nogami ravno prav vzmeti in na njem je res užitek vaditi. Zelo sem zadovoljen, kako se je vse skupaj izšlo.</>)}
+      </p>
+    </SimpleImagePanel>
+  </div>
+</BaseLayout>

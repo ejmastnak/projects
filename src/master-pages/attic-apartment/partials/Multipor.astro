@@ -1,0 +1,467 @@
+---
+import SectionP from '@/components/SectionP.astro'
+import Bento1 from '@/components/Bento1.astro'
+import Bento4 from '@/components/Bento4.astro'
+import Bento5 from '@/components/Bento5.astro'
+import Bento3Bottom from '@/components/Bento3Bottom.astro'
+import Bento3Left from '@/components/Bento3Left.astro'
+import Bento3Right from '@/components/Bento3Right.astro'
+
+// Multipor NS
+import multiporInProgressImage from '@/assets/img/attic-apartment/04-multipor-ns/01-in-progress.jpg'
+import multiporBricksImage from '@/assets/img/attic-apartment/04-multipor-ns/02-bricks.jpg'
+import multiporMeshMortarImage from '@/assets/img/attic-apartment/04-multipor-ns/04-mesh-mortar.jpg'
+import multiporMeshMortarCloseupImage from '@/assets/img/attic-apartment/04-multipor-ns/05-mesh-mortar-closeup.jpg'
+import multiporFinishImage from '@/assets/img/attic-apartment/04-multipor-ns/07-finish.jpg'
+import multiporCompleteCloseupImage from '@/assets/img/attic-apartment/04-multipor-ns/08-complete-closeup.jpg'
+import multiporJubogletImage from '@/assets/img/attic-apartment/04-multipor-w/juboglet.jpg'
+import multiporMaterialsBricksImage from '@/assets/img/attic-apartment/04-multipor-ns/materials-bricks.jpg'
+import multiporMaterialsMortarImage from '@/assets/img/attic-apartment/04-multipor-ns/materials-mortar.jpg'
+
+// West wall planing
+import westWallPlaningWallpaperImage from '@/assets/img/attic-apartment/06-west-wall-planing/01-wallpaper.jpg'
+import westWallPlaningHammerDrillImage from '@/assets/img/attic-apartment/06-west-wall-planing/02-hammer-drill.jpg'
+import westWallPlaningCompleteImage from '@/assets/img/attic-apartment/06-west-wall-planing/complete.jpg'
+import westWallPlaningJubogletImage from '@/assets/img/attic-apartment/06-west-wall-planing/juboglet.jpg'
+import westWallPlaningLevelImage from '@/assets/img/attic-apartment/06-west-wall-planing/level.jpg'
+import westWallPlaningOutOfLevelImage from '@/assets/img/attic-apartment/06-west-wall-planing/out-of-level.jpg'
+import westWallPlaningWetImage from '@/assets/img/attic-apartment/06-west-wall-planing/wet.jpg'
+import westWallPlaningInProgressImage from '@/assets/img/attic-apartment/06-west-wall-planing/in-progress.jpg'
+
+// Multipor W
+import multiporWestLayer1Image from '@/assets/img/attic-apartment/07-multipor-w/01-layer-1.jpg'
+import multiporWestLayer1WindowImage from '@/assets/img/attic-apartment/07-multipor-w/02-layer-1-window.jpg'
+import multiporWestLayer2Image from '@/assets/img/attic-apartment/07-multipor-w/03-layer-2.jpg'
+import multiporWestCuringImage from '@/assets/img/attic-apartment/07-multipor-w/04-curing.jpg'
+import multiporWestAnzeImage from '@/assets/img/attic-apartment/07-multipor-w/anze.jpg'
+import multiporWestPlumbingBathroomImage from '@/assets/img/attic-apartment/07-multipor-w/plumbing-bathroom.jpg'
+import multiporWestPlumbingKitchenImage from '@/assets/img/attic-apartment/07-multipor-w/plumbing-kitchen.jpg'
+
+// Multipor radiator concrete
+import radiatorConcreteTraceImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/01-trace.jpg'
+import radiatorConcreteHolesImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/02-holes.jpg'
+import radiatorConcreteRebarImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/03-rebar.jpg'
+import radiatorConcreteConcreteBucketImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/04-concrete-bucket.jpg'
+import radiatorConcreteFillingUpImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/05-filling-up.jpg'
+import radiatorConcreteSawzallImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/06-sawzall.jpg'
+import radiatorConcreteFormsClosedImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/07-forms-closed.jpg'
+import radiatorConcreteCuredImage from '@/assets/img/attic-apartment/08-multipor-radiator-concrete/08-cured.jpg'
+
+// Multipor west finishing
+import multiporWestFinishingInProgressImage from '@/assets/img/attic-apartment/09-multipor-finishing/01-in-progress.jpg'
+import multiporWestFinishingLadderImage from '@/assets/img/attic-apartment/09-multipor-finishing/02-ladder.jpg'
+import multiporWestFinishingBendImage from '@/assets/img/attic-apartment/09-multipor-finishing/03-bend.jpg'
+import multiporWestFinishingBendMeshImage from '@/assets/img/attic-apartment/09-multipor-finishing/04-bend-mesh.jpg'
+import multiporWestFinishingProfileImage from '@/assets/img/attic-apartment/09-multipor-finishing/05-profile.jpg'
+import multiporWestFinishingBottomImage from '@/assets/img/attic-apartment/09-multipor-finishing/06-bottom.jpg'
+import multiporWestFinishingBaseCoatCompleteImage from '@/assets/img/attic-apartment/09-multipor-finishing/07-base-coat-complete.jpg'
+import multiporWestFinishingEliTrowelFinishCoatImage from '@/assets/img/attic-apartment/09-multipor-finishing/08-eli-trowel-finish-coat.jpg'
+import multiporWestFinishingTouchUpImage from '@/assets/img/attic-apartment/09-multipor-finishing/10-touch-up.jpg'
+import multiporWestFinishingTouchUpSandingImage from '@/assets/img/attic-apartment/09-multipor-finishing/11-touch-up-sanding.jpg'
+import multiporWestFinishingCompleteImage from '@/assets/img/attic-apartment/09-multipor-finishing/12-complete.jpg'
+import multiporWestFinishingEliPaintRollerImage from '@/assets/img/attic-apartment/09-multipor-finishing/13-eli-paint-roller.jpg'
+import multiporWestFinishingXpsAndPaintCansImage from '@/assets/img/attic-apartment/09-multipor-finishing/14-xps-and-paint-cans.jpg'
+import multiporWestFinishingMartinMaskingTapeImage from '@/assets/img/attic-apartment/09-multipor-finishing/15-martin-masking-tape.jpg'
+import multiporWestFinishingPaintedImage from '@/assets/img/attic-apartment/09-multipor-finishing/16-painted.jpg'
+import multiporWestFinishingutilityKnifeImage from '@/assets/img/attic-apartment/09-multipor-finishing/utility-knife.jpg'
+
+// Radiators
+import radiatorsAndrejAndrejEliImage from '@/assets/img/attic-apartment/radiators/andrej-andrej-eli.jpg'
+import radiatorsAndrejEliImage from '@/assets/img/attic-apartment/radiators/andrej-eli.jpg'
+
+const locale = Astro.currentLocale;
+---
+
+<section class="mt-20">
+  <h2 id="multipor" class="anchor text-3xl">Multipor</h2>
+  <div class="mt-5">
+    <p class="">
+      {locale === "en"
+        ? (<>We insulated the exterior walls with 200 mm of an insulative masonry material called <span class="italic">Multipor</span> made by the Slovenian company Xella Porobeton. The Multipor is placed in two wythes (layers) on the inside of the existing loadbearing walls, which are made of concrete block (CMUs).</>)
+        : (<>Zunanje stene smo z notranje strani izolirali z 200 mm debelimi mineralnimi izolacijskimi ploščami <span class="italic">Multipor</span> slovenskega podjetja Xella porobeton. Na obstoječe nosilne stene iz betonskih zidakov smo jih nalepili v dveh slojih.</>)}
+    </p>
+
+    <p class="mt-2">
+      {locale === "en"
+        ? "Multipor is similar to aerated autoclaved concrete, but considerably lighter, softer, and more insulative; and unlike aerated concrete, it is entirely nonstructural. It is loosely reminiscent of pumice and has a thermal conductivity of 0.045 W/(m K) (just slightly less insulative than low-quality glass wool, i.e. excellent for a masonry material). It is vapor permeable and (unlike mineral wool) insensitive to water vapor, and is meant to be used without an interior vapor barrier."
+        : "Multipor je na videz podoben porobetonu, le da je precej lažji, mehkejši in bolje izolira. Z njim ne moremo graditi nosilnih sten. Na otip me malo spominja na plovec. Njegova toplotna prevodnost je 0,045 W/(m·K), kar pomeni, da izolira le malo slabše od steklene volne nižjega kakovostnega razreda. Za zidni material je to odlično. Prepušča vodno paro, ki mu v nasprotju z mineralno volno ne škodi, zato pri vgradnji na notranji strani ne potrebuje parne zapore."}
+    </p>
+
+  </div>
+
+  <Bento3Bottom
+    className="mt-10"
+    image1={[multiporMaterialsMortarImage,
+      locale === "en"
+        ? "The Multipor blocks and adhesive mortar used to bind them."
+        : "Plošče Multipor in lepilna malta, s katero smo jih lepili."
+    ]}
+    image2={[multiporInProgressImage,
+      locale === "en"
+        ? "The second layer of Multipor being installed along the south wall. We installed two 100 mm layers for a total thickness of 200 mm."
+        : "Na južni steni polagamo drugi sloj. Vsak je debel 100 mm, skupaj torej 200 mm."
+    ]}
+    image3={[multiporBricksImage,
+      locale === "en"
+        ? "The completed Multipor installation along the south wall."
+        : "Na južni steni so vse plošče na mestu."
+    ]}
+  />
+
+  <SectionP>
+    {locale === "en"
+      ? "Multipor is laid with a mortar-like adhesive like regular aerated autoclaved concrete blocks, and finished with a base coat of mortar embedded in a fiberglass mash, followed by a trowelled finish coat (similar to standard lime-cement render). It is soft and can be easily cut with a hand saw."
+      : "Plošče lepimo z lepilno malto, podobno kot zidake iz porobetona. V prvi sloj malte vtisnemo mrežico iz steklenih vlaken, nato z gladilko nanesemo še zaključni sloj, podobno kot pri apneno-cementnem ometu. Multipor je mehak in ga zlahka razžagamo z ročno žago."}
+  </SectionP>
+
+  <Bento4
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[multiporMeshMortarImage,
+      locale === "en"
+        ? "The Multipor blocks are finished similarly to how the process for rendering a masonry wall — first with a base coat of mortar embedded in fiberglass mesh, followed by a trowelled-on finish coat."
+        : "Površino obdelamo podobno kot pri ometavanju zidu. V osnovni sloj malte vtisnemo mrežico iz steklenih vlaken, nato z gladilko nanesemo zaključni sloj."
+    ]}
+    image2={[multiporMeshMortarCloseupImage,
+      locale === "en"
+        ? "The base coat progressing along the south wall."
+        : "Nanašanje osnovnega sloja na južno steno."
+    ]}
+    image3={[multiporFinishImage,
+      locale === "en"
+        ? "The finish coat progressing along the south wall."
+        : "Na južni steni smo že pri zaključnem sloju."
+    ]}
+    image4={[multiporCompleteCloseupImage,
+      locale === "en"
+        ? "The finished south wall, which will later be painted."
+        : "Južna stena je končana. Pozneje jo bomo še prepleskali."
+    ]}
+  />
+
+</section>
+
+<section class="mt-20">
+  <h3 class="anchor text-2xl">
+    {locale === "en"
+      ? "Leveling the west wall (prep for Multipor)"
+      : "Izravnava zahodne stene pred polaganjem Multiporja"}
+  </h3>
+  <div class="mt-5">
+    {locale === "en"
+      ? "The existing concrete block exterior wall was bowed (as might be expected for an old farmhouse). Before covering the west exterior wall in insulating Multipor blocks, we leveled out the worst parts with a gypsum-based leveling compound so that the wall would be at least approximately planar and ready to accept the Multipor blocks. (The bow in the wall was too large, in my assessment, to simply pad out with extra Multipor adhesive.)"
+      : "Kot bi pri stari kmečki hiši lahko pričakovali, je bila zahodna stena iz betonskih zidakov precej kriva. Preden smo se lotili lepljenja plošč, smo največje neravnine zapolnili z izravnalno maso na osnovi mavca. Po moji oceni je bila stena preveč usločena, da bi lahko vse izravnali kar z debelejšim nanosom lepila za Multipor."}
+  </div>
+
+  <Bento3Left
+    className="mt-10"
+    even
+    image1={[westWallPlaningOutOfLevelImage,
+      locale === "en"
+        ? "The existing wall is bowed outward—note the large gap under the straight level. We leveled this bow so as to create an approximately planar surface before applying Multipor."
+        : "Po reži pod vodno tehtnico se lepo vidi, koliko se stena boči navzven. Pred lepljenjem plošč smo jo morali vsaj približno izravnati."
+    ]}
+    image2={[westWallPlaningHammerDrillImage,
+      locale === "en"
+        ? "Prep work: there was an unfinished, crumbling layer of render on the west wall around the window, which we first removed with a hammer drill before addressing the bow in the wall."
+        : "Okoli okna je na zahodni steni ostalo nekaj nedokončanega ometa, ki se je že krušil. Pred izravnavo smo ga odbili z udarnim kladivom."
+    ]}
+    image3={[westWallPlaningJubogletImage,
+      locale === "en"
+        ? "We leveled the wall with a gypsum-based leveling compound, which comes in dry form and is mixed with water to a workable consistency."
+        : "Steno smo poravnali z mavčno izravnalno maso. Prašek smo zmešali z vodo, da smo dobili ravno prav gosto zmes za nanašanje."
+    ]}
+  />
+
+    <SectionP>
+      {locale === "en"
+        ? "Aside: a lime-cement render would probably have been preferable to the gypsum-based compound I used. Gypsum can soften in contact with water, while lime-cement render is more robust and arguably more compatible with the concrete block. But we had the gypsum-based compound on hand, and given that it is inside and protected from the elements, it should work just fine. Gypsum plaster is also a bit easier to apply and work than lime-cement render."
+        : "Če dobro pomislim, bi bil verjetno primernejši apneno-cementni omet. Mavec se ob stiku z vodo lahko zmehča, apneno-cementni omet pa je odpornejši in se najbrž tudi bolje obnese na betonskih zidakih. A mavčno maso smo že imeli pri roki in ker je stena na notranji strani zaščitena pred vremenskimi vplivi, bo po mojem čisto v redu. Pa še nekoliko lažje jo je nanašati in obdelovati."}
+    </SectionP>
+
+  <Bento3Right
+    className="mt-20"
+    image1={[westWallPlaningWetImage,
+      locale === "en"
+        ? "The leveling compound is applied with a trowel—this is the base coat—more coats will follow."
+        : "Izravnalno maso nanašam z gladilko. To je šele prvi nanos, sledilo jih bo še nekaj."
+    ]}
+    image2={[westWallPlaningInProgressImage,
+      locale === "en"
+        ? "In progress"
+        : "Izravnava stene med delom."
+    ]}
+    image3={[westWallPlaningLevelImage,
+      locale === "en"
+        ? "The wall after rough leveling—note that the gaps under the straight level are now minimal compared to the original state."
+        : "Po grobi izravnavi so reže pod vodno tehtnico v primerjavi s prej komaj še opazne."
+    ]}
+  />
+
+  <SectionP>
+    {locale === "en"
+      ? "With the bow in the wall largely gone, we were ready to proceed with installing Multipor on the West wall."
+      : "Zdaj ko je bila stena kolikor toliko ravna, smo lahko začeli lepiti Multipor tudi na zahodni strani."}
+  </SectionP>
+
+  <Bento1
+    className="mt-10 max-w-3xl mx-auto max-h-[500px]"
+    image1={[westWallPlaningCompleteImage,
+      locale === "en"
+        ? "The now mostly-planar west wall, ready for application of Multipor blocks."
+        : "Izravnana zahodna stena, pripravljena za lepljenje plošč."
+    ]}
+  />
+
+</section>
+
+<section class="mt-20">
+  <h3 class="anchor text-2xl">{locale === "en" ? "Multipor part 2: West wall" : "Multipor, 2. del: zahodna stena"}</h3>
+
+  <p class="mt-5">
+    {locale === "en"
+      ? "Like the north and south walls, we covered the west wall with 200 mm of Multipor, an insulative masonry material. For more on Multipor, see part 1, covering the north and south wall installation."
+      : "Tako kot severno in južno steno smo tudi zahodno obložili z 200 mm Multiporja. Več o samem materialu sem napisal v prvem delu, pri opisu del na severni in južni steni."}
+  </p>
+
+  <Bento3Right
+    even
+    className="mt-10"
+    image1={[multiporWestLayer1Image,
+      locale === "en"
+        ? "The first layer of Multipor blocks progressing up the wall."
+        : "S prvim slojem plošč se pomikamo po steni navzgor."
+    ]}
+    image2={[multiporWestLayer2Image,
+      locale === "en"
+        ? "The second layer of Multipor making its way up the towards the ridge."
+        : "Z drugim slojem se že bližamo slemenu."
+    ]}
+    image3={[multiporWestLayer1WindowImage,
+      locale === "en"
+        ? "We used wood studs to temporarily support the Multipor above the window until the adhesive cured. The Multipor is light enough that no lintel is needed."
+        : "Nad oknom smo plošče začasno podprli z lesenimi pokončniki, dokler lepilo ni prijelo. Multipor je tako lahek, da tu nismo potrebovali preklade."
+    ]}
+  />
+
+  <SectionP>
+    {locale === "en"
+      ? "The west wall contains most of the plumbing, so it took some heroics to carve out the Multipor blocks to accommodate the plumbing lines. Luckily Multipor is soft and easily shaped."
+      : "Po zahodni steni poteka večina vodovodnih cevi. Kar namučili smo se, da smo v plošče izrezali vse utore zanje. Še sreča, da je Multipor mehak in se zlahka obdeluje."}
+  </SectionP>
+
+  <Bento4
+    className="mt-2 max-w-4xl mx-auto"
+    image1={[multiporWestPlumbingBathroomImage,
+      locale === "en"
+        ? "We carved out the Multipor blocks to fit around the plumbing installation—luckily the material is quite soft and easily worked."
+        : "V plošče smo izrezali utore za cevi. Na srečo gre pri tako mehkem materialu to precej zlahka."
+    ]}
+    image2={[multiporWestPlumbingKitchenImage,
+      locale === "en"
+        ? "Details around the plumbing installation for the kitchenette."
+        : "Izrezi okoli napeljav za kuhinjsko nišo."
+    ]}
+    image3={[multiporWestAnzeImage,
+      locale === "en"
+        ? "My cousin Anže, who was a crucial help during a few critical phases of the project, including the Multipor installation along the west wall. Here he is holding a block with grooves carved in to fit around water supply lines."
+        : "Moj bratranec Anže mi je v nekaj ključnih trenutkih prišel še kako prav, tudi pri polaganju Multiporja na zahodno steno. V rokah drži ploščo z utori za vodovodne cevi."
+    ]}
+    image4={[multiporWestCuringImage,
+      locale === "en"
+        ? "The second layer of Multipor freshly installed, with adhesive still curing."
+        : "Drugi sloj plošč je pravkar položen. Lepilo se še strjuje."
+    ]}
+  />
+
+</section>
+
+<section class="mt-20">
+  <h3 class="anchor text-2xl">
+    {locale === "en"
+      ? "Multipor part 3: concrete blocking for radiators"
+      : "Multipor, 3. del: betonski opori za radiator"}
+  </h3>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? "Multipor is nonstructural and too soft and crumbly to anchor meaningful loads to. So before installing radiators into the Multipor wall, I poured two concrete columns to support the radiator. The slots in the Multipor where the concrete posts were poured are keyed inward to provide a better hold for the concrete; the concrete is also held by dowels screwed into the exterior wall. The concrete posts were perhaps overkill/over-engineered, but they certainly got the job done."
+        : "Multipor je premehak in se preveč kruši, da bi lahko nanj obesili kaj težjega. Zato sem za radiator v steni ulil dva betonska stebrička. Utora sem proti notranjosti razširil, da se beton bolje zasidra. V zunanjo steno sem za dodatno oporo privil še sidra. Morda sem z betonskima stebričkoma malo pretiraval, a svojemu namenu sta vsekakor služila."}
+    </p>
+  </div>
+
+  <Bento5
+    className="mt-10"
+    image1={[radiatorConcreteHolesImage,
+      locale === "en"
+        ? "These two vertical channels cut into the Multipor wall will hold concrete columns supporting a radiator (Multipor is nonstructural and can't hold the radiator). The holes are keyed outward for a better mechanical bond between Multipor and concrete."
+        : "V navpična utora bom ulil betonska stebrička, ki bosta nosila radiator. Multipor sam njegove teže ne bi zdržal. Utora sta v globini širša, da se beton bolje oprime plošč."
+    ]}
+    image2={[radiatorConcreteRebarImage,
+      locale === "en"
+        ? "I added rebar stakes into the exterior wall and concrete floor slab as additional structural support, so as to (hopefully) lessen the Multipor's structural role."
+        : "V zunanjo steno in talno ploščo sem vstavil še kose armaturnega železa, da bi čim manj obremenitve, vsaj upam, prevzel Multipor."
+    ]}
+    image3={[radiatorConcreteFormsClosedImage,
+      locale === "en"
+        ? "The forms holding the concrete, made of OSB with bracing fastened to the wooden sleepers in the subfloor's substructure."
+        : "Opaž za beton sem izdelal iz plošč OSB, opore pa pritrdil na lesene nosilce slepega poda."
+    ]}
+    image4={[radiatorConcreteConcreteBucketImage,
+      locale === "en"
+        ? "Concrete, ready for pouring."
+        : "Beton je pripravljen za vlivanje."
+    ]}
+    image5={[radiatorConcreteSawzallImage,
+      locale === "en"
+        ? "A sawzall with the blade removed makes for a great concrete vibrator."
+        : "Sabljasta žaga brez žaginega lista se imenitno obnese kot vibrator za beton."
+    ]}
+  />
+
+  <SectionP>
+    {locale === "en"
+      ? "Once the concrete posts cured, we could install the window radiator using anchor bolts drilled into concrete posts."
+      : "Ko se je beton strdil, smo v stebrička izvrtali luknje za sidrne vijake in pod okno namestili radiator."}
+  </SectionP>
+
+  <Bento3Bottom
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[radiatorConcreteCuredImage,
+      locale === "en"
+        ? "The cured concrete support posts, ready to support the future radiator."
+        : "Beton se je strdil in stebrička sta pripravljena, da prevzameta težo radiatorja."
+    ]}
+    image2={[radiatorsAndrejEliImage,
+      locale === "en"
+        ? "Installing a radiator over the finished wall."
+        : "Montaža radiatorja na dokončano steno."
+    ]}
+    image3={[radiatorsAndrejAndrejEliImage,
+      locale === "en"
+        ? "Installing a radiator over the finished wall."
+        : "Montaža radiatorja na dokončano steno."
+    ]}
+  />
+
+</section>
+
+<section class="mt-20">
+
+  <h3 class="anchor text-2xl">
+    {locale === "en"
+      ? "Multipor part 4: finishing the west wall"
+      : "Multipor, 4. del: zaključna obdelava zahodne stene"}
+  </h3>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? "We finished the west Multipor wall like the north and south walls: with a base coat of Multipor adhesive embedded in fiberglass mesh, followed by a finish coat, followed by some touch-up with leveling compound and then paint. For more on Multipor, see part 1, covering the north and south wall installation."
+        : "Zahodno steno smo obdelali enako kot severno in južno. V osnovni sloj lepila za Multipor smo vtisnili mrežico iz steklenih vlaken, nanesli zaključni sloj, tu in tam kaj popravili z izravnalno maso in steno prepleskali. Več o Multiporju je v prvem delu pri opisu severne in južne stene."}
+    </p>
+  </div>
+
+  <Bento3Bottom
+    className="mt-10"
+    image1={[multiporWestFinishingInProgressImage,
+      locale === "en"
+        ? "The beginning of the base coat, which is embedded in a fiberglass mesh, like for a classic lime-cement render finish."
+        : "Začenjamo z osnovnim slojem, v katerega tako kot pri klasičnem apneno-cementnem ometu vtisnemo mrežico iz steklenih vlaken."
+    ]}
+    image2={[multiporWestFinishingLadderImage,
+      locale === "en"
+        ? "The base coat progressing along the wall"
+        : "Osnovni sloj počasi prekriva steno."
+    ]}
+    image3={[multiporWestFinishingProfileImage,
+      locale === "en"
+        ? "A metal reinforcing bead is placed on along corners, and embedded into the base coat."
+        : "Na vogalih smo v osnovni sloj vtisnili kovinske vogalnike."
+    ]}
+  />
+
+  <Bento3Bottom
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[multiporWestFinishingutilityKnifeImage,
+      locale === "en"
+        ? "The fiberglass reinforcing mesh embedded in the base coat helps prevent cracking."
+        : "Armirna mrežica iz steklenih vlaken v osnovnem sloju pomaga preprečevati razpoke."
+    ]}
+    image2={[multiporWestFinishingBendImage,
+      locale === "en"
+        ? "Details around the windows, where the wall is shaped into a rounded reveal."
+        : "Detajl zaobljene okenske špalete."
+    ]}
+    image3={[multiporWestFinishingBaseCoatCompleteImage,
+      locale === "en"
+        ? "The completed base coat."
+        : "Osnovni sloj je končan."
+    ]}
+  />
+
+  <Bento3Right
+    className="mt-20"
+    image1={[multiporWestFinishingEliTrowelFinishCoatImage,
+      locale === "en"
+        ? "Trowelling on the finish coat—the transport dolly makes for a convenient mobile chair."
+        : "Z gladilko nanašam zaključni sloj. Transportni voziček se je prav dobro obnesel kot stol na kolesih."
+    ]}
+    image2={[multiporWestFinishingTouchUpImage,
+      locale === "en"
+        ? "Patching a few low spots I missed during the finish coat—the patches are fresh and visible, but will dry to the same color as the rest of the finish."
+        : "Popravljam nekaj vdolbin, ki sem jih pri zadnjem nanosu spregledal. Sveži popravki se še poznajo, ko se posušijo, pa bodo enake barve kot preostala stena."
+    ]}
+    image3={[multiporWestFinishingTouchUpSandingImage,
+      locale === "en"
+        ? "Sanding down rough spots with a drywall sanding block."
+        : "Z brusnim gladilom za mavčne plošče brusim še zadnje neravnine."
+    ]}
+  />
+
+</section>
+
+<section class="mt-20">
+
+  <h3 class="anchor text-2xl">{locale === "en" ? "Multipor part 5: painting" : "Multipor, 5. del: beljenje"}</h3>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? "We painted the room with a so-called \"natural\" limewash paint made by Kreidezeit GmbH, composed of marble lime hydrate, marble powder, sinter water, and methyl cellulose as a binding agent and thickener."
+        : "Prostor smo prebelili z »naravno« apneno barvo podjetja Kreidezeit. Narejena je iz gašenega marmornega apna, marmorne moke, apnene vode in metilceluloze, ki služi kot vezivo in gostilo."}
+    </p>
+    <p class="mt-2">
+      {locale === "en"
+        ? "We chose a limewash paint for for its vapor diffusivity, natural composition (the lack of VOCs, organic solvents, synthetic resins, etc. made sense in a small, enclosed space), good bond to the masonry substrate, and because the high alkalinity dramatically reduces the risk of mold."
+        : "Apneno barvo smo izbrali, ker dobro prepušča vodno paro in se lepo oprime mineralne podlage. V tako majhnem zaprtem prostoru nam je bilo pomembno tudi, da ne vsebuje hlapnih organskih spojin, organskih topil, umetnih smol in podobnega. Ker je močno alkalna, se na njej tudi precej težje razvije plesen."}
+    </p>
+  </div>
+
+  <Bento5
+    className="mt-10"
+    image1={[multiporWestFinishingEliPaintRollerImage,
+      locale === "en"
+        ? "Painting the wall—the roller and extension pole come in handy for the high areas."
+        : "Pri beljenju visoko pod slemenom pride valjček na teleskopskem ročaju še kako prav."
+    ]}
+    image2={[multiporWestFinishingXpsAndPaintCansImage,
+      locale === "en"
+        ? "We painted the north and south walls together with the west wall."
+        : "Hkrati z zahodno steno smo prebelili tudi severno in južno."
+    ]}
+    image3={[multiporWestFinishingPaintedImage,
+      locale === "en"
+        ? "The completed finish coat."
+        : "Zadnji nanos barve je končan."
+    ]}
+    image4={[multiporWestFinishingMartinMaskingTapeImage,
+      locale === "en"
+        ? "All done! Martin, who helped throughout the painting process, is removing masking tape after we finished painting."
+        : "Pa smo! Martin, ki mi je pomagal od začetka do konca beljenja, odstranjuje zaščitni trak."
+    ]}
+    image5={[multiporWestFinishingCompleteImage,
+      locale === "en"
+        ? "The painted west wall."
+        : "Prebeljena zahodna stena."
+    ]}
+  />
+
+</section>

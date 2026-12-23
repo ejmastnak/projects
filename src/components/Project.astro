@@ -1,30 +1,39 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import I18nLink from '@/components/I18nLink.astro';
+import { getAlternates } from '@/lib/routes.js';
+import type { routeGroups } from '@/routes.js';
 
 interface Props {
   name: string,
-  img: string,
+  img: ImageMetadata,
   imgAlt: string,
-  href: string,
+  routeGroupName: keyof typeof routeGroups,
 }
-const { name, img, imgAlt, href, } = Astro.props as Props;
+const { name, img, imgAlt, routeGroupName, } = Astro.props as Props;
+const locale = Astro.currentLocale;
+const englishOnly = !getAlternates(routeGroupName).sl;
 ---
 
 <div class="w-fit mx-auto md:w-full md:mx-auto flex flex-col md:flex-row gap-y-5 gap-x-10">
 
   <div class="max-w-lg py-3">
     <h2 class="text-3xl font-semibold leading-snug text-center">
-      <a href={href} class="text-blue-500 hover:text-blue-600 hover:underline">{name}</a>
+      <I18nLink routeGroupName={routeGroupName} class="text-blue-500 hover:text-blue-600 hover:underline">{name}</I18nLink>
     </h2>
 
     <div class="text-center mx-auto border-t border-gray-200 pt-5 mt-5 text-sm text-gray-800 max-w-md">
       <slot />
+      {locale === "sl" && englishOnly && (
+        <span class="mt-2 block font-medium">Opis projekta je v angleščini.</span>
+      )}
     </div>
   </div>
 
-  <a class="mx-auto block w-fit" href={href}>
+  <I18nLink class="mx-auto block w-fit" routeGroupName={routeGroupName}>
     <Image src={img} alt={imgAlt} loading="eager" class="object-cover md:h-64 lg:h-80 sm:max-w-md rounded-lg" width="600" />
-  </a>
+  </I18nLink>
 
 </div>
 

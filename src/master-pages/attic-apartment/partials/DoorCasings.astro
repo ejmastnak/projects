@@ -1,0 +1,80 @@
+---
+import Bento4 from '@/components/Bento4.astro'
+
+// Door casings
+import doorCasingsStockImage from '@/assets/img/attic-apartment/46-door-casings/01-stock.jpg'
+import doorCasingsRouterImage from '@/assets/img/attic-apartment/46-door-casings/02-router.jpg'
+import doorCasingsInProgressImage from '@/assets/img/attic-apartment/46-door-casings/03-in-progress.jpg'
+import doorCasingsCornerImage from '@/assets/img/attic-apartment/46-door-casings/05-corner.jpg'
+import doorCasingsTopImage from '@/assets/img/attic-apartment/46-door-casings/05-top.jpg'
+import doorCasingsNailHolesImage from '@/assets/img/attic-apartment/46-door-casings/06-nail-holes.jpg'
+import doorCasingsSandingImage from '@/assets/img/attic-apartment/46-door-casings/07-sanding.jpg'
+import doorCasingsSandedImage from '@/assets/img/attic-apartment/46-door-casings/08-sanded.jpg'
+import doorCasingsCompleteImage from '@/assets/img/attic-apartment/46-door-casings/09-complete.jpg'
+
+const locale = Astro.currentLocale;
+---
+
+<section class="mt-20">
+  <h2 id="door-casings" class="anchor text-3xl">
+    {locale === "en"
+      ? "Finish carpentry: door casings"
+      : "Zaključna mizarska dela: okrasne letve pri vratih"}
+  </h2>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? "The door casings, which cover the gap between the door jambs and rough opening, are made from the same 20 mm spruce stock as the finish floor. We made simple butt casings with a coved profile. Like for the baseboard, the boards are already planed and sanded, and we just ripped them to width and milled the simple profile ourselves with a hand router."
+        : "Režo med podbojem in steno smo prekrili z letvami iz enakih 20 mm debelih smrekovih desk, kot smo jih uporabili za pod. Letve smo staknili pod pravim kotom in jim za okras vrezkali konkaven profil. Deske so bile tako kot pri talnih letvah že poskobljane in obrušene. Sami smo jih le razžagali na ustrezno širino in z ročnim rezkarjem oblikovali rob."}
+    </p>
+  </div>
+
+  <Bento4
+    className="mt-8"
+    image1={[doorCasingsStockImage,
+      locale === "en"
+        ? "The 20 mm spruce stock from which we made the door casings."
+        : "Dva centimetra debele smrekove deske, iz katerih smo izdelali okrasne letve za vrata."
+    ]}
+    image2={[doorCasingsRouterImage,
+      locale === "en"
+        ? "We used a hand router and a coved bit to add a simple decorative profile to the casings."
+        : "Z ročnim rezkarjem in polkrožnim rezilom smo v letve vrezkali preprost okrasni profil."
+    ]}
+    image3={[doorCasingsInProgressImage,
+      locale === "en"
+        ? "Installing the first piece of casing on the main entry door."
+        : "Pritrjevanje prve letve ob vhodnih vratih."
+    ]}
+    image4={[doorCasingsCornerImage,
+      locale === "en"
+        ? "We used a simple butt joint to join the top and side casings."
+        : "Zgornjo letev smo s stranskima staknili pod pravim kotom."
+    ]}
+  />
+
+  <Bento4
+    className="mt-10 max-w-4xl mx-auto"
+    image1={[doorCasingsTopImage,
+      locale === "en"
+        ? "The installed casing on the inside of the main entry door. Similar casings are installed on the exterior side, and on the bathroom door."
+        : "Okrasne letve na notranji strani vhodnih vrat. Enake smo namestili še na zunanji strani in pri kopalniških vratih."
+    ]}
+    image2={[doorCasingsNailHolesImage,
+      locale === "en"
+        ? "The casings are attached with 18 gauge brad nails; the nail holes are filled with wood filler..."
+        : "Letve smo pritrdili s tankimi žebljički debeline 18 GA, luknjice zapolnili s kitom za les …"
+    ]}
+    image3={[doorCasingsSandingImage,
+      locale === "en"
+        ? "..and then sanded flush to remove any residual filler."
+        : "… in odvečni kit pobrusili, da je bila površina gladka."
+    ]}
+    image4={[doorCasingsCompleteImage,
+      locale === "en"
+        ? "The completed casing on the entry door after finishing with linseed oil."
+        : "Okrasne letve ob vhodnih vratih po premazu z lanenim oljem."
+    ]}
+  />
+
+</section>

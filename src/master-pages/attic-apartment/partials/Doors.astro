@@ -1,0 +1,236 @@
+---
+import Bento4 from '@/components/Bento4.astro'
+import Bento3Right from '@/components/Bento3Right.astro'
+import Bento3Bottom from '@/components/Bento3Bottom.astro'
+import Bento3Left from '@/components/Bento3Left.astro'
+import Bento2 from '@/components/Bento2.astro'
+
+// Door hinge prep
+import doorHingePrepOldHoleImage from '@/assets/img/attic-apartment/44-door-hinge-prep/01-old-hole.jpg'
+import doorHingePrepDowelImage from '@/assets/img/attic-apartment/44-door-hinge-prep/02-dowel.jpg'
+import doorHingePrepFlushImage from '@/assets/img/attic-apartment/44-door-hinge-prep/03-flush.jpg'
+import doorHingePrepPilotHoleImage from '@/assets/img/attic-apartment/44-door-hinge-prep/04-pilot-hole.jpg'
+import doorHingePrepHoleImage from '@/assets/img/attic-apartment/44-door-hinge-prep/05-hole.jpg'
+import doorHingePrepHingeImage from '@/assets/img/attic-apartment/44-door-hinge-prep/06-hinge.jpg'
+import doorHingePrepHingeInImage from '@/assets/img/attic-apartment/44-door-hinge-prep/07-hinge-in.jpg'
+
+// Door installation
+import doorInstallationReadyImage from '@/assets/img/attic-apartment/45-door-installation/01-ready.jpg'
+import doorInstallationJambsRoughStockImage from '@/assets/img/attic-apartment/45-door-installation/02-jambs-rough-stock.jpg'
+import doorInstallationJambsInCarImage from '@/assets/img/attic-apartment/45-door-installation/03-jambs-in-car.jpg'
+import doorInstallationMiterSawImage from '@/assets/img/attic-apartment/45-door-installation/04-miter-saw.jpg'
+import doorInstallationLayoutImage from '@/assets/img/attic-apartment/45-door-installation/05-layout.jpg'
+import doorInstallationDryFitImage from '@/assets/img/attic-apartment/45-door-installation/06-dry-fit.jpg'
+import doorInstallationLevelImage from '@/assets/img/attic-apartment/45-door-installation/07-level.jpg'
+import doorInstallationShimsMiterSawImage from '@/assets/img/attic-apartment/45-door-installation/08-shims-miter-saw.jpg'
+import doorInstallationShimsImage from '@/assets/img/attic-apartment/45-door-installation/09-shims.jpg'
+import doorInstallationPilotHolesImage from '@/assets/img/attic-apartment/45-door-installation/10-pilot-holes.jpg'
+import doorInstallationDriverImage from '@/assets/img/attic-apartment/45-door-installation/11-driver.jpg'
+import doorInstallationFillingScrewHolesImage from '@/assets/img/attic-apartment/45-door-installation/12-filling-screw-holes.jpg'
+import doorInstallationJambsCompleteImage from '@/assets/img/attic-apartment/45-door-installation/13-jambs-complete.jpg'
+import doorInstallationCuttingShimsImage from '@/assets/img/attic-apartment/45-door-installation/15-cutting-shims.jpg'
+import doorInstallationHingeImage from '@/assets/img/attic-apartment/45-door-installation/16-hinge.jpg'
+import doorInstallationHungImage from '@/assets/img/attic-apartment/45-door-installation/17-hung.jpg'
+import doorInstallationHungOpenImage from '@/assets/img/attic-apartment/45-door-installation/18-hung-open.jpg'
+import doorInstallationEntryOpeningImage from '@/assets/img/attic-apartment/45-door-installation/19-entry-opening.jpg'
+import doorInstallationEntryHungImage from '@/assets/img/attic-apartment/45-door-installation/20-entry-hung.jpg'
+
+const locale = Astro.currentLocale;
+---
+
+<section class="mt-20">
+  <h2 id="doors" class="anchor text-3xl">{locale === "en" ? "Installing interior doors" : "Vgradnja notranjih vrat"}</h2>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? "We reused old doors we had salvaged from a previous apartment in Ljubljana. The old doors left us with fond memories of our old apartment and many hundreds of euros saved (decent wood doors are expensive!). We did not salvage the old jambs, however, so I build new jambs to match the existing doors."
+        : "Znova smo uporabili vrata, ki smo jih shranili iz prejšnjega stanovanja v Ljubljani. Tako nas nekaj spominja na lepe čase v starem stanovanju, pa še nekaj sto evrov smo prihranili. Dobra lesena vrata so draga! Starih podbojev nismo shranili, zato sem moral za obstoječa vratna krila izdelati nove."}
+    </p>
+  </div>
+</section>
+
+<section class="mt-8">
+
+  <h3 class="anchor text-2xl">{locale === "en" ? "Aside: refitting hinges" : "Najprej še menjava nasadil"}</h3>
+  <p class="mt-5">
+    {locale === "en"
+      ? "We used old doors we had salvaged from a previous apartment, but did not have the old hinges. The holes in the doors from the previous hinges were too large for the new hinges we would use; this section shows the process of filling the old holes and installing the new hinges. Note: this style of hinge is common on simple interior doors in Slovenia, and perhaps unfamiliar to US readers familiar with the usual butt hinges."
+      : "Vrata iz starega stanovanja smo torej imeli, starih nasadil pa ne. Luknje, ki so ostale v vratnih krilih, so bile za nova nasadila prevelike. Spodaj je prikazano, kako sem jih zapolnil in namestil nova nasadila. Pri nas so takšna vijačna nasadila na navadnih notranjih vratih precej pogosta, ameriškim bralcem, vajenim ploščatih tečajev, pa morda manj znana."}
+  </p>
+
+  <Bento4
+    className="mt-10"
+    image1={[doorHingePrepOldHoleImage,
+      locale === "en"
+        ? "The hole in the door from the old hinge was too large for the new hinges we would use, and would have to be filled."
+        : "Luknja od starega nasadila je bila za novo prevelika, zato sem jo moral najprej zapolniti."
+    ]}
+    image2={[doorHingePrepDowelImage,
+      locale === "en"
+        ? "Filling the existing hole with a hardwood dowel, which is glued in place and left to sit until the glue dries."
+        : "V luknjo sem zalepil moznik iz trdega lesa in počakal, da se je lepilo posušilo."
+    ]}
+    image3={[doorHingePrepFlushImage,
+      locale === "en"
+        ? "Cutting the dowel flush with the surface of the door. A flexible fine-toothed Japanese hand saw is the correct tool for the job, but I did not have one on hand, and made due with an oscillating multitool."
+        : "Moznik sem odrezal tik ob površini vrat. Za to bi bila idealna prožna japonska ročna žaga z drobnimi zobmi. Ker je nisem imel pri roki, sem si pomagal z oscilacijskim večnamenskim orodjem."
+    ]}
+    image4={[doorHingePrepPilotHoleImage,
+      locale === "en"
+        ? "Drilling a starter guide hole with a thin-diameter drill bit."
+        : "S tankim svedrom sem najprej izvrtal vodilno luknjico."
+    ]}
+  />
+
+  <Bento3Right
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[doorHingePrepHoleImage,
+      locale === "en"
+        ? "Drilling the correct diameter pilot hole for the new hinges."
+        : "Nato sem luknjo razširil na pravi premer za novo nasadilo."
+    ]}
+    image2={[doorHingePrepHingeImage,
+      locale === "en"
+        ? "The new hinge is screwed into the new pilot hole and fits over a matching pin in the door jamb."
+        : "Novo nasadilo sem privil v izvrtino. Ob obešanju vrat se natakne na zatič drugega dela nasadila v podboju."
+    ]}
+    image3={[doorHingePrepHingeInImage,
+      locale === "en"
+        ? "The new hinge installed. The door is now ready to be hung."
+        : "Novo nasadilo je na mestu. Vrata lahko obesimo."
+    ]}
+  />
+
+</section>
+
+<section class="mt-20">
+  <h3 class="anchor text-2xl">{locale === "en" ? "Building jambs and hanging the doors" : "Izdelava podbojev in obešanje vrat"}</h3>
+
+  <p class="mt-5">
+    {locale === "en"
+      ? "Fun aside: we built the jambs with lumber milled from our own property, and jointed and thickness-planed for me by our neighbor (I have neither a jointer or a thickness planer, but I have neighbors who are both better equipped than I am and gracious with their tools and knowledge!)."
+      : "Še ena zanimivost. Les za podboje je zrasel pri nas, sosed pa mi je deske poravnal in poskobljal na debelino. Sam nimam ne poravnalke ne debelinke, imam pa bolje opremljene sosede, ki z veseljem delijo orodje in znanje!"}
+  </p>
+
+  <Bento3Bottom
+    className="mt-8"
+    image1={[doorInstallationJambsRoughStockImage,
+      locale === "en"
+        ? "Our stack of lumber (mostly spruce—the dominant construction softwood in Slovenia and much of Central Europe), from which we made the door jambs. The jambs are made from nominally 50 mm boards, which were jointed and then planed to 40 mm."
+        : "Naša skladovnica lesa, iz katere smo izbrali deske za podboje. Večinoma je to smreka, pri nas in v dobršnem delu srednje Evrope najpogostejši gradbeni les. Za podboje smo vzeli pet centimetrov debele deske, jih poravnali in poskobljali na 40 mm."
+    ]}
+    image2={[doorInstallationJambsInCarImage,
+      locale === "en"
+        ? "The jointed and planed jambs, freshly picked up from my neighbor, who processed them for me. (As mentioned in the introduction, I have neither a jointer nor a thickness planer, but I have neighbors who are better equipped and gracious with their tools!)"
+        : "Ravno sem se vrnil od soseda s poravnanimi in poskobljanimi deskami za podboje. Kot rečeno, poravnalke in debelinke nimam, imam pa radodarne sosede!"
+    ]}
+    image3={[doorInstallationLayoutImage,
+      locale === "en"
+        ? "Ripping the jambs to width on the table saw."
+        : "Na namizni krožni žagi vzdolžno režem deske za podboje na pravo širino."
+    ]}
+  />
+
+  <Bento3Right
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[doorInstallationReadyImage,
+      locale === "en"
+        ? "The bathroom rough opening and door, ready for installation."
+        : "Odprtina za kopalniška vrata in vratno krilo pred vgradnjo."
+    ]}
+    image2={[doorInstallationMiterSawImage,
+      locale === "en"
+        ? "Cutting the jambs to length on the miter saw..."
+        : "Z zajeralno žago krajšam dele podboja …"
+    ]}
+    image3={[doorInstallationDryFitImage,
+      locale === "en"
+        ? "Test-fitting the jambs before attaching them. I left a roughly 8 mm gap between the rough opening and jambs. The test fit looks good!"
+        : "Pred pritrditvijo sem podboj pomeril. Med njim in robom odprtine sem pustil približno 8 mm prostora. Lepo se prilega!"
+    ]}
+  />
+
+  <Bento3Left
+    className="mt-20"
+    image1={[doorInstallationLevelImage,
+      locale === "en"
+        ? "Ensuring the side jambs are plumb before attaching them."
+        : "Pred pritrditvijo preverjam, ali sta stranici podboja navpični."
+    ]}
+    image2={[doorInstallationShimsMiterSawImage,
+      locale === "en"
+        ? "Cutting shims on the miter saw. I would use these shims to plumb and level the jambs."
+        : "Na zajeralni žagi režem podložke, s katerimi bom uravnal podboj."
+    ]}
+    image3={[doorInstallationShimsImage,
+      locale === "en"
+        ? "Shims are used to plumb and level the side and top jambs, and to provide mechanical support the jambs where they are screwed into the framing."
+        : "S podložkami sem stranici postavil v navpičnico, zgornji del podboja pa v vodoravno lego. Podložke so hkrati opora na mestih, kjer je podboj privit v ogrodje stene."
+    ]}
+  />
+
+  <Bento3Right
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[doorInstallationPilotHolesImage,
+      locale === "en"
+        ? "Attaching the side jambs—we used countersunk construction screws, and later filled the screw holes with wood filler."
+        : "Stranici podboja smo pritrdili s konstrukcijskimi vijaki. Glave smo poglobili in luknje pozneje zapolnili s kitom za les."
+    ]}
+    image2={[doorInstallationFillingScrewHolesImage,
+      locale === "en"
+        ? "Filling the screw holes with wood filler."
+        : "Kitanje lukenj nad vijaki."
+    ]}
+    image3={[doorInstallationJambsCompleteImage,
+      locale === "en"
+        ? "The completed jambs for the bathroom door."
+        : "Končan podboj kopalniških vrat."
+    ]}
+  />
+
+  <Bento3Bottom
+    className="mt-20"
+    image1={[doorInstallationCuttingShimsImage,
+      locale === "en"
+        ? "Cutting away the protruding parts of the shims with an oscillating multitool after attaching the jambs."
+        : "Ko je podboj pritrjen, z oscilacijskim orodjem odrežem dele podložk, ki štrlijo čez rob."
+    ]}
+    image2={[doorInstallationHingeImage,
+      locale === "en"
+        ? "Attaching the hinges to the jambs. Matching hinges on the door fit over and pivot on the pin hinges in the jambs. These hinges are simple and don't allow any adjustment, so they have to be accurately placed."
+        : "Pritrjevanje nasadil na podboj. Dela nasadil na vratnem krilu se natakneta na zatiča v podboju in se na njiju vrtita. Ker teh preprostih nasadil ni mogoče nastavljati, jih je treba namestiti zelo natančno."
+    ]}
+    image3={[doorInstallationHungOpenImage,
+      locale === "en"
+        ? "Testing the door operation after hanging the door."
+        : "Vrata so obešena. Preverjam, kako se odpirajo in zapirajo."
+    ]}
+  />
+
+
+</section>
+
+<section class="mt-20">
+  <h3 class="anchor text-2xl">{locale === "en" ? "Main entry door" : "Vhodna vrata"}</h3>
+  <p class="mt-5">
+    {locale === "en"
+      ? "The process of building the jambs and hanging the main entry door is analogous to the process for the bathroom door; here is the finished result."
+      : "Podboj vhodnih vrat sem izdelal in vrata obesil enako kot pri kopalnici. Takole je videti končni rezultat."}
+  </p>
+
+  <Bento2
+    className="mt-8"
+    even
+    image1={[doorInstallationEntryOpeningImage,
+      locale === "en"
+        ? "The rough opening for the main entry door into the attic living space."
+        : "Odprtina za vhodna vrata v mansardno stanovanje."
+    ]}
+    image2={[doorInstallationEntryHungImage,
+      locale === "en"
+        ? "The main entry door hung. The process of building the jambs and hanging the door is analogous to the process for the bathroom door; here is the finished result."
+        : "Vhodna vrata so obešena. Podboj sem izdelal in vrata obesil enako kot pri kopalnici."
+    ]}
+  />
+
+</section>

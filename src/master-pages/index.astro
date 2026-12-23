@@ -1,0 +1,107 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Project from '@/components/Project.astro'
+
+import atticGymImage from '@/assets/img/tv47-attic-gym/9-complete.jpg'
+import screwdriverImage from '@/assets/img/lj16-panel/screwdriver-cropped.jpg'
+import miniofficeImage from '@/assets/img/minioffice/monitor.jpg'
+import atticImage from '@/assets/img/attic-apartment/23-track-lights/07-night-lights.jpg'
+
+const locale = Astro.currentLocale;
+const title = locale === "en" ? "Home" : "Prva stran";
+const description = locale === "en"
+  ? "EliProjects is a site created for documenting my building projects to share with friends, family, and acquaintances. You'll find write-ups, photos, CAD plans, and the occasional story or anecdote of things I've built."
+  : "Na strani EliProjects zbiram opise in fotografije svojih projektov, načrte CAD in prigode z gradbišča.";
+
+---
+
+<BaseLayout title={title} description={description}>
+  <div>
+
+    <h1 class="text-4xl sm:text-5xl">{locale === "en" ? "Welcome" : "Dobrodošli"}</h1>
+
+    <div class="mt-5 md:mt-8 max-w-2xl">
+      <p>
+        {locale === "en"
+          ? "I created this site in fall 2025 to document building projects in a form I could share with family, friends, and acquaintances interested in seeing more. I used to be bad about taking pictures, and so never had anything to show! This site tries to solve that problem."
+          : "Jeseni 2025 sem postavil to stran, da bi lahko domačim, prijateljem in znancem pokazal, kaj vse gradim in izdelujem. Včasih sem se med delom le redko spomnil kaj fotografirati. Ko me je potem kdo vprašal, kako je šlo, mu nisem imel česa pokazati. S to stranjo bi to rad spremenil."}
+      </p>
+
+      <p class="mt-2">
+        {locale === "en"
+          ? "Here you'll find write-ups, photos, CAD plans, and anecdotes of various hobby projects I've built in my spare time related to home improvment, woodworking, electrical, and adjacent \"DIY\" fields."
+          : "V prostem času najraje kaj postorim ali prenovim doma. Včasih kaj izdelam iz lesa, drugič se lotim električne napeljave, pa še česa vmes. Tu zbiram opise, fotografije in načrte CAD, zraven pa še kakšno zgodbo, ki se mi je pripetila med delom."}
+      </p>
+    </div>
+
+    <h2 class="mt-6 md:mt-8 text-3xl">{locale === "en" ? "Projects" : "Projekti"}</h2>
+
+    <p class="mt-4">
+      {locale === "en"
+        ? "Here is the list of projects — small for now, to be expanded soon:"
+        : "Seznam je za zdaj še kratek, a se bo kmalu podaljšal."}
+    </p>
+
+    <ul class="mt-10 flex flex-col gap-y-20">
+
+      <!-- TV47 Attic -->
+      <li>
+        <Project
+          name={locale === "en" ? "Attic apartment" : "Mansardno stanovanje"}
+          img={atticImage}
+          imgAlt={locale === "en" ? "The sleeping nook in the attic apartment, lit by warm, cozy spotlights." : "Spalni kotiček v mansardi v topli svetlobi reflektorjev."}
+          routeGroupName="attic-apartment"
+        >
+          {locale === "en"
+            ? "A roughly 35 m2 apartment built in the attic of my Dad's home in the Slovene countryside."
+            : "Na podstrešju očetove hiše na slovenskem podeželju smo uredili približno 35 m² veliko stanovanje."}
+        </Project>
+      </li>
+
+      <!-- MiniOffice -->
+      <li>
+        <Project
+          name={locale === "en" ? "MiniOffice" : "Mini pisarna"}
+          img={miniofficeImage}
+          imgAlt={locale === "en" ? "The view into the office from the hallway after painting" : "Pogled s hodnika v sveže prepleskano pisarno."}
+          routeGroupName="minioffice"
+        >
+          {locale === "en"
+            ? "Building a small detached office in a decomissioned hallway bathroom in our family's Ljubljana apartment."
+            : "V družinskem stanovanju v Ljubljani sem odsluženo kopalnico ob hodniku preuredil v majhno, ločeno pisarno."}
+        </Project>
+      </li>
+
+
+      <!-- TV47 attic gym -->
+      <li>
+        <Project
+          name={locale === "en" ? "Attic gym" : "Telovadnica na podstrešju"}
+          img={atticGymImage}
+          imgAlt={locale === "en" ? "The grid of perpendicular wooden sleepers built to provide an elastic base for the gym's floor." : "Križno položene lesene letve, na katerih sloni prožni pod telovadnice."}
+          routeGroupName="attic-gym"
+        >
+          {locale === "en"
+            ? "A gym built in the attic of my Dad's home in the Slovene countryside, designed with an elastic, \"bouncy\" floor to absorb the impact of weights and plyometric exercises while training."
+            : "Na podstrešju očetove hiše na podeželju smo uredili telovadnico. Pod je prožen, da ublaži udarce ob spuščanju uteži in doskokih pri pliometričnih vajah."}
+        </Project>
+      </li>
+
+      <!-- LJ16 Panel -->
+      <li>
+        <Project
+          name={locale === "en" ? "Electrical Panel Replacement" : "Menjava električne omarice"}
+          img={screwdriverImage}
+          imgAlt={locale === "en" ? "Original panel in the middle of disassembly: removing the original live busbar with an insulated screwdriver." : "Med razstavljanjem stare omarice z izoliranim izvijačem odstranjujem fazno zbiralko."}
+          routeGroupName="lj16-panel"
+        >
+          {locale === "en"
+            ? "Replacing the electrical panel in our family's Ljubljana apartment so as to install a residual current circuit breaker (RCCB), balance circuits, and clean up chaotic wiring."
+            : "V domačem stanovanju v Ljubljani sem zamenjal električno razdelilno omarico, da sem lahko vgradil stikalo FID, enakomerneje razporedil obremenitve po fazah in končno spravil žice v red."}
+        </Project>
+      </li>
+
+    </ul>
+
+  </div>
+</BaseLayout>

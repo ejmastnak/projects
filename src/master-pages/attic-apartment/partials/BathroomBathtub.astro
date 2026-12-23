@@ -1,0 +1,165 @@
+---
+import Bento3Top from '@/components/Bento3Top.astro'
+import Bento3Bottom from '@/components/Bento3Bottom.astro'
+import Bento5 from '@/components/Bento5.astro'
+import Bento4 from '@/components/Bento4.astro'
+
+// Bathroom Siporex
+import bathroomSiporexLaserImage from '@/assets/img/attic-apartment/33-bathroom-siporex/01-laser.jpg'
+import bathroomSiporexBackRowImage from '@/assets/img/attic-apartment/33-bathroom-siporex/02-back-row.jpg'
+import bathroomSiporexSawImage from '@/assets/img/attic-apartment/33-bathroom-siporex/03-saw.jpg'
+import bathroomSiporexLevelImage from '@/assets/img/attic-apartment/33-bathroom-siporex/04-level.jpg'
+import bathroomSiporexFinalBrickImage from '@/assets/img/attic-apartment/33-bathroom-siporex/05-final-brick.jpg'
+import bathroomSiporexCompleteImage from '@/assets/img/attic-apartment/33-bathroom-siporex/06-complete.jpg'
+
+// Bathroom bathtub screed
+import bathtubScreedFormsImage from '@/assets/img/attic-apartment/34-bathroom-siporex-screed/01-forms.jpg'
+import bathtubScreedLevelImage from '@/assets/img/attic-apartment/34-bathroom-siporex-screed/02-level.jpg'
+import bathtubScreedConcreteReadyImage from '@/assets/img/attic-apartment/34-bathroom-siporex-screed/03-concrete-ready.jpg'
+import bathtubScreedConcreteInProgressImage from '@/assets/img/attic-apartment/34-bathroom-siporex-screed/04-concrete-in-progress.jpg'
+import bathtubScreedCompleteImage from '@/assets/img/attic-apartment/34-bathroom-siporex-screed/05-complete.jpg'
+
+// Bathtub
+import bathtubLegsImage from '@/assets/img/attic-apartment/35-bathroom-bathtub/01-legs.jpg'
+import bathtubTestFitImage from '@/assets/img/attic-apartment/35-bathroom-bathtub/02-test-fit.jpg'
+import bathtubWallInProgressImage from '@/assets/img/attic-apartment/35-bathroom-bathtub/03-wall-in-progress.jpg'
+import bathtubCompleteImage from '@/assets/img/attic-apartment/35-bathroom-bathtub/04-complete.jpg'
+
+const locale = Astro.currentLocale;
+---
+
+<section class="mt-20">
+  <h2 id="bathroom-bathtub" class="anchor text-3xl">{locale === "en" ? "The bathtub" : "Kopalna kad"}</h2>
+  <div class="mt-5">
+    {locale === "en"
+      ? "The bathroom features a large acrylic bathtub that rests in an enclosure built from aerated concrete blocks. We made the \"dead space\" under the sloping roof into a large shelf-like area where one can put towels, shampoo, etc. while bathing."
+      : "Velika akrilna kad sloni na obzidavi iz porobetona. Prostor pod strešno poševnino, ki bi sicer ostal neizkoriščen, smo spremenili v široko polico, da so med kopanjem brisače, šampon in podobne reči vedno pri roki."}
+  </div>
+</section>
+
+<section class="mt-10">
+
+  <h3 class="anchor text-2xl">{locale === "en" ? "Building the bathtub enclosure walls" : "Obzidava kadi"}</h3>
+
+  <p class="mt-5">
+    {locale === "en"
+      ? "The enclosure holding the bathtub is built out of aerated concrete, with a large flat shelf area (e.g. for towels, soap, shampoo, etc.) in the \"dead area\" under the slope of the roof."
+      : "Obod kadi smo sezidali iz porobetonskih zidakov. Pod poševnino za kadjo smo pustili široko odlagalno površino za brisače, milo, šampon in podobno."}
+  </p>
+
+  <Bento3Top
+    className="mt-8"
+    image1={[bathroomSiporexLaserImage,
+      locale === "en"
+        ? "Using a laser level to mark the final height of the bathtub walls."
+        : "Z laserskim nivelirjem označujem končno višino obzidave."
+    ]}
+    image2={[bathroomSiporexBackRowImage,
+      locale === "en"
+        ? "The bathtub enclosure is made of aerated concrete blocks. This is the first row of the flat area behind the bathtub."
+        : "Prva vrsta porobetonskih zidakov pod bodočo polico za kadjo."
+    ]}
+    image3={[bathroomSiporexSawImage,
+      locale === "en"
+        ? "The aerated concrete blocks are cut without too much difficulty using hand saw (there a specialized saws for this purpose with large proprietary teeth, but a regular wood saw worked fine for me on this small-scale job)."
+        : "Porobeton se da brez večjih težav razžagati kar z ročno žago. Obstajajo posebne žage za porobeton z velikimi zobmi, a za teh nekaj zidakov se mi je čisto dobro obnesla navadna žaga za les."
+    ]}
+  />
+
+  <Bento3Bottom
+    className="mt-20 max-w-4xl mx-auto"
+    image1={[bathroomSiporexLevelImage,
+      locale === "en"
+        ? "Checking the walls for level. The wall in the foreground will support the bathtub; the area in the back will be a flat space on which to place towels, soap, etc."
+        : "Z vodno tehtnico preverjam višino zidcev. Na sprednjem bo slonela kad, zadaj pa bo polica za brisače, milo in podobno."
+    ]}
+    image2={[bathroomSiporexFinalBrickImage,
+      locale === "en"
+        ? "Setting in place the final block of far bathtub wall."
+        : "Polagam zadnji zidak na skrajni strani kadi."
+    ]}
+    image3={[bathroomSiporexCompleteImage,
+      locale === "en"
+        ? "The (nearly complete) bathtub enclosure. I would later add the front wall and fill in the small trench in the flat area in the back."
+        : "Obzidava je skoraj končana. Pozneje sem sezidal še sprednjo steno in zapolnil ozek kanal na polici zadaj."
+    ]}
+  />
+
+</section>
+
+<section class="mt-20">
+  <h3 class="anchor text-2xl">{locale === "en" ? "Bathtub screed" : "Estrih okoli kadi"}</h3>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? "We formed the final few centimeters of the bathtub enclosure with cementitious screed, which provides a good surface for tile and is easily shaped to slope towards the bathtub in all directions so that water drains properly."
+        : "Zadnjih nekaj centimetrov obzidave smo izdelali iz cementnega estriha. Nanj se dobro lepijo ploščice, pa tudi padec je preprosto oblikovati tako, da voda z vseh strani odteče v kad."}
+    </p>
+  </div>
+
+  <Bento5
+    className="mt-8"
+    image1={[bathtubScreedFormsImage,
+      locale === "en"
+        ? "Small strips of OSB serve as the formwork for the screed."
+        : "Za opaž smo uporabili ozke trakove plošče OSB."
+    ]}
+    image2={[bathtubScreedLevelImage,
+      locale === "en"
+        ? "The formwork is intentionally taller in the back to create a slope that will make water run into the bathtub."
+        : "Opaž je zadaj namenoma višji, da bo voda po polici tekla v kad."
+    ]}
+    image3={[bathtubScreedConcreteReadyImage,
+      locale === "en"
+        ? "Screed mixed and ready for laying."
+        : "Estrih je zmešan in pripravljen za vgradnjo."
+    ]}
+    image4={[bathtubScreedConcreteInProgressImage,
+      locale === "en"
+        ? "Striking off the screed using a level as a straightedge."
+        : "Estrih ravnam kar z robom vodne tehtnice."
+    ]}
+    image5={[bathtubScreedCompleteImage,
+      locale === "en"
+        ? "The completed screed, ready to receive tiles."
+        : "Končan estrih, pripravljen za polaganje ploščic."
+    ]}
+  />
+
+</section>
+
+<section class="mt-20">
+  <h3 class="anchor text-2xl">{locale === "en" ? "Installing the bathtub" : "Vgradnja kadi"}</h3>
+  <div class="mt-5">
+    <p>
+      {locale === "en"
+        ? "The bathtub is a standard acrylic tub, placed on the enclosure built in the previous section. One detail worth mentioning: we filled the gaps between the bathtub and the enclosure walls with a combination of XPS and spray foam. This both insulates the bathtub (so it holds heat for longer) and mechanically supports the bathtub, so it won't flex on the inside if you push it or stand on it."
+        : "Na pripravljeno obzidavo smo položili običajno akrilno kad. Še ena malenkost, ki jo je vredno omeniti. Vrzeli med kadjo in zidci smo zapolnili s kosi XPS in poliuretansko peno. Voda tako dlje ostane topla, kad pa ima dodatno oporo in se ne upogiba, ko vanjo stopiš ali se nasloniš na njeno steno."}
+    </p>
+  </div>
+
+  <Bento4
+    className="mt-10"
+    image1={[bathtubLegsImage,
+      locale === "en"
+        ? "Attaching the legs to the bathtub."
+        : "Pritrjevanje nog na kad."
+    ]}
+    image2={[bathtubTestFitImage,
+      locale === "en"
+        ? "Test-fitting the bathtub. The legs are adjustable, making it easy to level the bathtub, but they were too short, so the bathtub rests on aerated concrete block (and is additionally supported around its edge by the wall enclosure)."
+        : "Poskusna namestitev kadi. Z nastavljivimi nogami jo je preprosto uravnati, a so bile za nas prekratke, zato smo jih podložili s porobetonom. Po robu kad dodatno podpira obzidava."
+    ]}
+    image3={[bathtubWallInProgressImage,
+      locale === "en"
+        ? "Insulating the area between the bathtub and enclosure walls with XPS and spray foam. This supports the bathtub mechanically and retains heat in the water."
+        : "Prostor med kadjo in obzidavo polnimo s ploščami XPS in poliuretansko peno. Tako je kad bolje podprta, voda pa se počasneje ohlaja."
+    ]}
+    image4={[bathtubCompleteImage,
+      locale === "en"
+        ? "The completed front wall, again built of aerated concrete block."
+        : "Končana sprednja stena, prav tako iz porobetona."
+    ]}
+  />
+
+</section>
