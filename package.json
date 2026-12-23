@@ -9,8 +9,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@tailwindplus/elements": "^1.0.22",
-    "astro": "^5.14.1"
+    "@tailwindplus/elements": "^1.0.14",
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "astro-heroicons": "^2.1.5-1",
