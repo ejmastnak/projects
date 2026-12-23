@@ -11,7 +11,7 @@ const locale = Astro.currentLocale;
 const title = locale === "en" ? "Home" : "Prva stran";
 const description = locale === "en"
   ? "EliProjects is a site created for documenting my building projects to share with friends, family, and acquaintances. You'll find write-ups, photos, CAD plans, and the occasional story or anecdote of things I've built."
-  : "Na strani EliProjects zbiram opise in fotografije svojih projektov, načrte CAD in prigode z gradbišča.";
+  : "Na tej strani zbiram opise in fotografije svojih projektov in prigode z gradbišča.";
 
 ---
 
@@ -24,25 +24,17 @@ const description = locale === "en"
       <p>
         {locale === "en"
           ? "I created this site in fall 2025 to document building projects in a form I could share with family, friends, and acquaintances interested in seeing more. I used to be bad about taking pictures, and so never had anything to show! This site tries to solve that problem."
-          : "Jeseni 2025 sem postavil to stran, da bi lahko domačim, prijateljem in znancem pokazal, kaj vse gradim in izdelujem. Včasih sem se med delom le redko spomnil kaj fotografirati. Ko me je potem kdo vprašal, kako je šlo, mu nisem imel česa pokazati. S to stranjo bi to rad spremenil."}
+          : "Jeseni 2025 sem postavil to stran, da bi lahko domačim, prijateljem in znancem pokazal, kaj vse gradim in izdelujem."}
       </p>
 
       <p class="mt-2">
         {locale === "en"
           ? "Here you'll find write-ups, photos, CAD plans, and anecdotes of various hobby projects I've built in my spare time related to home improvment, woodworking, electrical, and adjacent \"DIY\" fields."
-          : "V prostem času najraje kaj postorim ali prenovim doma. Včasih kaj izdelam iz lesa, drugič se lotim električne napeljave, pa še česa vmes. Tu zbiram opise, fotografije in načrte CAD, zraven pa še kakšno zgodbo, ki se mi je pripetila med delom."}
+          : ""}
       </p>
     </div>
 
-    <h2 class="mt-6 md:mt-8 text-3xl">{locale === "en" ? "Projects" : "Projekti"}</h2>
-
-    <p class="mt-4">
-      {locale === "en"
-        ? "Here is the list of projects — small for now, to be expanded soon:"
-        : "Seznam je za zdaj še kratek, a se bo kmalu podaljšal."}
-    </p>
-
-    <ul class="mt-10 flex flex-col gap-y-20">
+    <ul class="mt-20 flex flex-col gap-y-20">
 
       <!-- TV47 Attic -->
       <li>

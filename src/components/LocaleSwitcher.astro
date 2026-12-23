@@ -23,7 +23,7 @@ const currentLocale = Astro.currentLocale;
     </noscript>
     <div id="locale-switcher-js" class="js-only">
       <el-dropdown class="inline-block">
-        <button class="inline-flex items-center justify-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+        <button class="inline-flex items-center justify-center gap-x-1.5 rounded-md bg-[#fafafa] px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
           <span class="inline-flex items-center gap-x-1">
             <GlobeAlt class="-ml-0.5 size-5 text-gray-600" />
             <span class="text-sm font-semibold text-gray-700 w-4">{currentLocale}</span>
@@ -31,7 +31,7 @@ const currentLocale = Astro.currentLocale;
           <span class="sr-only">{currentLocale === "en" ? "Change language" : "Izberi jezik"}</span>
           <ChevronDown class="size-5 translate-y-px" aria-hidden="true" />
         </button>
-        <el-menu anchor="bottom end" popover class="m-0 w-40 origin-top-right rounded-md bg-white p-0 shadow-lg outline outline-1 outline-black/5 transition [--anchor-gap:theme(spacing.2)] [transition-behavior:allow-discrete] data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in">
+        <el-menu anchor="bottom end" popover class="m-0 w-40 origin-top-right rounded-md bg-[#fafafa] p-0 shadow-lg outline outline-1 outline-black/5 transition [--anchor-gap:theme(spacing.2)] [transition-behavior:allow-discrete] data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in">
           <div class="py-1">
             <ul class="flex flex-col divide-y divide-gray-200" id="locale-switcher-list">
               {options.map(([locale, name]) => (
